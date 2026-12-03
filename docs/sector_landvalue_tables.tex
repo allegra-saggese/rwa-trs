@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{booktabs,float,amsmath,graphicx,adjustbox}
+\usepackage[font=small,labelfont=bf]{caption}
+\begin{document}
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Land-Value Proxies across Sectors, 2022: OLS}
+\label{tab:lv_ols}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.8\textheight}
+\begin{tabular}{lcccc}
+\toprule
+ & Renting & Housing & Built-up & ln built-up \\
+ & households (\%) & quality & share (pp) & ha per km$^2$ \\
+ & (1) & (2) & (3) & (4) \\
+\midrule
+\multicolumn{5}{l}{\textit{Park proximity}} \\
+\quad Touches a national park & 0.922 & 1.711 & $-$1.664 & $-$0.024 \\
+ & (1.018) & (2.418) & (1.772) & (0.049) \\
+\quad Log distance to nearest park (km) & 0.013 & $-$0.399 & $-$2.588$^{**}$ & 0.004 \\
+ & (0.379) & (0.770) & (0.911) & (0.026) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Density and market access}} \\
+\quad Log residents per km$^2$ & 2.971$^{***}$ & 8.796$^{***}$ & 7.660$^{***}$ & 0.482$^{***}$ \\
+ & (0.656) & (1.699) & (1.680) & (0.033) \\
+\quad Log distance to trunk/primary road & $-$0.288 & 0.047 & 1.507$^{*}$ & $-$0.060$^{***}$ \\
+ & (0.366) & (0.698) & (0.818) & (0.018) \\
+\quad Log distance to Kigali & $-$0.095 & $-$3.119$^{**}$ & $-$5.124$^{**}$ & $-$0.193$^{***}$ \\
+ & (0.949) & (1.331) & (2.222) & (0.032) \\
+\quad Log sector area & 4.993$^{***}$ & 5.097$^{***}$ & $-$0.840 & $-$0.294$^{***}$ \\
+ & (0.548) & (0.908) & (1.286) & (0.034) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Agro-climate}} \\
+\quad Elevation (per 100 m) & $-$0.585$^{***}$ & 0.063 & $-$0.291 & $-$0.003 \\
+ & (0.137) & (0.291) & (0.364) & (0.008) \\
+\quad Slope (degrees) & $-$0.072 & 0.753$^{***}$ & $-$0.270 & $-$0.014$^{**}$ \\
+ & (0.091) & (0.141) & (0.239) & (0.005) \\
+\quad Rainfall (per 100 mm) & $-$0.626 & $-$2.195$^{**}$ & $-$0.120 & 0.029 \\
+ & (0.376) & (0.823) & (0.594) & (0.020) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Labour and schooling}} \\
+\quad Services share of workers (per 10 pp) & 1.407$^{***}$ & 1.871$^{**}$ & 1.200 & 0.048$^{*}$ \\
+ & (0.404) & (0.744) & (1.012) & (0.022) \\
+\quad Adults with secondary schooling (per 10 pp) & 3.932$^{***}$ & 2.454$^{**}$ & 4.614$^{***}$ & 0.002 \\
+ & (0.614) & (0.934) & (1.273) & (0.036) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Crops}} \\
+\quad Households growing crops (per 10 pp) & $-$2.371$^{***}$ & 0.587 & $-$0.198 & $-$0.027 \\
+ & (0.417) & (0.546) & (0.721) & (0.018) \\
+\addlinespace
+\midrule
+R$^2$ & 0.854 & 0.414 & 0.602 & 0.901 \\
+Sectors & 381 & 381 & 381 & 381 \\
+District clusters & 27 & 27 & 27 & 27 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{0.97\textwidth}\scriptsize
+\textit{Notes:} OLS across the 381 sectors outside Kigali City. Outcomes: (1) \% of households that are tenants of their dwelling and (2) housing quality index (mean of improved floor, improved water, private toilet and brick wall shares), both Census 2022; (3) built-up share of the sector's usable land (GLAD) and (4) log GHSL built-up hectares per km$^2$, both 2020. Features from Census 2022 and fixed geography; park proximity uses the parks' actual boundaries; crops = \% of households that grew crops in the last 12 months. Urban share is left out because it restates the outcomes. No fixed effects. Standard errors clustered by district (27) in parentheses; stars follow wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws): *** $p<0.01$, ** $p<0.05$, * $p<0.1$.
+\end{minipage}
+\end{table}
+\clearpage
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Land-Value Proxies across Sectors, 2022: Random-Forest Block Importance}
+\label{tab:lv_rf}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.8\textheight}
+\begin{tabular}{lcccc}
+\toprule
+ & Renting & Housing & Built-up & ln built-up \\
+ & households & quality & share & per km$^2$ \\
+ & (1) & (2) & (3) & (4) \\
+\midrule
+Density and market access & 0.006 & 0.070 & 0.218 & 1.021 \\
+ & (0.004) & (0.110) & (0.082) & (0.069) \\
+Labour and schooling & 0.374 & 0.208 & 0.461 & 0.106 \\
+ & (0.136) & (0.048) & (0.132) & (0.015) \\
+Agro-climate & 0.203 & 0.298 & 0.090 & 0.010 \\
+ & (0.055) & (0.040) & (0.069) & (0.007) \\
+Crops & 0.302 & 0.050 & 0.043 & 0.015 \\
+ & (0.103) & (0.021) & (0.019) & (0.007) \\
+Park proximity & 0.000 & 0.002 & 0.004 & 0.004 \\
+ & (0.002) & (0.010) & (0.005) & (0.005) \\
+\midrule
+Held-out R$^2$ & 0.779 & 0.089 & 0.571 & 0.844 \\
+Sectors & 381 & 381 & 381 & 381 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{0.97\textwidth}\scriptsize
+\textit{Notes:} Random forest (500 trees, at least 5 sectors per leaf, half the features tried at each split) on the features of Table 1. Five-fold cross-validation with whole districts held out, so the model predicts sectors in districts it has not seen. Each entry is the fall in held-out R$^2$ when the block's columns are permuted together (mean over 20 permutations and 5 folds; standard deviation across folds in parentheses). Importance measures prediction, not causation: correlated blocks share credit, and a block can matter in Table 1 yet add little prediction once the others are known.
+\end{minipage}
+\end{table}
+\end{document}

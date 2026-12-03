@@ -10,6 +10,8 @@ DEFAULT SECTIONS (python micro-analysis/census_park_regressions.py [--drop-ring]
   distance   within-catchment distance to the park (linear and 5 km bands), per wave and pooled; main results without the
              Gishwati-Mukura catchment -> census_park_distance.csv, docs/sector_distance_main.tex, docs/sector_distance_tables.tex
   gishwati   event study of the 2015 Gishwati-Mukura opening, its catchment only, 2012 base -> census_park_gishwati_event.csv
+  landvalue  what predicts land-value proxies across sectors in 2022 (renter share, housing, built-up): OLS and random forest
+             with districts held out -> census_park_landvalue.csv, docs/sector_landvalue_tables.tex
   questions  Q1-Q4, one OLS per Census wave (land: per land-cover year), no sector fixed effects and no base year:
                ln(workers_s) = a_district + b Park_s + lam ln(adults_s) [+ geography controls] + e_s
              Q1 park-adjacent vs interior; Q2 distance to the nearest park gate (bins, nearest-park FE); Q3 visit-share
@@ -1129,6 +1131,48 @@ def distance_panel() -> pd.DataFrame:
     return d
 
 
+def sector_features() -> pd.DataFrame:
+    """Sector x Census wave (2002, 2012, 2022), the 381 sectors outside Kigali: the sector characteristics used by the land-value
+    models (here and in district_land_regressions.py). Shares in %, distances in km.
+      pop, adults           total residents; residents aged 16+ (Census-weighted)
+      density               residents per km2 of total sector area
+      services_sh, nonfarm_sh   services and non-farm workers as % of workers with a stated industry
+      years, secondary      mean years of schooling and % with secondary schooling (census_sector_education_panel.csv)
+      housing               mean of improved floor, improved water, private toilet, brick wall (% of households)
+      urban                 % of residents in urban areas
+      km_park, touch        distance from the centroid to the nearest national park and whether the sector touches it; before
+                            2015 (waves 2002, 2012) Gishwati-Mukura is not a park, so the nearest of the other three
+      dist_road, dist_kigali, elev, slope, rain   fixed geography (OSM trunk and primary roads, DEM, CHIRPS 1981-2002)"""
+    d = pd.read_csv(PANEL)[["sid", "wave", "adults", "nonfarm", "services", "farm"]]
+    d = d.merge(pd.read_csv(P.HARM_PANELS / "sector_pop_total.csv"), on=["sid", "wave"], validate="1:1")
+    d = d.merge(pd.read_csv(P.HARMONIZED / "census_sector_education_panel.csv")[["sid", "wave", "years", "secondary"]],
+                on=["sid", "wave"], how="left", validate="1:1")
+    h = pd.read_csv(P.HARMONIZED / "census_sector_housing_panel.csv")
+    h["housing"] = 100 * h[["improved_floor", "improved_water", "private_toilet", "wall_brick"]].mean(axis=1)
+    d = d.merge(h[["sid", "wave", "housing"]], on=["sid", "wave"], how="left", validate="1:1")
+    d = d.merge(pd.read_csv(P.HARM_PANELS / "sector_urban_share.csv"), on=["sid", "wave"], how="left", validate="1:1")
+    c = pd.read_csv(CATCHMENT)[["sid", "district_id", "km_park", "touch", "km_park_pre", "touch_pre"]]
+    d = d.merge(c, on="sid", validate="m:1")
+    pre = d.wave < 2015
+    d["km_park"] = np.where(pre, d.km_park_pre, d.km_park)
+    d["touch"] = np.where(pre, d.touch_pre, d.touch)
+    x = pd.read_csv(SECTORS)[["sid", "unit_km2"]]
+    geo = (pd.read_csv(P.GEO / "raster/sector_terrain.csv")[["sid", "elev_mean", "slope_mean"]]
+           .merge(pd.read_csv(P.GEO / "raster/sector_rainfall.csv")[["sid", "rain_mean"]], on="sid")
+           .merge(pd.read_csv(P.GEO / "roads/sector_distances.csv")[["sid", "log_dist_road", "log_dist_kigali"]], on="sid"))
+    d = d.merge(x, on="sid", validate="m:1").merge(geo, on="sid", validate="m:1")
+    workers = d.farm + d.nonfarm
+    d["services_sh"], d["nonfarm_sh"] = 100 * d.services / workers, 100 * d.nonfarm / workers
+    d["density"] = d.pop_total / d.unit_km2
+    d["urban"] = 100 * d.urban_sh
+    d["secondary"] = 100 * d.secondary
+    d = d.rename(columns={"pop_total": "pop", "elev_mean": "elev", "slope_mean": "slope", "rain_mean": "rain"})
+    d["dist_road"], d["dist_kigali"] = np.exp(d.log_dist_road), np.exp(d.log_dist_kigali)
+    keep = ["sid", "district_id", "wave", "pop", "adults", "unit_km2", "density", "services_sh", "nonfarm_sh", "years", "secondary",
+            "housing", "urban", "km_park", "touch", "dist_road", "dist_kigali", "elev", "slope", "rain"]
+    return d[keep]
+
+
 def distance_run(d, y, label, design, sample, fes, area="log_area", sset="all"):
     parks = sorted(d.cat.unique())
     if design == "linear":
@@ -1235,6 +1279,142 @@ def section_gishwati():
     pd.DataFrame(ES_ROWS).to_csv(out, index=False)
     _log(f"-> {out}")
     tex_distance_main()
+
+
+# ---------------------------------------------------------------------------- land-value proxies by sector (2022 cross-section)
+LV_BLOCKS = {
+    "Park proximity": [("touch", "Touches a national park"), ("ln_km_park", "Log distance to nearest park (km)")],
+    "Density and market access": [("ln_density", "Log residents per km$^2$"), ("ln_dist_road", "Log distance to trunk/primary road"),
+                                  ("ln_dist_kigali", "Log distance to Kigali"), ("ln_area", "Log sector area")],
+    "Agro-climate": [("elev100", "Elevation (per 100 m)"), ("slope", "Slope (degrees)"), ("rain100", "Rainfall (per 100 mm)")],
+    "Labour and schooling": [("services10", "Services share of workers (per 10 pp)"),
+                             ("secondary10", "Adults with secondary schooling (per 10 pp)")],
+    "Crops": [("grew_crops10", "Households growing crops (per 10 pp)")],
+}
+LV_OUTCOMES = [("renter", "Households renting their dwelling (%)"), ("housing", "Housing quality index (0--100)"),
+               ("built_pp", "Built-up share of usable land, 2020 (pp)"), ("ln_built_km2", "Log built-up ha per km$^2$, 2020")]
+LV_ROWS = []
+
+
+def landvalue_panel() -> pd.DataFrame:
+    """The 381 sectors outside Kigali, Census 2022 features (sector_features) plus: renter = % of households that are tenants
+    of their dwelling; grew_crops = % of households that grew crops in the last 12 months (both Census 2022 household file,
+    household-weighted); built-up share of usable land (GLAD) and GHSL built-up ha per km2, 2020."""
+    hh, _ = pyreadstat.read_dta(str(P.NISR / "Census-PHC/3_Final/Census_pooled_household.dta"),
+                                usecols=["census_wave", "census_sector", "census_household_weight", "census_weight",
+                                         "census_tenure_2022", "census_grew_crops_2022"])
+    hh = hh[hh.census_wave.astype(str) == "2022"].copy()
+    hh["w"] = hh.census_household_weight.fillna(hh.census_weight).fillna(1.0)
+    hh["sid"] = hh.census_sector.astype(int)
+    t = hh[hh.census_tenure_2022.isin(range(1, 8))]
+    c = hh[hh.census_grew_crops_2022.isin((1, 2))]
+    ren = t.groupby("sid").apply(lambda g: 100 * np.average(g.census_tenure_2022 == 2, weights=g.w), include_groups=False).rename("renter")
+    crp = c.groupby("sid").apply(lambda g: 100 * np.average(g.census_grew_crops_2022 == 1, weights=g.w), include_groups=False).rename("grew_crops")
+    d = sector_features()
+    d = d[d.wave == 2022].merge(ren.reset_index(), on="sid", how="left").merge(crp.reset_index(), on="sid", how="left")
+    a = pd.read_csv(LAND_PATH, usecols=["sid", "year", "built_sh"]).query("year == 2020")
+    g = pd.read_csv(GHSL_PATH, usecols=["sid", "year", "built_total_ha"]).query("year == 2020")
+    d = d.merge(a[["sid", "built_sh"]], on="sid", how="left").merge(g[["sid", "built_total_ha"]], on="sid", how="left")
+    d["built_pp"] = 100 * d.built_sh
+    d["ln_built_km2"] = np.log(d.built_total_ha / d.unit_km2)
+    d["ln_km_park"], d["ln_density"] = np.log(d.km_park.clip(lower=0.1)), np.log(d.density)
+    d["ln_dist_road"], d["ln_dist_kigali"], d["ln_area"] = np.log(d.dist_road), np.log(d.dist_kigali), np.log(d.unit_km2)
+    d["elev100"], d["rain100"] = d.elev / 100, d.rain / 100
+    d["services10"], d["secondary10"], d["grew_crops10"] = d.services_sh / 10, d.secondary / 10, d.grew_crops / 10
+    return d
+
+
+def section_landvalue():
+    """What predicts land-value proxies across the 381 sectors (2022): renter share, housing quality, built-up share (2020),
+    log built-up ha per km2 (2020). (1) OLS on every feature, no fixed effects, standard errors clustered by district (27),
+    wild cluster restricted bootstrap p-values. (2) Random forest (500 trees, at least 5 sectors per leaf), 5-fold
+    cross-validation with whole districts held out; block importance = fall in held-out R2 when the block's columns are
+    permuted together (mean over 20 permutations and 5 folds). Urban share is left out: it is close to a restatement of
+    the built-up and housing outcomes. -> census_park_landvalue.csv, docs/sector_landvalue_tables.tex"""
+    from sklearn.ensemble import RandomForestRegressor
+    from sklearn.model_selection import GroupKFold
+    d = landvalue_panel()
+    feats = [v for b in LV_BLOCKS.values() for v, _ in b]
+    assert d[feats + [y for y, _ in LV_OUTCOMES]].notna().all().all(), "missing values in the land-value panel"
+    rng = np.random.default_rng(0)
+    for y, label in LV_OUTCOMES:
+        est, n, g = fe_ols(d, y, feats, [], "district_id")
+        X = np.column_stack([np.ones(len(d)), d[feats].values])
+        b = np.linalg.lstsq(X, d[y].values, rcond=None)[0]
+        r2 = 1 - ((d[y].values - X @ b) ** 2).sum() / ((d[y] - d[y].mean()) ** 2).sum()
+        for t in feats:
+            LV_ROWS.append({"method": "OLS", "outcome": y, "label": label, "term": t, "coef": est.loc[t, "coef"],
+                            "se": est.loc[t, "se"], "p": est.loc[t, "p_wcb"], "obs": n, "clusters": g})
+        LV_ROWS.append({"method": "OLS", "outcome": y, "label": label, "term": "r2", "coef": r2, "obs": n})
+        r2s, imp = [], {k: [] for k in LV_BLOCKS}
+        for tr, te in GroupKFold(5).split(d, d[y], d.district_id):
+            m = RandomForestRegressor(n_estimators=500, min_samples_leaf=5, max_features=0.5, random_state=0, n_jobs=-1)
+            m.fit(d.iloc[tr][feats], d.iloc[tr][y])
+            yt = d.iloc[te][y].values
+            base = 1 - ((yt - m.predict(d.iloc[te][feats])) ** 2).sum() / ((yt - yt.mean()) ** 2).sum()
+            r2s.append(base)
+            for k, vs in LV_BLOCKS.items():
+                cols = [v for v, _ in vs]
+                dr = []
+                for _ in range(20):
+                    Xp = d.iloc[te][feats].copy()
+                    Xp[cols] = Xp[cols].values[rng.permutation(len(Xp))]
+                    dr.append(base - (1 - ((yt - m.predict(Xp)) ** 2).sum() / ((yt - yt.mean()) ** 2).sum()))
+                imp[k].append(np.mean(dr))
+        LV_ROWS.append({"method": "Random forest", "outcome": y, "label": label, "term": "r2", "coef": np.mean(r2s), "se": np.std(r2s)})
+        for k in LV_BLOCKS:
+            LV_ROWS.append({"method": "Random forest", "outcome": y, "label": label, "term": k, "coef": np.mean(imp[k]), "se": np.std(imp[k])})
+        _log(f"[landvalue] {label}: OLS R2 {r2:.2f}, touch {est.loc['touch','coef']:+.2f} [{est.loc['touch','p_wcb']:.3f}], "
+             f"ln_km_park {est.loc['ln_km_park','coef']:+.2f} [{est.loc['ln_km_park','p_wcb']:.3f}]; RF held-out R2 {np.mean(r2s):.2f}; "
+             + ", ".join(f"{k} {np.mean(v):.3f}" for k, v in sorted(imp.items(), key=lambda kv: -np.mean(kv[1]))))
+    out = P.TABLES_REG / "census_park_landvalue.csv"
+    pd.DataFrame(LV_ROWS).to_csv(out, index=False)
+    _log(f"-> {out}")
+    tex_landvalue(d)
+
+
+def tex_landvalue(d):
+    r = pd.DataFrame(LV_ROWS)
+    o, rf = r[r.method == "OLS"], r[r.method == "Random forest"]
+    outs = [y for y, _ in LV_OUTCOMES]
+    lines = []
+    for block, vs in LV_BLOCKS.items():
+        lines.append(rf"\multicolumn{{5}}{{l}}{{\textit{{{block}}}}} \\")
+        for v, lab in vs:
+            c = [_dist_cell(tex_pick(o.rename(columns={"p": "p_wcb"}), outcome=y, term=v), 3) for y in outs]
+            lines += [rf"\quad {lab} & " + " & ".join(x[0] for x in c) + r" \\", " & " + " & ".join(x[1] for x in c) + r" \\"]
+        lines.append(r"\addlinespace")
+    foot = ["R$^2$ & " + " & ".join(f"{tex_pick(o, outcome=y, term='r2').coef:.3f}" for y in outs) + r" \\",
+            "Sectors & " + " & ".join(f"{len(d)}" for _ in outs) + r" \\", r"District clusters & 27 & 27 & 27 & 27 \\"]
+    header = [r" & Renting & Housing & Built-up & ln built-up \\", r" & households (\%) & quality & share (pp) & ha per km$^2$ \\",
+              r" & (1) & (2) & (3) & (4) \\"]
+    note = (r"OLS across the 381 sectors outside Kigali City. Outcomes: (1) \% of households that are tenants of their dwelling "
+            r"and (2) housing quality index (mean of improved floor, improved water, private toilet and brick wall shares), both "
+            r"Census 2022; (3) built-up share of the sector's usable land (GLAD) and (4) log GHSL built-up hectares per km$^2$, "
+            r"both 2020. Features from Census 2022 and fixed geography; park proximity uses the parks' actual boundaries; crops = "
+            r"\% of households that grew crops in the last 12 months. Urban share is left out because it restates the outcomes. "
+            r"No fixed effects. Standard errors clustered by district (27) in parentheses; stars follow wild cluster restricted "
+            r"bootstrap p-values (Webb weights, 9,999 draws): " + STAR_NOTE + ".")
+    t1 = _tex_wrap("Land-Value Proxies across Sectors, 2022: OLS", "tab:lv_ols", 4, header, lines, foot, note)
+    order = sorted(LV_BLOCKS, key=lambda k: -rf[(rf.term == k)].coef.mean())
+    l2 = []
+    for k in order:
+        c = [tex_pick(rf, outcome=y, term=k) for y in outs]
+        l2 += [rf"{k} & " + " & ".join(tex_fmt(x.coef, 3) for x in c) + r" \\", " & " + " & ".join(f"({tex_fmt(x.se, 3)})" for x in c) + r" \\"]
+    foot2 = ["Held-out R$^2$ & " + " & ".join(tex_fmt(tex_pick(rf, outcome=y, term='r2').coef, 3) for y in outs) + r" \\",
+             "Sectors & " + " & ".join(f"{len(d)}" for _ in outs) + r" \\"]
+    note2 = (r"Random forest (500 trees, at least 5 sectors per leaf, half the features tried at each split) on the features "
+             r"of Table 1. Five-fold cross-validation with whole districts held out, so the model predicts sectors in districts "
+             r"it has not seen. Each entry is the fall in held-out R$^2$ when the block's columns are permuted together (mean over "
+             r"20 permutations and 5 folds; standard deviation across folds in parentheses). Importance measures prediction, not "
+             r"causation: correlated blocks share credit, and a block can matter in Table 1 yet add little prediction once the "
+             r"others are known.")
+    t2 = _tex_wrap("Land-Value Proxies across Sectors, 2022: Random-Forest Block Importance", "tab:lv_rf", 4,
+                   [r" & Renting & Housing & Built-up & ln built-up \\", r" & households & quality & share & per km$^2$ \\",
+                    r" & (1) & (2) & (3) & (4) \\"], l2, foot2, note2)
+    _tex_doc([t1, r"\clearpage", t2], "sector_landvalue_tables.tex")
+
+
 
 
 PARK_LABEL = {"akagera": "Akagera", "gishwati_mukura": "Gishwati--Mukura", "nyungwe": "Nyungwe", "volcanoes": "Volcanoes"}
@@ -1647,7 +1827,7 @@ def section_logs():
 
 
 SECTIONS = {"outcomes": section_outcomes, "catchments": section_catchments, "distance": section_distance,
-            "gishwati": section_gishwati, "questions": section_questions}
+            "gishwati": section_gishwati, "landvalue": section_landvalue, "questions": section_questions}
 LEGACY = {"gap": section_gap, "person": section_person, "migration": section_migration, "levels": section_levels,
           "eicv_check": section_eicv_check, "status": section_status, "logs": section_logs, "land": section_land,
           "shift": section_shift, "opening": section_opening}

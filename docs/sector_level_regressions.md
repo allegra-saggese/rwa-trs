@@ -73,3 +73,12 @@ Tables: main results and event study `docs/sector_distance_main.pdf`; robustness
 ## Not run
 
 No-ring versions of R8-R12 and of the person-level lasso.
+
+## Drivers of land rent and land-value proxies
+
+| # | Regression | Sample | Outcome | Features | Method |
+|---|---|---|---|---|---|
+| L1 | Parcel rent (`district_land_regressions.py`, sections `parcels`, `rent_drivers`) | 22,035 rented parcels, EICV 2011, 2014, 2017, 27 districts outside Kigali | ln annual rent per ha, 2014 RWF (trimmed 1st-99th pct by round) | District (Census, interpolated): park share and log distance to park, log density, log distance to road and Kigali, urban, elevation, slope, rain, services share, secondary schooling. Parcel: log area, irrigated, erosion protection, urban. Household: head education, sex, age, size. Crop mix (harvest-value shares) | OLS in four blocks (round FE; col 4 district FE), wild bootstrap by district; double lasso for the park terms; gradient boosting, districts held out, grouped permutation importance |
+| L2 | Sector land-value proxies (`census_park_regressions.py`, section `landvalue`) | 381 sectors, 2022 | % renting households; housing index; built-up share of usable land 2020; ln GHSL built-up ha per km2 2020 | Touch park, log distance to park, log density, log distance to road and Kigali, log area, elevation, slope, rain, services share, secondary schooling, % households growing crops | OLS (district-clustered, wild bootstrap); random forest, districts held out, grouped permutation importance |
+
+Tables: `docs/rent_drivers_tables.pdf` (L1), `docs/sector_landvalue_tables.pdf` (L2). The parcel file `analysis-panels/eicv_rent_parcels.csv` is rebuilt from the EICV parcel modules (2_Intermediate); its district means match the older `district-land-prices.csv` (correlation 0.99 by round).
