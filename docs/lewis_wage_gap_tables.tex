@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in,landscape]{geometry}
+\usepackage{booktabs,threeparttable,amsmath,amssymb}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Crop Production Function with Family Labour in Days and Hours, 2SLS (W1)}
+\begin{threeparttable}
+\begin{tabular}{lcccccccc}
+\toprule
+\multicolumn{9}{c}{$\ln Q_h=\alpha_{d(h)}+\alpha_X\ln X_h+\lambda\ln\text{Land}_h+Z_h'\gamma+\varepsilon_h,\quad X\in\{D^{fam},H^{fam}\}$} \\
+\midrule
+ & \multicolumn{4}{c}{EICV5 (2016/17)} & \multicolumn{4}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & Own farm only & Own farm only & All farm & All farm & Own farm only & Own farm only & All farm & All farm \\
+ & Days & Hours & Days & Hours & Days & Hours & Days & Hours \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+\midrule
+$\ln D^{fam}_h$ (family farm days) & 0.480*** &  & 0.399*** &  & 0.481*** &  & 0.409*** &  \\
+ & (0.122) &  & (0.042) &  & (0.103) &  & (0.038) &  \\
+ & [0.000] &  & [0.000] &  & [0.000] &  & [0.000] &  \\
+$\ln H^{fam}_h$ (family farm hours) &  & 0.432*** &  & 0.388*** &  & 0.489*** &  & 0.389*** \\
+ &  & (0.111) &  & (0.041) &  & (0.109) &  & (0.037) \\
+ &  & [0.000] &  & [0.000] &  & [0.000] &  & [0.000] \\
+$\ln\text{Land}_h$ & 0.345*** & 0.335*** & 0.397*** & 0.383*** & 0.401*** & 0.373*** & 0.484*** & 0.474*** \\
+ & (0.035) & (0.036) & (0.015) & (0.016) & (0.034) & (0.038) & (0.015) & (0.015) \\
+Head female & -0.046 & -0.035 & -0.029 & -0.021 & -0.007 & 0.030 & -0.045 & -0.045 \\
+ & (0.095) & (0.098) & (0.029) & (0.030) & (0.080) & (0.088) & (0.026) & (0.026) \\
+Head age & 0.005 & 0.005 & 0.027 & 0.026 & 0.002 & 0.001 & 0.015 & 0.015 \\
+ & (0.010) & (0.011) & (0.004) & (0.004) & (0.009) & (0.009) & (0.004) & (0.004) \\
+Head age$^2$/100 & -0.003 & -0.002 & -0.021 & -0.020 & 0.000 & 0.002 & -0.011 & -0.010 \\
+ & (0.010) & (0.010) & (0.004) & (0.004) & (0.009) & (0.009) & (0.004) & (0.004) \\
+Head: some primary (1--5 yrs) & 0.068 & 0.059 & 0.045 & 0.044 & 0.041 & 0.031 & 0.056 & 0.049 \\
+ & (0.067) & (0.066) & (0.021) & (0.021) & (0.053) & (0.055) & (0.020) & (0.021) \\
+Head: primary complete & 0.129 & 0.126 & 0.089 & 0.085 & 0.155 & 0.143 & 0.087 & 0.080 \\
+ & (0.075) & (0.074) & (0.027) & (0.026) & (0.071) & (0.073) & (0.027) & (0.027) \\
+Head: post-primary & 0.117 & 0.089 & 0.142 & 0.152 & 0.213 & 0.230 & 0.157 & 0.169 \\
+ & (0.118) & (0.117) & (0.043) & (0.043) & (0.133) & (0.142) & (0.042) & (0.043) \\
+Members aged 0--15 & 0.050 & 0.048 & 0.050 & 0.050 & 0.060 & 0.062 & 0.051 & 0.051 \\
+ & (0.018) & (0.018) & (0.006) & (0.006) & (0.015) & (0.015) & (0.005) & (0.006) \\
+Members aged 65+ & -0.102 & -0.089 & 0.010 & 0.006 & -0.072 & -0.053 & -0.041 & -0.031 \\
+ & (0.068) & (0.069) & (0.031) & (0.031) & (0.067) & (0.070) & (0.028) & (0.029) \\
+Mean schooling, members 16--64 (yrs) & 0.018 & 0.018 & 0.051 & 0.051 & 0.034 & 0.032 & 0.050 & 0.052 \\
+ & (0.010) & (0.010) & (0.004) & (0.004) & (0.009) & (0.010) & (0.004) & (0.004) \\
+Share female, members 16--64 & -0.091 & -0.084 & -0.120 & -0.129 & 0.049 & 0.062 & -0.043 & -0.046 \\
+ & (0.089) & (0.090) & (0.038) & (0.038) & (0.075) & (0.079) & (0.034) & (0.034) \\
+Urban & -0.269 & -0.252 & -0.341 & -0.311 & -0.093 & -0.089 & -0.062 & -0.055 \\
+ & (0.159) & (0.164) & (0.058) & (0.058) & (0.137) & (0.140) & (0.045) & (0.046) \\
+\midrule
+First stage: coef. on $\ln N^{16\text{--}64}_h$ & 0.520 (0.052) & 0.577 (0.067) & 0.574 (0.021) & 0.591 (0.024) & 0.562 (0.047) & 0.553 (0.057) & 0.554 (0.018) & 0.583 (0.021) \\
+First-stage F & 99 & 74 & 733 & 595 & 146 & 93 & 907 & 754 \\
+Households (observations) & 1,172 & 1,172 & 11,168 & 11,168 & 1,224 & 1,224 & 11,707 & 11,707 \\
+Clusters & 679 & 679 & 1,077 & 1,077 & 680 & 680 & 1,077 & 1,077 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Households outside Kigali City that cultivated land and report a positive harvest value. 2SLS: the family labour measure is instrumented by $\ln N^{16\text{--}64}_h$ (members aged 16--64); district and interview-month fixed effects; standard errors clustered by village; conventional cluster-robust p-values in brackets for the labour and land terms. $D^{fam}_h$ ($H^{fam}_h$): sum over own-farm jobs of months $\times$ 4.33 $\times$ days (hours) per week; days and hours per week from the last 7 days, or the round median for jobs not worked that week. Samples. All farm: every farm household. Farm work only: no member has a non-farm job (members may work for wages on other farms). Own farm only: no member has any job off the household's own farm. Own farm, $<$25\% sold: own-farm-only households selling less than a quarter of their harvest value. Head education omitted category: no schooling. 
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Production Function Robustness: Interview Month and Crop Mix, EICV5 (2016/17) (W1C)}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccc}
+\toprule
+\multicolumn{11}{c}{$\ln Q_h=\alpha_{d(h)}+\mu_{m(h)}+\alpha_D\ln D^{fam}_h+\lambda\ln\text{Land}_h+Z_h'\gamma\;[+\textstyle\sum_c\theta_c s_{ch}]+\varepsilon_h$} \\
+\midrule
+ & \multicolumn{3}{c}{All farm households} & \multicolumn{7}{c}{By main crop} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-11}
+ & District FE & + Month FE & + Crop shares & Banana & Pulses & Sweet potato & Cereals & Cassava & Irish potato & Other \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
+\midrule
+$\ln D^{fam}_h$ (family farm days) & 0.392*** & 0.399*** & 0.386*** & 0.684*** & 0.387*** & 0.354*** & 0.435*** & 0.278* & 0.734** & 0.323** \\
+ & (0.043) & (0.042) & (0.041) & (0.124) & (0.065) & (0.081) & (0.110) & (0.147) & (0.317) & (0.136) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.058] & [0.020] & [0.018] \\
+$\ln\text{Land}_h$ & 0.403*** & 0.397*** & 0.367*** & 0.272*** & 0.358*** & 0.311*** & 0.439*** & 0.409*** & 0.456*** & 0.443*** \\
+ & (0.015) & (0.015) & (0.015) & (0.039) & (0.022) & (0.037) & (0.035) & (0.055) & (0.067) & (0.039) \\
+Head female & -0.028 & -0.029 & -0.009 & 0.094 & -0.017 & -0.132 & 0.031 & 0.166 & -0.084 & -0.060 \\
+ & (0.030) & (0.029) & (0.028) & (0.090) & (0.043) & (0.062) & (0.080) & (0.116) & (0.156) & (0.097) \\
+Head age & 0.027 & 0.027 & 0.026 & 0.039 & 0.017 & 0.033 & 0.028 & 0.026 & -0.016 & 0.039 \\
+ & (0.004) & (0.004) & (0.004) & (0.014) & (0.007) & (0.009) & (0.013) & (0.012) & (0.020) & (0.016) \\
+Head age$^2$/100 & -0.022 & -0.021 & -0.020 & -0.034 & -0.010 & -0.025 & -0.026 & -0.013 & 0.013 & -0.035 \\
+ & (0.004) & (0.004) & (0.004) & (0.013) & (0.007) & (0.009) & (0.013) & (0.012) & (0.019) & (0.015) \\
+Head: some primary (1--5 yrs) & 0.042 & 0.045 & 0.041 & 0.133 & 0.027 & 0.033 & 0.081 & 0.052 & -0.109 & 0.048 \\
+ & (0.021) & (0.021) & (0.020) & (0.069) & (0.033) & (0.042) & (0.059) & (0.086) & (0.118) & (0.062) \\
+Head: primary complete & 0.083 & 0.089 & 0.081 & 0.145 & 0.132 & 0.030 & 0.060 & -0.055 & -0.111 & 0.151 \\
+ & (0.027) & (0.027) & (0.026) & (0.081) & (0.041) & (0.057) & (0.074) & (0.115) & (0.140) & (0.082) \\
+Head: post-primary & 0.127 & 0.142 & 0.138 & 0.373 & 0.099 & -0.102 & 0.158 & 0.251 & -0.125 & 0.230 \\
+ & (0.043) & (0.043) & (0.041) & (0.138) & (0.072) & (0.102) & (0.128) & (0.185) & (0.193) & (0.135) \\
+Members aged 0--15 & 0.049 & 0.050 & 0.049 & 0.059 & 0.037 & 0.048 & 0.039 & 0.073 & 0.090 & 0.055 \\
+ & (0.006) & (0.006) & (0.006) & (0.019) & (0.009) & (0.013) & (0.015) & (0.025) & (0.031) & (0.019) \\
+Members aged 65+ & 0.006 & 0.010 & 0.008 & 0.063 & -0.048 & -0.104 & 0.089 & -0.246 & 0.099 & 0.147 \\
+ & (0.032) & (0.031) & (0.029) & (0.076) & (0.052) & (0.070) & (0.093) & (0.107) & (0.156) & (0.090) \\
+Mean schooling, members 16--64 (yrs) & 0.050 & 0.051 & 0.047 & 0.054 & 0.050 & 0.046 & 0.052 & 0.033 & 0.088 & 0.028 \\
+ & (0.004) & (0.004) & (0.004) & (0.013) & (0.007) & (0.009) & (0.012) & (0.020) & (0.021) & (0.013) \\
+Share female, members 16--64 & -0.124 & -0.120 & -0.100 & -0.294 & -0.011 & -0.067 & -0.282 & -0.267 & 0.077 & -0.138 \\
+ & (0.039) & (0.038) & (0.037) & (0.114) & (0.063) & (0.090) & (0.105) & (0.154) & (0.253) & (0.115) \\
+Urban & -0.427 & -0.341 & -0.287 & -0.265 & -0.323 & -0.379 & -0.216 & -0.338 & -0.078 & -0.394 \\
+ & (0.053) & (0.058) & (0.056) & (0.176) & (0.079) & (0.145) & (0.115) & (0.179) & (0.232) & (0.123) \\
+Share banana &  &  & 0.943 &  &  &  &  &  &  &  \\
+ &  &  & (0.111) &  &  &  &  &  &  &  \\
+Share beans and other pulses &  &  & -0.446 &  &  &  &  &  &  &  \\
+ &  &  & (0.098) &  &  &  &  &  &  &  \\
+Share irish potato &  &  & 0.975 &  &  &  &  &  &  &  \\
+ &  &  & (0.117) &  &  &  &  &  &  &  \\
+Share sweet potato &  &  & 0.733 &  &  &  &  &  &  &  \\
+ &  &  & (0.101) &  &  &  &  &  &  &  \\
+Share cassava &  &  & 0.253 &  &  &  &  &  &  &  \\
+ &  &  & (0.122) &  &  &  &  &  &  &  \\
+Share maize, sorghum and other cereals &  &  & 0.552 &  &  &  &  &  &  &  \\
+ &  &  & (0.106) &  &  &  &  &  &  &  \\
+Share coffee &  &  & 1.167 &  &  &  &  &  &  &  \\
+ &  &  & (0.186) &  &  &  &  &  &  &  \\
+\midrule
+Interview-month FE & No & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+First stage: coef. on $\ln N^{16\text{--}64}_h$ & 0.577 (0.021) & 0.574 (0.021) & 0.572 (0.021) & 0.553 (0.056) & 0.566 (0.039) & 0.691 (0.055) & 0.579 (0.056) & 0.639 (0.078) & 0.408 (0.105) & 0.571 (0.059) \\
+First-stage F & 732 & 733 & 733 & 99 & 211 & 156 & 107 & 66 & 15 & 94 \\
+Median MPL (RWF per day) & 223 & 228 & 220 & 478 & 178 & 217 & 279 & 143 & 630 & 186 \\
+Households (observations) & 11,168 & 11,168 & 11,168 & 1,294 & 3,768 & 1,670 & 1,386 & 751 & 583 & 1,561 \\
+Clusters & 1,077 & 1,077 & 1,077 & 564 & 957 & 562 & 585 & 390 & 183 & 747 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} All farm households outside Kigali City. 2SLS: $\ln D^{fam}_h$ instrumented by $\ln N^{16\text{--}64}_h$; district fixed effects in all columns, interview-month fixed effects $\mu_{m(h)}$ in (2)--(10); standard errors clustered by village; conventional cluster-robust p-values in brackets for the labour and land terms. $s_{ch}$: share of crop group $c$ in harvest value $Q_h$ (omitted: other crops -- vegetables, fruit, yam, oilseeds). Main crop: the group with the largest share; coffee (fewer than 300 households) has no column. Crop choice responds to household labour, so (3)--(10) are robustness checks. Median MPL: $\hat\alpha_D\times Q_h/D^{fam}_h$. Head education omitted category: no schooling. 
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Production Function Robustness: Interview Month and Crop Mix, EICV4 (2013/14) (W1C)}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccc}
+\toprule
+\multicolumn{11}{c}{$\ln Q_h=\alpha_{d(h)}+\mu_{m(h)}+\alpha_D\ln D^{fam}_h+\lambda\ln\text{Land}_h+Z_h'\gamma\;[+\textstyle\sum_c\theta_c s_{ch}]+\varepsilon_h$} \\
+\midrule
+ & \multicolumn{3}{c}{All farm households} & \multicolumn{7}{c}{By main crop} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-11}
+ & District FE & + Month FE & + Crop shares & Banana & Pulses & Sweet potato & Cereals & Cassava & Irish potato & Other \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
+\midrule
+$\ln D^{fam}_h$ (family farm days) & 0.408*** & 0.409*** & 0.398*** & 0.395*** & 0.466*** & 0.569*** & 0.312*** & 0.308*** & 0.589*** & 0.281** \\
+ & (0.038) & (0.038) & (0.037) & (0.090) & (0.075) & (0.072) & (0.115) & (0.094) & (0.208) & (0.120) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.007] & [0.001] & [0.005] & [0.019] \\
+$\ln\text{Land}_h$ & 0.485*** & 0.484*** & 0.458*** & 0.427*** & 0.457*** & 0.309*** & 0.543*** & 0.437*** & 0.588*** & 0.601*** \\
+ & (0.015) & (0.015) & (0.014) & (0.036) & (0.026) & (0.025) & (0.042) & (0.032) & (0.062) & (0.049) \\
+Head female & -0.046 & -0.045 & -0.024 & -0.099 & 0.038 & -0.065 & -0.109 & -0.025 & -0.003 & -0.029 \\
+ & (0.026) & (0.026) & (0.025) & (0.060) & (0.052) & (0.050) & (0.074) & (0.065) & (0.145) & (0.068) \\
+Head age & 0.015 & 0.015 & 0.015 & 0.019 & 0.013 & 0.011 & 0.018 & 0.023 & 0.005 & 0.018 \\
+ & (0.004) & (0.004) & (0.004) & (0.009) & (0.007) & (0.009) & (0.010) & (0.009) & (0.015) & (0.011) \\
+Head age$^2$/100 & -0.011 & -0.011 & -0.011 & -0.016 & -0.009 & -0.007 & -0.015 & -0.014 & -0.006 & -0.012 \\
+ & (0.004) & (0.004) & (0.004) & (0.009) & (0.007) & (0.010) & (0.010) & (0.009) & (0.014) & (0.011) \\
+Head: some primary (1--5 yrs) & 0.057 & 0.056 & 0.054 & 0.033 & 0.069 & -0.063 & 0.054 & 0.148 & 0.019 & 0.099 \\
+ & (0.020) & (0.020) & (0.020) & (0.052) & (0.039) & (0.040) & (0.062) & (0.055) & (0.095) & (0.061) \\
+Head: primary complete & 0.087 & 0.087 & 0.087 & 0.127 & 0.011 & -0.097 & 0.118 & 0.241 & 0.112 & 0.234 \\
+ & (0.027) & (0.027) & (0.026) & (0.069) & (0.051) & (0.054) & (0.081) & (0.072) & (0.121) & (0.079) \\
+Head: post-primary & 0.160 & 0.157 & 0.161 & 0.105 & 0.090 & 0.066 & 0.041 & 0.169 & 0.354 & 0.310 \\
+ & (0.042) & (0.042) & (0.040) & (0.098) & (0.074) & (0.100) & (0.136) & (0.136) & (0.157) & (0.122) \\
+Members aged 0--15 & 0.051 & 0.051 & 0.053 & 0.032 & 0.059 & 0.062 & 0.008 & 0.037 & 0.062 & 0.074 \\
+ & (0.005) & (0.005) & (0.005) & (0.013) & (0.010) & (0.012) & (0.015) & (0.015) & (0.023) & (0.019) \\
+Members aged 65+ & -0.040 & -0.041 & -0.030 & 0.005 & -0.002 & -0.076 & -0.043 & -0.131 & -0.055 & -0.022 \\
+ & (0.028) & (0.028) & (0.027) & (0.065) & (0.053) & (0.070) & (0.098) & (0.082) & (0.143) & (0.088) \\
+Mean schooling, members 16--64 (yrs) & 0.050 & 0.050 & 0.046 & 0.049 & 0.050 & 0.050 & 0.051 & 0.059 & 0.049 & 0.030 \\
+ & (0.004) & (0.004) & (0.004) & (0.010) & (0.008) & (0.009) & (0.013) & (0.013) & (0.020) & (0.014) \\
+Share female, members 16--64 & -0.042 & -0.043 & -0.040 & -0.021 & -0.065 & 0.066 & 0.061 & -0.121 & 0.043 & -0.238 \\
+ & (0.034) & (0.034) & (0.033) & (0.076) & (0.066) & (0.078) & (0.111) & (0.098) & (0.175) & (0.099) \\
+Urban & -0.041 & -0.062 & -0.036 & 0.008 & -0.065 & -0.131 & 0.096 & -0.129 & -0.136 & 0.000 \\
+ & (0.044) & (0.045) & (0.043) & (0.117) & (0.061) & (0.129) & (0.106) & (0.122) & (0.119) & (0.108) \\
+Share banana &  &  & 0.866 &  &  &  &  &  &  &  \\
+ &  &  & (0.107) &  &  &  &  &  &  &  \\
+Share beans and other pulses &  &  & -0.570 &  &  &  &  &  &  &  \\
+ &  &  & (0.108) &  &  &  &  &  &  &  \\
+Share irish potato &  &  & 0.594 &  &  &  &  &  &  &  \\
+ &  &  & (0.117) &  &  &  &  &  &  &  \\
+Share sweet potato &  &  & 0.132 &  &  &  &  &  &  &  \\
+ &  &  & (0.102) &  &  &  &  &  &  &  \\
+Share cassava &  &  & 0.357 &  &  &  &  &  &  &  \\
+ &  &  & (0.112) &  &  &  &  &  &  &  \\
+Share maize, sorghum and other cereals &  &  & 0.222 &  &  &  &  &  &  &  \\
+ &  &  & (0.114) &  &  &  &  &  &  &  \\
+Share coffee &  &  & 0.631 &  &  &  &  &  &  &  \\
+ &  &  & (0.220) &  &  &  &  &  &  &  \\
+\midrule
+Interview-month FE & No & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+First stage: coef. on $\ln N^{16\text{--}64}_h$ & 0.555 (0.018) & 0.554 (0.018) & 0.552 (0.018) & 0.551 (0.043) & 0.519 (0.037) & 0.627 (0.043) & 0.538 (0.058) & 0.636 (0.055) & 0.451 (0.084) & 0.511 (0.055) \\
+First-stage F & 909 & 907 & 909 & 164 & 196 & 214 & 85 & 132 & 29 & 87 \\
+Median MPL (RWF per day) & 249 & 249 & 242 & 328 & 233 & 319 & 196 & 185 & 493 & 173 \\
+Households (observations) & 11,707 & 11,707 & 11,707 & 1,758 & 2,962 & 1,943 & 1,207 & 1,500 & 735 & 1,517 \\
+Clusters & 1,077 & 1,077 & 1,077 & 638 & 925 & 609 & 536 & 580 & 194 & 753 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} All farm households outside Kigali City. 2SLS: $\ln D^{fam}_h$ instrumented by $\ln N^{16\text{--}64}_h$; district fixed effects in all columns, interview-month fixed effects $\mu_{m(h)}$ in (2)--(10); standard errors clustered by village; conventional cluster-robust p-values in brackets for the labour and land terms. $s_{ch}$: share of crop group $c$ in harvest value $Q_h$ (omitted: other crops -- vegetables, fruit, yam, oilseeds). Main crop: the group with the largest share; coffee (fewer than 300 households) has no column. Crop choice responds to household labour, so (3)--(10) are robustness checks. Median MPL: $\hat\alpha_D\times Q_h/D^{fam}_h$. Head education omitted category: no schooling. 
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Farm Marginal Product and Wages by Sector, in RWF (W2)}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+\multicolumn{5}{c}{Medians and interquartile ranges} \\
+\midrule
+ & \multicolumn{2}{c}{EICV5 (2016/17)} & \multicolumn{2}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Median [p25, p75] & N & Median [p25, p75] & N \\
+\midrule
+\multicolumn{5}{l}{\textit{RWF per day}} \\
+\quad Farm average product, own farm only & 695 [354, 1,358] & 1,172 & 768 [399, 1,351] & 1,224 \\
+\quad Farm MPL, own farm only & 334 [170, 651] & 1,172 & 369 [192, 650] & 1,224 \\
+\quad Farm average product, all farm & 570 [288, 1,098] & 11,168 & 609 [321, 1,128] & 11,707 \\
+\quad Farm MPL, all farm & 228 [115, 438] & 11,168 & 249 [131, 461] & 11,707 \\
+\quad Wage, agriculture & 700 [600, 800] & 11,937 & 650 [500, 800] & 10,648 \\
+\quad Wage, industry and construction & 1,200 [1,000, 1,978] & 4,382 & 1,200 [1,000, 2,000] & 4,575 \\
+\quad Wage, services & 1,000 [500, 2,000] & 3,755 & 1,000 [500, 1,923] & 4,201 \\
+\midrule
+\multicolumn{5}{l}{\textit{RWF per hour}} \\
+\quad Farm average product, own farm only & 141 [70, 284] & 1,172 & 147 [76, 277] & 1,224 \\
+\quad Farm MPL, own farm only & 61 [30, 123] & 1,172 & 72 [37, 136] & 1,224 \\
+\quad Farm average product, all farm & 120 [60, 239] & 11,168 & 122 [63, 230] & 11,707 \\
+\quad Farm MPL, all farm & 46 [23, 93] & 11,168 & 47 [25, 89] & 11,707 \\
+\quad Wage, agriculture & 117 [100, 133] & 6,014 & 100 [83, 128] & 5,168 \\
+\quad Wage, industry and construction & 167 [125, 273] & 1,965 & 175 [120, 286] & 2,076 \\
+\quad Wage, services & 167 [75, 333] & 2,439 & 154 [70, 300] & 2,679 \\
+\midrule
+\multicolumn{5}{l}{\textit{Ratios of medians (per day)}} \\
+\quad Farm MPL / farm wage, own farm only & 0.48 &  & 0.57 &  \\
+\quad Farm MPL / farm wage, all farm & 0.33 &  & 0.38 &  \\
+\quad Services wage / farm wage & 1.43 &  & 1.54 &  \\
+\quad Industry wage / farm wage & 1.71 &  & 1.85 &  \\
+\quad Services wage / farm MPL, own farm only & 3.00 &  & 2.71 &  \\
+\midrule
+\multicolumn{5}{l}{\textit{Village test: farm households vs the median farm daily wage in their own village}} \\
+\quad Own farm only: MPL below village farm wage (\%) & 76.4 & 1,156 & 73.9 & 1,188 \\
+\quad Own farm only: median MPL / village farm wage & 0.51 &  & 0.57 &  \\
+\quad Own farm only: average product below village farm wage (\%) & 47.5 &  & 42.3 &  \\
+\quad All farm: MPL below village farm wage (\%) & 86.1 & 10,957 & 83.9 & 11,349 \\
+\quad All farm: median MPL / village farm wage & 0.34 &  & 0.39 &  \\
+\quad All farm: average product below village farm wage (\%) & 56.8 &  & 52.2 &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Households and wage jobs outside Kigali City; nominal RWF of each survey. Farm average product: harvest value $Q_h$ over family farm days (hours). Farm MPL: $\hat\alpha_X\times Q_h/X_h$, with $\hat\alpha_X$ the 2SLS elasticity of Table W1 for the same sample and unit. Wages: net cash wage of wage jobs (wage farm or wage non-farm status) of persons aged 16--64, converted to a daily rate by pay unit and days worked per week, trimmed at the 1st and 99th percentiles within round; hourly wages for jobs worked in the last 7 days. Sector by ISIC section of the job: agriculture (A), industry and construction (B--F), services (G--U, including domestic workers). Village test: households in EICV clusters with at least three farm wage jobs; village farm wage = median daily wage of those jobs. N: households (farm rows), jobs (wage rows), households in the village test.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Wage Gaps by Sector, Wage Jobs (W3)}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccccc}
+\toprule
+\multicolumn{13}{c}{$\ln w_j=\alpha_{g(j)}+\beta_I\,\text{IND}_j+\beta_S\,\text{SERV}_j+X_i'\kappa+\varepsilon_j$} \\
+\midrule
+ & \multicolumn{6}{c}{EICV5 (2016/17)} & \multicolumn{6}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+ & Daily & Daily & Daily & Hourly & Daily + & Daily & Daily & Daily & Daily & Hourly & Daily + & Daily \\
+ & & & & & in-kind & & & & & & in-kind & \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) & (11) & (12) \\
+\midrule
+Industry and construction & 0.650*** & 0.536*** & 0.484*** & 0.356*** & 0.529*** & 0.475*** & 0.660*** & 0.522*** & 0.455*** & 0.415*** & 0.493*** & 0.432*** \\
+ & (0.011) & (0.011) & (0.011) & (0.019) & (0.011) & (0.012) & (0.014) & (0.013) & (0.014) & (0.021) & (0.014) & (0.016) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Services & 0.417*** & 0.224*** & 0.070*** & 0.082*** & 0.422*** & 0.113*** & 0.408*** & 0.194*** & 0.088*** & 0.091*** & 0.367*** & 0.105*** \\
+ & (0.019) & (0.015) & (0.017) & (0.024) & (0.015) & (0.021) & (0.018) & (0.016) & (0.019) & (0.026) & (0.015) & (0.022) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Female &  & -0.142 & -0.154 & -0.122 & -0.135 &  &  & -0.164 & -0.162 & -0.115 & -0.165 &  \\
+ &  & (0.008) & (0.008) & (0.013) & (0.007) &  &  & (0.009) & (0.010) & (0.015) & (0.009) &  \\
+Age 16-19 &  & -0.414 & -0.420 & -0.509 & -0.264 &  &  & -0.481 & -0.551 & -0.521 & -0.306 &  \\
+ &  & (0.020) & (0.027) & (0.034) & (0.016) &  &  & (0.021) & (0.032) & (0.035) & (0.018) &  \\
+Age 20-24 &  & -0.164 & -0.180 & -0.193 & -0.117 &  &  & -0.161 & -0.265 & -0.200 & -0.104 &  \\
+ &  & (0.013) & (0.021) & (0.023) & (0.012) &  &  & (0.015) & (0.025) & (0.024) & (0.014) &  \\
+Age 30-39 &  & 0.087 & 0.107 & 0.083 & 0.068 &  &  & 0.056 & 0.091 & 0.072 & 0.041 &  \\
+ &  & (0.011) & (0.018) & (0.018) & (0.011) &  &  & (0.012) & (0.022) & (0.020) & (0.012) &  \\
+Age 40-49 &  & 0.074 & 0.061 & 0.068 & 0.056 &  &  & 0.052 & 0.013 & 0.050 & 0.033 &  \\
+ &  & (0.012) & (0.020) & (0.021) & (0.012) &  &  & (0.014) & (0.025) & (0.021) & (0.014) &  \\
+Age 50-64 &  & 0.108 & 0.093 & 0.120 & 0.083 &  &  & 0.093 & 0.029 & 0.086 & 0.070 &  \\
+ &  & (0.013) & (0.021) & (0.022) & (0.013) &  &  & (0.015) & (0.025) & (0.022) & (0.014) &  \\
+Years of schooling &  & 0.062 & 0.051 & 0.064 & 0.054 &  &  & 0.067 & 0.066 & 0.070 & 0.058 &  \\
+ &  & (0.002) & (0.003) & (0.003) & (0.002) &  &  & (0.002) & (0.004) & (0.003) & (0.002) &  \\
+Urban &  & 0.141 &  & 0.086 & 0.186 &  &  & 0.132 &  & 0.026 & 0.205 &  \\
+ &  & (0.022) &  & (0.034) & (0.024) &  &  & (0.023) &  & (0.032) & (0.025) &  \\
+\midrule
+Fixed effects & District & District & Household & District & District & Person & District & District & Household & District & District & Person \\
+Median farm wage (RWF) & 700 & 700 & 700 & 117 & 700 & 700 & 650 & 650 & 650 & 100 & 700 & 700 \\
+Households / persons (FE groups) &  &  & 6,052 &  &  & 2,846 &  &  & 5,656 &  &  & 2,614 \\
+Wage jobs (observations) & 20,074 & 20,072 & 16,394 & 10,417 & 20,072 & 6,173 & 19,424 & 19,424 & 15,480 & 9,923 & 19,424 & 5,770 \\
+Clusters & 1,080 & 1,080 & 1,079 & 1,079 & 1,080 & 956 & 1,080 & 1,080 & 1,076 & 1,079 & 1,080 & 919 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} OLS, unweighted. Standard errors clustered by EICV sampling cluster (village) in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 999 draws) in brackets for the focal terms; stars use those p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Wage jobs of persons aged 16--64 in households outside Kigali City; agricultural wage jobs are the omitted sector. $w_j$: net cash wage per day (per hour; per day including in-kind payments). $\alpha_{g(j)}$: district, household or person fixed effects. Household and person fixed effects are removed by within-demeaning (singletons dropped); in (6) and (12) the sample is persons holding wage jobs in at least two sectors, so the gap compares the same person's wages across sectors. $X_i$: female, age bands (25--29 omitted), years of schooling, urban. 
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\end{document}
