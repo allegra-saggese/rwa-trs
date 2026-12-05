@@ -6,6 +6,7 @@ Last updated 2026-12-05.
 - Tables: `docs/lewis_wage_gap_tables.pdf`.
   - W1: production function in days and hours.
   - W1C: robustness to interview month and crop mix (one table per round).
+  - W1T: translog production function; elasticity and MPL by labour intensity.
   - W2: levels, ratios and the village test.
   - W3: wage gaps.
 - Coefficients: Dropbox `output/tables/regressions/lewis_wage_gap.csv`.
@@ -96,6 +97,19 @@ Last updated 2026-12-05.
     | Other | 0.32 / 0.28 | |
 
   - Median MPL by main crop is 143-630 RWF/day, below the farm wage in every group.
+- **W1T, translog (days, district and month FE).** The labour elasticity varies across households: $\hat e_h=\beta_D+\beta_{DD}\tilde d_h+\beta_{DL}\tilde l_h$.
+  - **Own farm only:** Cobb-Douglas is not rejected (p = 0.87 / 0.62). The elasticity is flat at about 0.47-0.49 at the median.
+  - **All farm:** Cobb-Douglas is rejected (p = 0.003 / 0.036). β_DD is +0.35 / +0.33, so the elasticity rises with labour, from about 0.24 in the least labour-intensive quintile to about 0.60 in the most.
+  - The bottom quintile has e ≤ 0 for 21-29% of households. That quintile is mostly households that farm little and work off-farm.
+  - **MPL still falls with days per are.**
+    - All farm: from about 190-310 RWF/day to 130-160 RWF/day.
+    - Own farm only: from 750-840 RWF/day to 150 RWF/day.
+  - **Share of households with MPL below the farm wage:**
+    - own farm only: 43% in the least labour-intensive quintile, 95-98% in the most;
+    - all farm: 80-82% to 96-97%.
+  - The weak form of claim A is strongest where labour per are is highest, as Lewis predicts. The most land-abundant fifth of own-farm-only households have MPL at or above the wage.
+  - **Median MPL:** 322 / 367 (own farm only) and 203 / 237 (all farm), close to the Cobb-Douglas values.
+  - **First-stage F:** 34-53 for the linear term and 3-12 for the squared term in own farm only (weak); 61-330 in all farm.
 - **W2, medians in RWF per day.**
 
   | | EICV5 | EICV4 |
@@ -167,3 +181,20 @@ Last updated 2026-12-05.
 - **The production function's identifying assumption is unchanged:** household size is as good as random, given land and Z.
 - **Wages are for wage jobs only.** Most farm work is unpaid family work, and farm wage workers are a selected group.
 - **Nominal RWF in each survey.** Compare ratios across rounds, not levels.
+
+## Questions, results and slides
+
+Each regression answers one question. "Slide" marks what to show; the rest is backup.
+
+| Lewis claim | Question | Evidence (table) | Slide? |
+|---|---|---|---|
+| A, strong form (MPL = 0) | Given land, do households with more working-age members produce more? | T1 reduced form, ln Q on ln N (`lewis_surplus_labour`); T2 2SLS α ≈ 0.45 | **Yes**: T2 α with CI; MPL = 0 rejected |
+| A, strong form | Is that driven by season or crop mix? | W1 (month FE), W1C (crop shares, main crop) | Backup: one line, "α stable at 0.39-0.41" |
+| A, strong form | Is the elasticity constant, or does it fall where labour is abundant? | W1T translog: Cobb-Douglas test, e and MPL by days-per-are quintile | **Yes**: MPL by quintile vs farm wage (bar chart) |
+| A, weak form (MPL < wage) | Is farm MPL below the farm wage, per day and per hour? | W2 levels and ratios; village test | **Yes**: MPL vs farm, services and industry wage (bar chart); "76-86% below village wage" |
+| Sharing rule | Do family members earn the average rather than the marginal product? | W2: APL ≈ farm wage | **Yes**, same chart: APL bar |
+| Consumption (Benjamin) | Do larger households share fixed output? | T1: C per adult equivalent falls with N | Backup |
+| B (modern premium) | Do non-farm jobs pay more than farm jobs, for the same person? | W3 (district, household and person FE; hourly) | **Yes**: industry +0.45-0.5 log points; services about +0.1 within person |
+| C (elastic supply) | Do extra members in big households move off the farm? | T4 (household level), T7 (person level) | **Yes**: T7, "no push per person"; T5 part-time profile as context |
+| D (reallocation gain) | How much is gained by moving one farm day to a wage day? | W2 gap: wage − MPL | **Yes**: one number, about 700-1,000 − 230-370 RWF/day |
+| Who are subsistence households? | Descriptive | T0 and T5; figures F1-F6 | **Yes**: 2-3 figures |

@@ -235,6 +235,54 @@ def section_cropmix():
     log(f"-> {CROP_X} ({len(d):,})")
 
 
+def iv_multi(d, y, endog, instr, exog, fe=FE_M):
+    """Just-identified 2SLS with several endogenous regressors; fixed effects partialled out; CR1 cluster-robust
+    variance. Returns estimates, full variance matrix, n, clusters, first-stage F per endogenous regressor (cluster-
+    robust Wald test that the excluded instruments are jointly zero, divided by their number)."""
+    fe = list(fe)
+    d = d.dropna(subset=[y] + endog + instr + exog + fe).copy()
+    D = S.fe_matrix(d, fe); kD = np.linalg.matrix_rank(D)
+    Y = S._resid(d[[y]].values.astype(float), D)[:, 0]
+    X = S._resid(d[endog + exog].values.astype(float), D)
+    Z = S._resid(d[instr + exog].values.astype(float), D)
+    g = d.clust_id.values; G = np.unique(g); n, k = X.shape
+    adj = len(G) / (len(G) - 1) * (n - 1) / (n - k - kD)
+    def sandwich(A, B, u):        # (A'B)^-1 (sum_g A_g'u_g u_g'A_g) (B'A)^-1
+        Ai = np.linalg.inv(A.T @ B); meat = np.zeros((A.shape[1], A.shape[1]))
+        for c in G:
+            sg = A[g == c].T @ u[g == c]; meat += np.outer(sg, sg)
+        return adj * Ai @ meat @ Ai.T
+    b = np.linalg.solve(Z.T @ X, Z.T @ Y); u = Y - X @ b
+    V = sandwich(Z, X, u)
+    se = np.sqrt(np.diag(V))
+    from scipy.stats import norm
+    p = 2 * norm.sf(np.abs(b / se)); p[len(endog) + 2:] = np.nan
+    names = endog + exog
+    est = pd.DataFrame({"coef": b, "se": se, "t": b / se, "p_wcb": p}, index=names)
+    Fs = {}
+    m = len(instr)
+    for e in endog:
+        xe = S._resid(d[[e]].values.astype(float), D)[:, 0]
+        pi = np.linalg.lstsq(Z, xe, rcond=None)[0]; v = xe - Z @ pi
+        Vp = sandwich(Z, Z, v)[:m, :m]
+        Fs[e] = float(pi[:m] @ np.linalg.solve(Vp, pi[:m]) / m)
+    return est, pd.DataFrame(V, index=names, columns=names), n, len(G), d, Fs
+
+
+TL_ENDOG = ["lnD_c", "lnD2", "lnDL"]
+TL_INSTR = ["lnN_c", "lnN2", "lnNL"]
+
+
+def translog_vars(d):
+    """Centred logs (sample means), so the coefficient on lnD_c is the labour elasticity at the sample mean."""
+    d = d.dropna(subset=["ln_D", "ln_N", "ln_Land"]).copy()
+    for v, c in [("ln_D", "lnD_c"), ("ln_N", "lnN_c"), ("ln_Land", "lnL_c")]:
+        d[c] = d[v] - d[v].mean()
+    d["lnD2"] = 0.5 * d.lnD_c ** 2; d["lnN2"] = 0.5 * d.lnN_c ** 2; d["lnL2"] = 0.5 * d.lnL_c ** 2
+    d["lnDL"] = d.lnD_c * d.lnL_c; d["lnNL"] = d.lnN_c * d.lnL_c
+    return d
+
+
 def section_reg():
     hh = (S._logs(pd.read_parquet(S.EXTRACT)).merge(pd.read_parquet(FAM_X), on=["hhid", "round"], how="left")
           .merge(pd.read_parquet(CROP_X), on=["hhid", "round"], how="left"))
@@ -263,6 +311,33 @@ def section_reg():
                 apl = dd.Q / dd[lev]
                 mpl[(s, X)] = dd.assign(apl=apl, mpl=a * apl)[["hhid", "clust_id", "apl", "mpl"]]
                 log(f"W1 {rnd} {s} {X}: a={a:.3f} ({est.se[X]:.3f}) n={n}; median MPL {np.median(a * apl):,.0f}")
+        # W1T translog in days: e_h = b_D + b_DD lnD_c + b_DL lnL_c; MPL_h = e_h Q_h / D_h
+        farm_wage = J[J.sector == "AG"].w_day.median()
+        for s in ("SUBS", "FARM"):
+            dt = translog_vars(samp[s])
+            est, V, n, G, dd, Fs = iv_multi(dt, "ln_Q", TL_ENDOG, TL_INSTR, ["lnL_c", "lnL2"] + S.Z_COLS)
+            b = est.coef
+            dd["e"] = b["lnD_c"] + b["lnD2"] * dd.lnD_c + b["lnDL"] * dd.lnL_c
+            dd["mpl"] = dd.e * dd.Q / dd.D_fam
+            dd["dpa"] = dd.D_fam / dd.Land                         # family days per are
+            # joint test b_DD = b_DL = 0 (Cobb-Douglas)
+            r = b[["lnD2", "lnDL"]].values; Vr = V.loc[["lnD2", "lnDL"], ["lnD2", "lnDL"]].values
+            from scipy.stats import chi2
+            w = float(r @ np.linalg.solve(Vr, r))
+            record("W1T", rnd, s, "ln_Q", est, n, G,
+                   {"fs_F_lnD": Fs["lnD_c"], "fs_F_lnD2": Fs["lnD2"], "fs_F_lnDL": Fs["lnDL"], "cd_wald": w,
+                    "cd_p": chi2.sf(w, 2), "e_med": dd.e.median(), "e_neg": 100 * (dd.e <= 0).mean(),
+                    "mpl_med": dd.mpl.median(), "farm_wage": farm_wage})
+            dd["qt"] = pd.qcut(dd.dpa, 5, labels=False) + 1
+            for qn, x in dd.groupby("qt"):
+                gr = np.array([1.0, x.lnD_c.median(), x.lnL_c.median()])
+                Vg = V.loc[["lnD_c", "lnD2", "lnDL"], ["lnD_c", "lnD2", "lnDL"]].values
+                e_at = float(gr @ b[["lnD_c", "lnD2", "lnDL"]].values)
+                stat("W1T_Q", rnd, s, f"q{qn}", e_at, len(x), se=float(np.sqrt(gr @ Vg @ gr)),
+                     dpa=x.dpa.median(), mpl=x.mpl.median(), ratio=x.mpl.median() / farm_wage,
+                     below=100 * (x.mpl < farm_wage).mean(), e_neg=100 * (x.e <= 0).mean())
+            log(f"W1T {rnd} {s}: bD={b['lnD_c']:.3f} bDD={b['lnD2']:.3f} bDL={b['lnDL']:.3f} CD p={chi2.sf(w, 2):.3f} "
+                f"F={Fs} n={n}")
         # W1C robustness: all farm households, days. Fixed effects and crop mix; then by main crop.
         F = samp["FARM"]
         specs = [("FE_D", F, [], ("district",)), ("FE_DM", F, [], FE_M), ("CROPSH", F, SH, FE_M)]
@@ -392,6 +467,47 @@ def section_tex():
                  r"for the labour and land terms. $D^{fam}_h$ ($H^{fam}_h$): sum over own-farm jobs of months $\times$ "
                  r"4.33 $\times$ days (hours) per week; days and hours per week from the last 7 days, or the round "
                  r"median for jobs not worked that week. " + S.SAMPNOTE + S.ZNOTE)
+
+    # W1T translog
+    cols = [(rn, s, "ln_Q") for rn in S.ROUNDS for s in ("SUBS", "FARM")]
+    head = [rf" & \multicolumn{{2}}{{c}}{{{RL['EICV5']}}} & \multicolumn{{2}}{{c}}{{{RL['EICV4']}}} \\",
+            r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}",
+            " & " + " & ".join(S.SLAB[s] for _, s, _ in cols) + r" \\", r" & (1) & (2) & (3) & (4) \\"]
+    tl = [("lnD_c", r"$\tilde d_h=\ln D^{fam}_h-\overline{\ln D}$ ($\beta_D$)"),
+          ("lnD2", r"$\tfrac12\tilde d_h^2$ ($\beta_{DD}$)"), ("lnDL", r"$\tilde d_h\,\tilde l_h$ ($\beta_{DL}$)"),
+          ("lnL_c", r"$\tilde l_h=\ln\text{Land}_h-\overline{\ln\text{Land}}$"), ("lnL2", r"$\tfrac12\tilde l_h^2$")]
+    body = _rows(res, "W1T", cols, [t for t, _ in tl], [l for _, l in tl])
+    body += _rows(res, "W1T", cols, zs, zl, pval=False)
+    body += [r"\midrule"] + _foot(res, "W1T", cols, [
+        (r"Cobb-Douglas test $\beta_{DD}=\beta_{DL}=0$: $\chi^2_2$ [p]", lambda r: f"{r.cd_wald:.2f} [{r.cd_p:.3f}]"),
+        (r"First-stage F: $\tilde d$, $\tfrac12\tilde d^2$, $\tilde d\tilde l$",
+         lambda r: f"{r.fs_F_lnD:.0f}, {r.fs_F_lnD2:.0f}, {r.fs_F_lnDL:.0f}"),
+        (r"Median household elasticity $\hat e_h$", lambda r: f"{r.e_med:.3f}"),
+        (r"Households with $\hat e_h\le 0$ (\%)", lambda r: f"{r.e_neg:.1f}"),
+        ("Median MPL (RWF per day)", lambda r: _fmt(r.mpl_med)), ("Median farm wage (RWF per day)", lambda r: _fmt(r.farm_wage)),
+        ("Households (observations)", lambda r: _fmt(r.obs)), ("Clusters", lambda r: _fmt(r.clusters))])
+    qb = []
+    for rn in S.ROUNDS:
+        for s in ("SUBS", "FARM"):
+            qb.append(rf"\multicolumn{{5}}{{l}}{{\textit{{{RL[rn]}, {S.SLAB[s].lower()}: by quintile of family days per are}}}} \\")
+            for q in range(1, 6):
+                r = _get(res, "W1T_Q", rn, s, f"q{q}")
+                qb.append(rf"\quad Q{q} & {r.dpa:.1f} & {r.coef:.3f} ({r.se:.3f}) & {_fmt(r.mpl)} & {r.below:.0f} \\")
+    body += [r"\midrule", r"\multicolumn{5}{l}{\textit{Panel B. Elasticity and MPL by labour intensity}} \\",
+             r" & Median days/are & $\hat e$ at median (s.e.) & Median MPL & \% MPL $<$ farm wage \\"] + qb
+    out += _wrap("Translog Crop Production Function, 2SLS (W1T)",
+                 r"$\ln Q_h=\alpha_{d(h)}+\mu_{m(h)}+\beta_D\tilde d_h+\tfrac12\beta_{DD}\tilde d_h^2+\beta_{DL}\tilde d_h"
+                 r"\tilde l_h+\lambda\tilde l_h+\tfrac12\lambda_{LL}\tilde l_h^2+Z_h'\gamma+\varepsilon_h,\quad "
+                 r"\hat e_h=\beta_D+\beta_{DD}\tilde d_h+\beta_{DL}\tilde l_h$", 4, head, body,
+                 r"Households outside Kigali City; family labour in days. Logs centred at sample means, so $\beta_D$ is "
+                 r"the labour elasticity at the mean. 2SLS: $\tilde d$, $\tfrac12\tilde d^2$ and $\tilde d\tilde l$ "
+                 r"instrumented by $\tilde n$, $\tfrac12\tilde n^2$ and $\tilde n\tilde l$, with $\tilde n$ the centred "
+                 r"$\ln N^{16\text{--}64}_h$. District and interview-month fixed effects; standard errors clustered by "
+                 r"village; conventional cluster-robust p-values in brackets for the production terms. First-stage F: "
+                 r"cluster-robust Wald test of the three excluded instruments in each first stage, divided by 3. "
+                 r"Household MPL $=\hat e_h\,Q_h/D^{fam}_h$. Panel B: $\hat e$ evaluated at the quintile's median "
+                 r"$\tilde d$ and $\tilde l$ (delta-method s.e.); farm wage = round median daily farm wage. "
+                 + S.SAMPNOTE + S.ZNOTE)
 
     # W1C crop-mix robustness, one table per round
     W1C_COLS = ["FE_D", "FE_DM", "CROPSH"] + [f"MAIN_{g}" for g in ["banana", "pulse", "sweetpot", "cereal", "cassava",
