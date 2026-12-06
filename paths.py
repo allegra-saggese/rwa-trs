@@ -67,6 +67,7 @@ _TOURISM_DIRS = {
     "park_visitors_by_park.csv": NISR / "Travel-Expenditure-Survey-TES",
     "park_visitors_by_nationality.csv": NISR / "Travel-Expenditure-Survey-TES",
     "arrivals_by_purpose_nisr.csv": NISR / "Travel-Expenditure-Survey-TES",
+    "BNR_balance_of_payments_2026-09-10.xlsx": DATA / "BNR",
 }
 
 
