@@ -23,7 +23,7 @@ Inputs: extracts written by lewis_surplus_labour.py (households) and lewis_wage_
 wage jobs). Run those first.
   F6b one file per round, one panel per main crop: ln harvest value vs ln family days, own farm only; that crop's
       households in colour over all own-farm-only households in grey, with the crop's own OLS slope (no controls)
-  P0  profile table by group and round -> micro-analysis/latex/lewis_subsistence_profile.tex and micro-analysis/latex/lewis_subsistence_profile.csv
+  P0  profile table by group and round -> docs/latex/lewis_subsistence_profile.tex and docs/latex/lewis_subsistence_profile.csv
   F9  harvest value in RWF (levels) vs ln family farm days, own farm only (scatter with a level-log OLS fit, no
       controls; slope = RWF per log point of days; y-axis shown up to the 99th percentile, all points in the fit)
   F8  harvest value (RWF) vs cultivated land (ares), all farm households, female vs male head (log-log scatter with
@@ -38,7 +38,7 @@ wage jobs). Run those first.
       log-log, 45-degree line, OLS fit per group (no controls)
 
 AER layout: each figure is also written as its own LaTeX page, figure on top and caption and notes below
-(micro-analysis/latex/figures/lewis_subsistence/<name>.tex and .pdf). The plot carries no title; the caption holds it.
+(docs/latex/figures/lewis_subsistence/<name>.tex and .pdf). The plot carries no title; the caption holds it.
 P0 is reported as means with standard deviations in parentheses (AER layout).
 """
 import sys
@@ -83,7 +83,7 @@ AER_STEMS = []
 
 
 def save(fig, name, suffix=None, caption=None):
-    """Save PNG/PDF without a plot title, plus an AER page (figure, caption below, notes) in micro-analysis/latex/figures/lewis_subsistence/."""
+    """Save PNG/PDF without a plot title, plus an AER page (figure, caption below, notes) in docs/latex/figures/lewis_subsistence/."""
     suffix = f"_{RND}" if suffix is None else suffix
     OUT.mkdir(parents=True, exist_ok=True); AER.mkdir(parents=True, exist_ok=True)
     cap = caption or (fig._suptitle.get_text() if fig._suptitle else "")

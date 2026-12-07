@@ -4,7 +4,8 @@ tourism_figures.py -- visitor spending and arrivals in Rwanda: all purposes ("to
     python results-scripts/tourism_figures.py            figures for the paper (6.5 to 7.2 inches wide)
     python results-scripts/tourism_figures.py --slides   the same figures drawn small (4.4 x 3.1 inches), so the text
                                                          stays readable at half a slide; written as <name>_slide.pdf
-    output/figures/tourism_total_holiday_*.pdf (+ .png), output/figures/tourism_exports_share.pdf (+ .png)
+    output/figures/tourism_total_holiday_*.pdf (+ .png), output/figures/tourism_exports_share.pdf (+ .png),
+    output/figures/tourism_park_revenue.pdf (+ .png)
 
 Every figure shows the same two series in the same colours: TOTAL (all purposes of visit) and HOLIDAY.
 Air and land are always added together.
@@ -17,6 +18,9 @@ Sources (all public; see the README of data/Publicly-Available-NISR/Travel-Expen
                                                       quarters 2023-Q4, 2024-Q2, ..., 2026-Q2
   data/BNR/BNR_balance_of_payments_2026-09-10.xlsx    National Bank of Rwanda balance of payments (BPM6), US$ million,
                                                       annual 2017-2025: exports of goods and services, travel credit
+  data/harmonized/rwanda-parks-tourism-rdb.xlsx       sheet park_revenue: revenue of the national parks, nominal US$
+                                                      million, 2008-2025, as printed in the RDB annual reports (the
+                                                      source page of every value is in sheet parks_long)
 
 Definitions
   Total     non-resident visitors on any purpose (holiday, business, visiting friends and relatives, education,
@@ -34,6 +38,8 @@ Figures
   tourism_total_holiday_spend_per_visitor          spending per visitor in each survey quarter
   tourism_total_holiday_spend_by_origin_2022       spending by origin, 2022 (the only year published by purpose and origin)
   tourism_exports_share                            exports by year: tourism, other services, gold, other goods, 2017-2025
+  tourism_park_revenue                             national park revenue by year, 2008-2025, with the part earned by
+                                                   Volcanoes in the two years RDB published it (2017 and 2025)
 
 This replaces the air-against-land figures of the earlier R script (tourism_figures.R, never merged into this
 repository). The old files in output/figures/ are left in place.
@@ -294,6 +300,46 @@ def fig_exports_share(annual):
     print(out.to_string())
 
 
+def fig_park_revenue():
+    """Revenue of the national parks by year, with the part earned by Volcanoes National Park where published.
+
+    This is what the parks themselves earn (permits and entry fees), a small part of visitor spending: US$ 40.8
+    million in 2025 against a travel credit of US$ 604 million. RDB prints the total for every year but
+    the split by park only occasionally, so the Volcanoes segment exists for 2017 and 2025 only. Values are
+    nominal and as printed; the 2008-2018 totals are rounded to US$ 1 million in the source chart.
+    """
+    d = pd.read_excel(P.HARMONIZED / "rwanda-parks-tourism-rdb.xlsx", sheet_name="park_revenue")
+    d = d[pd.to_numeric(d.year, errors="coerce").notna()].copy()     # drop the blank row and the notes row
+    d["year"] = d.year.astype(int)
+    d = d.set_index("year").sort_index()
+    total, volcanoes = d["All parks (USD m)"].astype(float), d["Volcanoes (USD m)"].astype(float)
+    assert total.notna().all() and (volcanoes.dropna() <= total[volcanoes.notna()]).all()
+    share = (100 * volcanoes / total).dropna()
+
+    fig, ax = new_axes(7.2, 4.0)
+    x = np.arange(len(total))
+    bars = ax.bar(x, total, 0.7, color=C_TOTAL, label="All national parks")
+    ax.bar(x, volcanoes, 0.7, color=C_HOLIDAY,
+           label="Volcanoes (2017 and 2025 only)" if SLIDE else "Of which Volcanoes National Park (published for 2017 and 2025 only)")
+    # whole numbers where the source chart is rounded, one decimal where the report prints one
+    ax.bar_label(bars, labels=[f"{v:.0f}" if v == round(v) else f"{v:.1f}" for v in total], padding=2,
+                 fontsize=5.5 if SLIDE else 7.5, color=INK)
+    for year, pct in share.items():
+        # written upwards: the bar is narrower than the label
+        ax.text(total.index.get_loc(year), volcanoes[year] / 2, f"{pct:.0f}%", ha="center", va="center", rotation=90,
+                fontsize=7 if SLIDE else 9, color="white", fontweight="bold")
+    ax.set_xticks(x, [f"'{str(y)[2:]}" for y in total.index])
+    if SLIDE:
+        ax.tick_params(axis="x", labelsize=7)
+    ax.set_ylim(0, total.max() * 1.1)
+    ax.set_ylabel("National park revenue (US$ million)")
+    ax.yaxis.set_major_formatter(usd_m)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=1, frameon=False, handlelength=1.2)
+    finish(fig, ax, "tourism_park_revenue", legend=False)
+    print(pd.DataFrame({"all_parks_usd_m": total, "volcanoes_usd_m": volcanoes, "volcanoes_share_pct": share.round(1)})
+          .dropna(how="all").to_string())
+
+
 def main():
     global SLIDE
     SLIDE = "--slides" in sys.argv
@@ -312,6 +358,7 @@ def main():
     fig_spend_per_visitor(spend, arrivals)
     fig_spend_by_origin(origin)
     fig_exports_share(annual)
+    fig_park_revenue()
 
 
 if __name__ == "__main__":

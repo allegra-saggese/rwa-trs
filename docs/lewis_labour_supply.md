@@ -1,6 +1,6 @@
 # Lewis claim C: is labour supply to the modern sector elastic?
 
-Last updated 2026-12-04. Code: `micro-analysis/lewis/lewis_labour_supply.py` (sections `panel`, `reg`). Table: `micro-analysis/latex/lewis_labour_supply_tables.pdf`. Coefficients: Dropbox `output/tables/regressions/lewis_labour_supply.csv`.
+Last updated 2026-12-04. Code: `micro-analysis/lewis/lewis_labour_supply.py` (sections `panel`, `reg`). Table: `docs/latex/lewis_labour_supply_tables.pdf`. Coefficients: Dropbox `output/tables/regressions/lewis_labour_supply.csv`.
 
 ## Question
 

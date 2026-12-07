@@ -42,8 +42,8 @@ restricted bootstrap p-values (Webb weights, 9,999 draws; helpers/regression.py:
 Sections (python micro-analysis/faber_gaubert_sector.py --list)
   build   sector panel -> data/harmonized/analysis-panels/sector_fg_census_groups.csv
   reg     FG1, FG1R, FG2 -> output/tables/regressions/faber_gaubert_sector.csv
-  tex     micro-analysis/latex/faber_gaubert_sector_tables.tex (compile with pdflatex)
-  slides  micro-analysis/latex/slide_tables/fg2_2012_slide (.tex and .pdf): FG2 for Census 2012, from the saved results
+  tex     docs/latex/faber_gaubert_sector_tables.tex (compile with pdflatex)
+  slides  docs/latex/slide_tables/fg2_2012_slide (.tex and .pdf): FG2 for Census 2012, from the saved results
 """
 import argparse
 import sys
@@ -264,7 +264,7 @@ def section_tex():
 
 
 def section_slides():
-    """FG2, Census 2012, for the slides: micro-analysis/latex/slide_tables/fg2_2012_slide (.tex and .pdf).
+    """FG2, Census 2012, for the slides: docs/latex/slide_tables/fg2_2012_slide (.tex and .pdf).
 
     Same regressions as Table FG2 (read from RESULTS, nothing re-estimated). The coefficient on tourism-industry
     work and on log adults are printed; log area and the five geography controls are shown as Yes/No rows. Their

@@ -63,8 +63,8 @@ Park proximity (district only -- the LFS has no finer location):
 Sections (python micro-analysis/lewis/lewis_lfs_subsistence.py --list)
   build   person extract -> data/harmonized/extracts/lfs_lewis_persons.parquet
   reg     T1, T3, T4 and T2 shares -> output/tables/regressions/lewis_lfs_subsistence.csv
-  tex     micro-analysis/latex/lewis_lfs_subsistence_tables.tex (AER layout; compile with pdflatex)
-  prox    T5, T6 -> output/tables/regressions/lewis_lfs_proximity.csv, micro-analysis/latex/lewis_lfs_proximity_tables.tex
+  tex     docs/latex/lewis_lfs_subsistence_tables.tex (AER layout; compile with pdflatex)
+  prox    T5, T6 -> output/tables/regressions/lewis_lfs_proximity.csv, docs/latex/lewis_lfs_proximity_tables.tex
 """
 import argparse
 import sys

@@ -3,7 +3,7 @@
 Last updated 2026-12-06.
 
 - Code: `micro-analysis/faber_gaubert_sector.py`, sections `build`, `reg`, `tex`.
-- Tables: `micro-analysis/latex/faber_gaubert_sector_tables.pdf` (FG1, FG1R, FG2; every coefficient, with N and the equation).
+- Tables: `docs/latex/faber_gaubert_sector_tables.pdf` (FG1, FG1R, FG2; every coefficient, with N and the equation).
 - Coefficients: Dropbox `output/tables/regressions/faber_gaubert_sector.csv`.
 - Panel written by `build`: `analysis-panels/sector_fg_census_groups.csv`.
 - Used in: the section "Extensions suggested by the evidence" of `QE-prospectus/model/TRS-model-migration-costs_2026-11-25.tex`.

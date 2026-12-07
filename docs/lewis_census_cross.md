@@ -1,6 +1,6 @@
 # Lewis claim C in the Census cross-sections
 
-Last updated 2026-12-04. Code: `micro-analysis/lewis/lewis_census_cross.py` (sections `build`, `reg`, `tex`). Tables: `micro-analysis/latex/lewis_census_cross_tables.pdf` (D1, D2, S, S-FE, and an appendix with every control coefficient). Coefficients: Dropbox `output/tables/regressions/lewis_census_cross.csv`. Extract: `data/harmonized/extracts/census_lewis_persons.parquet`.
+Last updated 2026-12-04. Code: `micro-analysis/lewis/lewis_census_cross.py` (sections `build`, `reg`, `tex`). Tables: `docs/latex/lewis_census_cross_tables.pdf` (D1, D2, S, S-FE, and an appendix with every control coefficient). Coefficients: Dropbox `output/tables/regressions/lewis_census_cross.csv`. Extract: `data/harmonized/extracts/census_lewis_persons.parquet`.
 
 ## Decisions (Allegra, 2026-12-04)
 

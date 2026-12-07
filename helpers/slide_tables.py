@@ -2,12 +2,12 @@
 slide_tables.py -- write one regression table as a standalone document for the presentation.
 
 Used by the `slides` section of lewis_wage_gap.py, lewis_census_cross.py and faber_gaubert_sector.py. A table goes on
-a slide as the PDF written here, so it keeps the AER layout of micro-analysis/latex/*_tables.tex and no number is typed by hand.
+a slide as the PDF written here, so it keeps the AER layout of docs/latex/*_tables.tex and no number is typed by hand.
 
 Run on its own (python helpers/slide_tables.py), it writes the tables of AS_IS: tables that go on a slide
-exactly as they stand in micro-analysis/latex/*_tables.tex.
+exactly as they stand in docs/latex/*_tables.tex.
 
-Output: micro-analysis/latex/slide_tables/<stem>.tex and <stem>.pdf.
+Output: docs/latex/slide_tables/<stem>.tex and <stem>.pdf.
 """
 from __future__ import annotations
 
@@ -53,14 +53,14 @@ def standalone(stem: str, table_lines: list[str], size: str = r"\scriptsize", pa
 
 
 def full_table(tex: Path, caption: str) -> list[str]:
-    """The lines of one table of a micro-analysis/latex/*_tables.tex file, found by its caption (exactly one match required)."""
+    """The lines of one table of a docs/latex/*_tables.tex file, found by its caption (exactly one match required)."""
     blocks = [b for b in tex.read_text().split(r"\begin{table}")[1:] if rf"\caption{{{caption}}}" in b]
     if len(blocks) != 1:
         raise ValueError(f"{len(blocks)} tables with caption {caption!r} in {tex.name}; build that file first")
     return (r"\begin{table}" + blocks[0].split(r"\end{table}")[0] + r"\end{table}").splitlines()
 
 
-# Tables that go on a slide as they stand in micro-analysis/latex/: stem -> (file, caption).
+# Tables that go on a slide as they stand in docs/latex/: stem -> (file, caption).
 TEXDIR = P.REPO_LATEX
 AS_IS = {
     "fg2_2012_full": ("faber_gaubert_sector_tables.tex", "FG2. Co-movement of other sectors with tourism work, Census 2012"),

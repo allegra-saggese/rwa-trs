@@ -1,6 +1,6 @@
 # Crop output against the share of adults who farm, 2017-2024
 
-Last updated 2026-12-05. Code: `micro-analysis/lewis/ag_output_trend.py` (sections `published`, `series`). Series: `micro-analysis/latex/ag_output_trend.csv`. Parsed published table: Dropbox `data/harmonized/analysis-panels/sas_published_production.csv`. Used on the QE slide "Output continues to grow, indicating excess labor".
+Last updated 2026-12-05. Code: `micro-analysis/lewis/ag_output_trend.py` (sections `published`, `series`). Series: `docs/latex/ag_output_trend.csv`. Parsed published table: Dropbox `data/harmonized/analysis-panels/sas_published_production.csv`. Used on the QE slide "Output continues to grow, indicating excess labor".
 
 ## Question
 

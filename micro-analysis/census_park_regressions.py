@@ -8,19 +8,19 @@ DEFAULT SECTIONS (python micro-analysis/census_park_regressions.py [--drop-ring]
   catchments every sector assigned to its nearest national park (4 parks), with touch-the-park dummies and distance to
              the park, per park -> data/harmonized/analysis-panels/sector_park_catchment.csv (see park_catchments)
   distance   within-catchment distance to the park (linear and 5 km bands), per wave and pooled; main results without the
-             Gishwati-Mukura catchment -> census_park_distance.csv, micro-analysis/latex/sector_distance_main.tex, micro-analysis/latex/sector_distance_tables.tex
+             Gishwati-Mukura catchment -> census_park_distance.csv, docs/latex/sector_distance_main.tex, docs/latex/sector_distance_tables.tex
   gishwati   event study of the 2015 Gishwati-Mukura opening, its catchment only, 2012 base -> census_park_gishwati_event.csv
   migrants   recent in-migrants (moved from another district or abroad in the last 5 years), Census 2012 and 2022: M1 sector
              rate on catchment x distance; M2 person-level services work of in-migrants vs others by catchment x band, sector
-             FE; M3 Gishwati-Mukura 2012 vs 2022 -> census_park_migrants.csv, micro-analysis/latex/sector_migration_tables.tex
+             FE; M3 Gishwati-Mukura 2012 vs 2022 -> census_park_migrants.csv, docs/latex/sector_migration_tables.tex
   landvalue  what predicts land-value proxies across sectors in 2022 (renter share, housing, built-up): OLS and random forest
-             with districts held out -> census_park_landvalue.csv, micro-analysis/latex/sector_landvalue_tables.tex
+             with districts held out -> census_park_landvalue.csv, docs/latex/sector_landvalue_tables.tex
   questions  Q1-Q4, one OLS per Census wave (land: per land-cover year), no sector fixed effects and no base year:
                ln(workers_s) = a_district + b Park_s + lam ln(adults_s) [+ geography controls] + e_s
              Q1 park-adjacent vs interior; Q2 distance to the nearest park gate (bins, nearest-park FE); Q3 visit-share
              exposure E_s; Q4 land use (cropland, built-up). Every regression has a column without and a column with the
              geography controls (log area, log distance to road and to Kigali, elevation, slope, rainfall; z-scored).
-             -> census_park_questions[_no_ring].csv and micro-analysis/latex/sector_question_tables.tex (AER tables). Specification, controls
+             -> census_park_questions[_no_ring].csv and docs/latex/sector_question_tables.tex (AER tables). Specification, controls
              and fixed effects of every row are columns of the CSV; docs/sector_level_regressions.md lists them.
 RETIRED SECTIONS (change-from-baseline designs with sector fixed effects; --legacy or --only <name>)
   gap person migration levels eicv_check status logs land shift opening -- described below and in each section's comments.
@@ -1077,7 +1077,7 @@ def tex_build(suffix, ring):
 
 
 def tex_questions():
-    """micro-analysis/latex/sector_question_tables.tex: one table per question, a panel per wave, full sample then no ring (from the CSVs that exist)."""
+    """docs/latex/sector_question_tables.tex: one table per question, a panel per wave, full sample then no ring (from the CSVs that exist)."""
     body = []
     for suffix, ring in (("", False), ("_no_ring", True)):
         if (P.TABLES_REG / f"census_park_questions{suffix}.csv").exists():
@@ -1211,9 +1211,9 @@ def section_distance():
     restricted bootstrap p-values.
       main (set no_gm)  total area; the 95 sectors of the Gishwati-Mukura catchment dropped in every wave (park created 2015,
                         active conflict in the area), leaving 286 sectors in the Akagera, Nyungwe and Volcanoes catchments
-                        -> micro-analysis/latex/sector_distance_main.tex (with the Gishwati-Mukura event study)
+                        -> docs/latex/sector_distance_main.tex (with the Gishwati-Mukura event study)
       all sectors (set all)  381 sectors; before 2015 the Gishwati-Mukura sectors take the nearest other park; total and
-                        usable area -> micro-analysis/latex/sector_distance_tables.tex (robustness)
+                        usable area -> docs/latex/sector_distance_tables.tex (robustness)
     -> census_park_distance.csv"""
     d = distance_panel()
     m = d[d.park != GM]
@@ -1333,7 +1333,7 @@ def section_migrants():
                         the 2015 park in both waves. 2022 recent in-migrants arrived 2017-2022 (after the 2015 opening),
                         2012 ones 2007-2012 (before). Linear version: km x 1[2022].
     Standard errors clustered by district, wild cluster restricted bootstrap p-values.
-    -> census_park_migrants.csv, micro-analysis/latex/sector_migration_tables.tex"""
+    -> census_park_migrants.csv, docs/latex/sector_migration_tables.tex"""
     d = migrant_person_data()
     s = (d.assign(wr=d.recent * d.census_weight).groupby(["sid", "wave"])
          .agg(rec=("wr", "sum"), ad=("census_weight", "sum")).reset_index())
@@ -1426,7 +1426,7 @@ def section_migrants():
 
 
 def tex_migrants():
-    """micro-analysis/latex/sector_migration_tables.tex: M1 (bands, linear), M2 (person level), M3 (Gishwati-Mukura), from
+    """docs/latex/sector_migration_tables.tex: M1 (bands, linear), M2 (person level), M3 (Gishwati-Mukura), from
     census_park_migrants.csv and sector_recent_inmigrants.csv."""
     p = distance_panel().merge(pd.read_csv(MIG_SECTOR), on=["sid", "wave"], validate="1:1")
     r = pd.read_csv(P.TABLES_REG / "census_park_migrants.csv", keep_default_na=False, na_values=[""])
@@ -1553,7 +1553,7 @@ def section_landvalue():
     wild cluster restricted bootstrap p-values. (2) Random forest (500 trees, at least 5 sectors per leaf), 5-fold
     cross-validation with whole districts held out; block importance = fall in held-out R2 when the block's columns are
     permuted together (mean over 20 permutations and 5 folds). Urban share is left out: it is close to a restatement of
-    the built-up and housing outcomes. -> census_park_landvalue.csv, micro-analysis/latex/sector_landvalue_tables.tex"""
+    the built-up and housing outcomes. -> census_park_landvalue.csv, docs/latex/sector_landvalue_tables.tex"""
     from sklearn.ensemble import RandomForestRegressor
     from sklearn.model_selection import GroupKFold
     d = landvalue_panel()
@@ -1769,7 +1769,7 @@ def _tex_doc(body, name):
 
 
 def tex_distance():
-    """micro-analysis/latex/sector_distance_tables.tex (robustness: all 381 sectors, total and usable area) from census_park_distance.csv."""
+    """docs/latex/sector_distance_tables.tex (robustness: all 381 sectors, total and usable area) from census_park_distance.csv."""
     r = pd.read_csv(P.TABLES_REG / "census_park_distance.csv", keep_default_na=False, na_values=[""])
     r["park"] = r.park.fillna("")
     r = r[r["set"] == "all"]
@@ -1786,7 +1786,7 @@ def tex_distance():
 
 
 def tex_distance_main():
-    """micro-analysis/latex/sector_distance_main.tex: main distance results (286 sectors, total area) and the Gishwati-Mukura event study."""
+    """docs/latex/sector_distance_main.tex: main distance results (286 sectors, total area) and the Gishwati-Mukura event study."""
     r = pd.read_csv(P.TABLES_REG / "census_park_distance.csv", keep_default_na=False, na_values=[""])
     r["park"] = r.park.fillna("")
     r = r[r["set"] == "no_gm"]

@@ -78,7 +78,7 @@ Sections (python micro-analysis/lewis/lewis_surplus_labour.py --list)
   build   household extract -> data/harmonized/extracts/eicv_lewis_households.parquet; persons 16-64 in those
           households -> data/harmonized/extracts/eicv_lewis_persons.parquet
   reg     T0-T7 -> output/tables/regressions/lewis_surplus_labour.csv
-  tex     micro-analysis/latex/lewis_surplus_labour_tables.tex (AER layout; compile with pdflatex)
+  tex     docs/latex/lewis_surplus_labour_tables.tex (AER layout; compile with pdflatex)
 """
 import argparse
 import sys

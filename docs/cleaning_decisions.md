@@ -280,6 +280,75 @@ land already deforested; Hansen counts each harvest. `sdpt_confound` and
 result that rests on Hansen loss alone is measuring timber rotation as much as
 forest conversion.
 
+## 2026-12-07 — Hansen loss 2014–2024 against forest standing in 2014
+
+**Decision.** A fourth measure is added for maps and descriptives of recent
+forest loss. It is computed from the two Hansen rasters, pixel by pixel, and it
+does not replace the three measures above.
+
+| Item | Definition |
+|---|---|
+| Forest in 2000 | Pixels with canopy cover of at least 25% in 2000 |
+| Standing in 2014 | Forest in 2000 with no loss recorded in 2001–2013 |
+| `loss_rate` | 100 x (standing pixels lost in 2014–2024) / (standing pixels), by cell |
+| Shown | Cells with at least 10 ha standing in 2014 (1,979 of 2,148) |
+
+Code: `map_cell_forest_loss_2014_2024()` in
+`results-scripts/public_data_figures.py`. Outputs: `output/maps/cell_forest_loss_2014_2024.png`,
+and `cell_forest_loss_2014_2024.csv` plus `cell_forest_loss_2014_2024_by_distance.csv`
+in `output/tables/summary_statistics/`.
+
+**Why this definition.**
+
+- **Same pixels in numerator and denominator.** Hansen records at most one loss
+  year per pixel, so the rate cannot exceed 100%. The fixed-2000 `loss_rate`
+  counts loss on every pixel but divides by the 2000 forest only, which is why
+  81 cells exceed 100%.
+- **Post-2000 plantations drop out.** A pixel that was not forest in 2000 is in
+  neither the numerator nor the denominator. 38% of all Hansen loss in 2014–2024
+  falls on such pixels (24,000 of 64,000 ha).
+- **A shorter and more recent window.** 2014–2024 sits inside the tourism
+  revenue sharing period and is easier to justify than 2006–2024 over a 2000 base.
+- **Base year.** Hansen publishes tree cover for 2000 only. Moving the base from
+  2000 to 2006 changes the 2006–2024 national rate from 11.4% to 11.5% (sector
+  file, loss in 2001–2005 is 0.9% of the 2000 stock), so the base year alone
+  matters little. The gain comes from restricting to standing forest.
+
+**Results.** 686,285 ha standing in 2014, 39,975 ha lost in 2014–2024 (5.8%).
+Median cell 2.5%, mean 5.7%.
+
+| Distance to nearest park (km) | Cells | Median, % | Mean, % | Pooled, % |
+|---|---|---|---|---|
+| 0–1 | 155 | 6.7 | 10.1 | 6.6 |
+| 1–2 | 49 | 8.9 | 9.3 | 11.1 |
+| 2–5 | 161 | 5.2 | 7.7 | 8.3 |
+| 5–10 | 246 | 2.8 | 5.8 | 6.4 |
+| 10–20 | 348 | 1.8 | 4.0 | 4.0 |
+| 20–40 | 603 | 2.0 | 4.5 | 3.1 |
+| 40+ | 417 | 2.2 | 5.8 | 5.6 |
+
+**Limits.**
+
+- Harvest of plantations that already stood in 2000 is still counted as loss.
+- Regrowth and replanting are not netted out, so this is gross loss.
+- The 25% canopy cut is inherited from `hansen_by_cell.csv` and was not chosen here.
+
+**Found while building it: hectares in the existing Hansen files are 17% too high.**
+`hansen_by_cell.csv` counts each pixel as 0.09 ha (30 m x 30 m). The rasters are
+on a 0.00025 degree grid, and at Rwanda's latitude a pixel is about 0.077 ha.
+
+- Checked by recomputing from the rasters: canopy of at least 25% at 0.09 ha per
+  pixel gives 825,770 ha against 825,196 ha in the file. Loss on all pixels at the
+  true area gives 1,015 ha for 2006 and 5,426 ha for 2020, against 1,188 and 6,347
+  in the file, a ratio of 1.17 in both years.
+- Rates are unaffected, because the factor cancels.
+- Hectare totals and `loss_per_km2` taken from that file are about 17% too high.
+  This includes the national 94,126 ha quoted in the entry above.
+- The sector file `hansen_forest_loss_by_sector*.csv` reports the same 825,196 ha
+  of 2000 cover, so it carries the same factor.
+- Not fixed in the existing files. The new measure uses the true pixel area by
+  latitude.
+
 ## Open questions
 
 ### The analysis panels have no builder script

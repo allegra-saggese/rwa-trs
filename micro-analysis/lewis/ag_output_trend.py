@@ -44,7 +44,7 @@ Cropland. GLAD land cover collapsed to sectors (analysis-panels/sector_cropland_
 
 Sections (python micro-analysis/lewis/ag_output_trend.py --list)
   published  parse the reports -> data/harmonized/analysis-panels/sas_published_production.csv
-  series     annual series -> micro-analysis/latex/ag_output_trend.csv (the numbers on the slide), and the checks, printed
+  series     annual series -> docs/latex/ag_output_trend.csv (the numbers on the slide), and the checks, printed
 """
 import argparse
 import re

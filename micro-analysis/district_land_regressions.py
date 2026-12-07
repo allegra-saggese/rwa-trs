@@ -17,7 +17,7 @@ Sections (python micro-analysis/district_land_regressions.py --list)
                  crop-mix and district features -> data/harmonized/analysis-panels/eicv_rent_parcels.csv (see build_parcels)
   rent_drivers   what predicts ln rent per ha across parcels of the same district, EICV 2014 (nominal RWF): OLS with
                  district FE in blocks (parcel, household, crop mix, market access) and gradient boosting on district-demeaned
-                 rent with grouped permutation importance -> district_rent_drivers.csv, micro-analysis/latex/rent_drivers_tables.tex. EICV has
+                 rent with grouped permutation importance -> district_rent_drivers.csv, docs/latex/rent_drivers_tables.tex. EICV has
                  no sub-district geography, so park proximity cannot enter this model (see section_rent_drivers)
 Only 14 districts have any exposure (Nyungwe 5, Volcanoes 4, Akagera 3, Gishwati-Mukura 4; Rubavu and Nyabihu border two
 parks), so per-park coefficients rest on 3-5 treated districts. Descriptive; not causal.
@@ -329,7 +329,7 @@ def _num(v, d=3):
 
 
 def tex_rent_drivers(d):
-    """micro-analysis/latex/rent_drivers_tables.tex: OLS with district FE (Table 1), gradient-boosting importance (Table 2)."""
+    """docs/latex/rent_drivers_tables.tex: OLS with district FE (Table 1), gradient-boosting importance (Table 2)."""
     r = pd.DataFrame(RENT_ROWS)
     o = r[r.method == "OLS"]
     specs = sorted(o.spec.unique())

@@ -40,7 +40,7 @@ Sections (python micro-analysis/model_tests.py --list)
 Outputs
   output/tables/regressions/model_tests_<section>.csv
   output/figures/model_tests/*.pdf (and .png)
-  micro-analysis/latex/model_tests_tables.tex (AER layout; compile with pdflatex)
+  docs/latex/model_tests_tables.tex (AER layout; compile with pdflatex)
 
 The village land price file lives in the Dropbox folder of the village grants project. It is found as the sibling
 folder "Rwanda - VVP" of the project root, or through the environment variable RWA_VVP_ROOT.

@@ -48,7 +48,7 @@ Outputs
   data/harmonized/district/district-lfs-lewis-panel.csv     district x year: workers by group, adults, Z
   data/harmonized/extracts/lfs_lewis_employees.csv           employee wage file
   output/tables/regressions/lewis_labour_supply.csv          every coefficient
-  micro-analysis/latex/lewis_labour_supply_tables.tex                        AER layout (compile with pdflatex)
+  docs/latex/lewis_labour_supply_tables.tex                        AER layout (compile with pdflatex)
 
 Usage
     python micro-analysis/lewis/lewis_labour_supply.py

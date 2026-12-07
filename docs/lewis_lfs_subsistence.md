@@ -1,6 +1,6 @@
 # Services workers vs subsistence producers, and where migrants work (LFS, individual level)
 
-Last updated 2026-12-04. Code: `micro-analysis/lewis/lewis_lfs_subsistence.py` (sections `build`, `reg`, `tex`). Tables: `micro-analysis/latex/lewis_lfs_subsistence_tables.pdf` (T1, T1 components, T2 by sample, T3, T4). Coefficients: Dropbox `output/tables/regressions/lewis_lfs_subsistence.csv`. Extract: `data/harmonized/extracts/lfs_lewis_persons.parquet`.
+Last updated 2026-12-04. Code: `micro-analysis/lewis/lewis_lfs_subsistence.py` (sections `build`, `reg`, `tex`). Tables: `docs/latex/lewis_lfs_subsistence_tables.pdf` (T1, T1 components, T2 by sample, T3, T4). Coefficients: Dropbox `output/tables/regressions/lewis_lfs_subsistence.csv`. Extract: `data/harmonized/extracts/lfs_lewis_persons.parquet`.
 
 ## Decisions (Allegra, 2026-12-04)
 

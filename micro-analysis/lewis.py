@@ -19,7 +19,7 @@ Sections, in run order (claim A: farm MPL ~ 0; B: modern wage > farm wage; C: el
   census_cross     lewis/lewis_census_cross.py        C   services premium over farm work across sectors (Census)
 
 Writes extracts to data/harmonized/extracts/ (eicv_, lfs_, census_lewis_*), coefficients to
-output/tables/regressions/lewis_*.csv, and AER tables, figure pages and slide tables to micro-analysis/latex/.
+output/tables/regressions/lewis_*.csv, and AER tables, figure pages and slide tables to docs/latex/.
 Notes on each module: docs/lewis_*.md and docs/ag_output_trend.md.
 """
 import runpy

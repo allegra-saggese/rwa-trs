@@ -1,6 +1,6 @@
 # Lewis claim A: is there surplus labour on subsistence farms? (EICV, household level)
 
-Last updated 2026-12-04. Code: `micro-analysis/lewis/lewis_surplus_labour.py` (sections `build`, `reg`, `tex`). Tables: `micro-analysis/latex/lewis_surplus_labour_tables.pdf` (T0 means; T1 per round with every coefficient; T2 production function; T3 samples; T4 off-farm work; T5 part-time profile; T6 off-farm controls; T7 who works off-farm). Coefficients: Dropbox `output/tables/regressions/lewis_surplus_labour.csv`. Extracts: `data/harmonized/extracts/eicv_lewis_households.parquet`, `eicv_lewis_persons.parquet` (members 16-64).
+Last updated 2026-12-04. Code: `micro-analysis/lewis/lewis_surplus_labour.py` (sections `build`, `reg`, `tex`). Tables: `docs/latex/lewis_surplus_labour_tables.pdf` (T0 means; T1 per round with every coefficient; T2 production function; T3 samples; T4 off-farm work; T5 part-time profile; T6 off-farm controls; T7 who works off-farm). Coefficients: Dropbox `output/tables/regressions/lewis_surplus_labour.csv`. Extracts: `data/harmonized/extracts/eicv_lewis_households.parquet`, `eicv_lewis_persons.parquet` (members 16-64).
 
 ## Decisions (Allegra, 2026-12-04)
 

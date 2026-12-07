@@ -64,8 +64,8 @@ Sections (python micro-analysis/lewis/lewis_census_cross.py --list)
   build   person extract (sample, S_i, H_i, X_i, sector) -> data/harmonized/extracts/census_lewis_persons.parquet
   reg     D1, D2, S, D1-M, D2-M, R -> output/tables/regressions/lewis_census_cross.csv
           (sector migrant counts: data/harmonized/extracts/census_lewis_sector_mig.parquet, written by build)
-  tex     micro-analysis/latex/lewis_census_cross_tables.tex (AER layout; compile with pdflatex)
-  slides  micro-analysis/latex/slide_tables/census_d1_slide, census_d1m_2012_slide, census_d1m_2022_slide (.tex and .pdf):
+  tex     docs/latex/lewis_census_cross_tables.tex (AER layout; compile with pdflatex)
+  slides  docs/latex/slide_tables/census_d1_slide, census_d1m_2012_slide, census_d1m_2022_slide (.tex and .pdf):
           D1 and D1-M for slides, from the saved results; bands beyond 15 km estimated but not printed
           census_d1_full: Table D1 as in the tex section, cropped to one page for the annex
 """

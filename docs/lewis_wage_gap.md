@@ -3,7 +3,7 @@
 Last updated 2026-12-05.
 
 - Code: `micro-analysis/lewis/lewis_wage_gap.py`, with sections `build`, `reg` and `tex`. It uses the household extract and helpers from `lewis_surplus_labour.py`.
-- Tables: `micro-analysis/latex/lewis_wage_gap_tables.pdf`.
+- Tables: `docs/latex/lewis_wage_gap_tables.pdf`.
   - W1: production function in days and hours.
   - W1C: robustness to interview month and crop mix (one table per round).
   - W1T: translog production function (coefficients and Cobb-Douglas test), then a continuation table with the elasticity and MPL by labour-intensity quintile. Split in two on 2026-12-05 because the single table overflowed the page.

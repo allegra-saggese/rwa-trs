@@ -74,8 +74,8 @@ Sections (python micro-analysis/lewis/lewis_wage_gap.py --list)
   reg     W1, W1C, W1T, W2, W3, W4, W5, W6 -> output/tables/regressions/lewis_wage_gap.csv
   landcrops parcels cultivated and large-crop kg at fixed EICV5 prices -> eicv_lewis_landcrops.parquet
   rounds  W2D, W2A -> output/tables/regressions/lewis_wage_gap_rounds.csv
-  tex     micro-analysis/latex/lewis_wage_gap_tables.tex (AER layout; compile with pdflatex)
-  slides  micro-analysis/latex/slide_tables/lewis_*.tex and .pdf: tables for the presentation, each a standalone document whose page
+  tex     docs/latex/lewis_wage_gap_tables.tex (AER layout; compile with pdflatex)
+  slides  docs/latex/slide_tables/lewis_*.tex and .pdf: tables for the presentation, each a standalone document whose page
           is cropped to the table. Built from the results file and from the tex above, so nothing is re-estimated.
           lewis_w1_slide, lewis_w3_slide: EICV5 only, focal coefficients, controls reported as Yes/No.
           lewis_w1_full, lewis_w3_full, lewis_w4_full, lewis_w5_full: the complete tables, unchanged.
@@ -1117,7 +1117,7 @@ def tex_w4_w6(res, RL):
 
 
 # ------------------------------------------------------------------------------------------------------- slides
-# Complete tables shown on annex slides: file stem -> caption of the table in micro-analysis/latex/lewis_wage_gap_tables.tex.
+# Complete tables shown on annex slides: file stem -> caption of the table in docs/latex/lewis_wage_gap_tables.tex.
 SLIDE_FULL = {
     "lewis_w1_full": "Crop Production Function with Family Labour in Days and Hours, 2SLS (W1)",
     "lewis_w3_full": "Wage Gaps by Sector, Wage Jobs (W3)",
@@ -1127,12 +1127,12 @@ SLIDE_FULL = {
 
 
 def _standalone(stem, table_lines):
-    """One table as a standalone document in micro-analysis/latex/slide_tables/ (see slide_tables.py)."""
+    """One table as a standalone document in docs/latex/slide_tables/ (see slide_tables.py)."""
     log(f"-> {slide_tables.standalone(stem, table_lines)}")
 
 
 def _full_table(caption):
-    """One table of micro-analysis/latex/lewis_wage_gap_tables.tex, found by its caption."""
+    """One table of docs/latex/lewis_wage_gap_tables.tex, found by its caption."""
     return slide_tables.full_table(TEX, caption)
 
 

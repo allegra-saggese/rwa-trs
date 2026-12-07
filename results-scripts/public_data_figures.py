@@ -1126,6 +1126,97 @@ def map_cell_deforestation_park():
     V.save(fig, "cell_deforestation_park", "map")
 
 
+def map_cell_forest_loss_2014_2024():
+    """Forest loss 2014-2024 by cell, as a share of the forest standing at the start of 2014.
+
+    Built from the two Hansen rasters, not from hansen_by_cell.csv, because the
+    rate needs pixel-level information that the cell file does not keep:
+
+      forest in 2000     pixels with canopy cover >= 25% in 2000 (the threshold
+                         that reproduces treecover2000_ha in hansen_by_cell.csv)
+      standing in 2014   forest in 2000 with no loss recorded in 2001-2013
+      loss rate          100 x (standing pixels lost in 2014-2024) / (standing pixels)
+
+    Numerator and denominator are the same pixels, and Hansen records at most
+    one loss year per pixel, so the rate cannot exceed 100. Trees planted after
+    2000 are in neither, which removes harvest on young plantations (the reason
+    map_cell_deforestation_park returns rates above 100%). Harvest of
+    plantations that already stood in 2000 is still counted as loss, and
+    regrowth is not netted out.
+
+    Hectares use the true pixel area at each latitude (about 0.077 ha).
+    hansen_by_cell.csv counts 0.09 ha per pixel, so its hectares are about 17%
+    higher; rates are unaffected. Cells with under 10 ha standing in 2014 are
+    not shown.
+
+    Also writes the cell values and the distance-band summary to the tables folder.
+    """
+    import rasterio
+    from rasterio import features
+
+    first, last, canopy, min_ha = 2014, 2024, 25, 10.0
+
+    with rasterio.open(V.GEO / "forest/hansen_rwanda_treecover2000.tif") as r:
+        tc, tr = r.read(1), r.transform
+    with rasterio.open(V.GEO / "forest/hansen_rwanda_lossyear.tif") as r:
+        ly = r.read(1)                      # 0 = no loss, 1-24 = year of loss minus 2000
+    cg = V.cells()
+    g = cg.to_crs(4326)                     # the rasters are in geographic coordinates
+    zone = features.rasterize(((geom, i + 1) for i, geom in enumerate(g.geometry)),
+                              out_shape=tc.shape, transform=tr, fill=0, dtype="int32")
+
+    # hectares per pixel, by raster row (length of a degree on the WGS84 ellipsoid)
+    lat = np.radians(tr.f + tr.e * (np.arange(tc.shape[0]) + 0.5))
+    m_lat = 111132.92 - 559.82 * np.cos(2 * lat)
+    m_lon = 111412.84 * np.cos(lat) - 93.5 * np.cos(3 * lat)
+    ha = np.repeat((abs(tr.e) * m_lat * tr.a * m_lon / 1e4)[:, None], tc.shape[1], axis=1)
+
+    def by_cell(mask):
+        return np.bincount(zone.ravel(), weights=(ha * mask).ravel(), minlength=len(g) + 1)[1:]
+
+    y0, y1 = first - 2000, last - 2000
+    forest = (tc >= canopy) & (tc <= 100)
+    standing = forest & ~((ly >= 1) & (ly < y0))
+    in_period = (ly >= y0) & (ly <= y1)
+    d = pd.DataFrame({"cell_id": g.cell_id.values,
+                      "forest2000_ha": by_cell(forest),
+                      "standing_ha": by_cell(standing),
+                      "loss_ha": by_cell(standing & in_period),
+                      "loss_all_pixels_ha": by_cell(in_period)})
+    ok = d.standing_ha >= min_ha
+    d["loss_rate"] = np.where(ok, 100 * d.loss_ha / d.standing_ha.where(ok), np.nan)
+    d = d.merge(V.csv("forest/cell_master.csv", "cell_id")[["cell_id", "dist_to_park_km"]],
+                on="cell_id", how="left", validate="1:1")
+    V.TABLES.mkdir(parents=True, exist_ok=True)
+    d.to_csv(V.TABLES / "cell_forest_loss_2014_2024.csv", index=False)
+
+    t = d[["standing_ha", "loss_ha", "loss_all_pixels_ha"]].sum()
+    print(f"  forest standing in {first}: {t.standing_ha:,.0f} ha; lost {first}-{last}: {t.loss_ha:,.0f} ha "
+          f"({100 * t.loss_ha / t.standing_ha:.1f}%); {100 * (1 - t.loss_ha / t.loss_all_pixels_ha):.0f}% of all "
+          f"Hansen loss in the period is outside the 2000 forest", flush=True)
+
+    # summary by distance to the nearest park, cells shown on the map
+    s = d[ok].copy()
+    s["band"] = pd.cut(s.dist_to_park_km, [-1, 1, 2, 5, 10, 20, 40, 1e3],
+                       labels=["0-1", "1-2", "2-5", "5-10", "10-20", "20-40", "40+"])
+    b = s.groupby("band", observed=True)
+    V.save_table(pd.DataFrame({"cells": b.size(), "median_rate": b.loss_rate.median(), "mean_rate": b.loss_rate.mean(),
+                               "pooled_rate": 100 * b.loss_ha.sum() / b.standing_ha.sum()}),
+                 "cell_forest_loss_2014_2024_by_distance", float_fmt="%.1f")
+
+    m = cg.merge(d[["cell_id", "loss_rate"]], on="cell_id", how="left")
+    vmax = float(np.ceil(m.loss_rate.quantile(0.96) / 5) * 5)   # top of the scale: 96th percentile, rounded up to 5
+    fig, ax = plt.subplots(figsize=(8.2, 7.4))
+    m.plot(column="loss_rate", ax=ax, cmap="OrRd", vmin=0, vmax=vmax, edgecolor="none",
+           missing_kwds={"color": "0.90"})
+    V.frame_map(ax, f"Forest loss {first}-{last}, % of forest standing in {first}\n"
+                    f"{int(ok.sum()):,} cells (Hansen Global Forest Change)", V.parks())
+    sm = mpl.cm.ScalarMappable(cmap="OrRd", norm=mpl.colors.Normalize(vmin=0, vmax=vmax))
+    cb = fig.colorbar(sm, ax=ax, shrink=0.55, pad=0.02, extend="max")
+    cb.set_label("% lost")
+    V.save(fig, "cell_forest_loss_2014_2024", "map")
+
+
 # ==========================================================================
 # LAND COVER — biennial maps and change decompositions
 # ==========================================================================
@@ -1368,6 +1459,7 @@ OUTPUTS = {
     # cell level
     "cell_quadrants": (map_cell_quadrants, "cell"),
     "cell_deforestation_park": (map_cell_deforestation_park, "cell"),
+    "cell_forest_loss_2014_2024": (map_cell_forest_loss_2014_2024, "cell"),
 }
 
 
