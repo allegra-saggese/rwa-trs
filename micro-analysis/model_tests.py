@@ -40,7 +40,7 @@ Sections (python micro-analysis/model_tests.py --list)
 Outputs
   output/tables/regressions/model_tests_<section>.csv
   output/figures/model_tests/*.pdf (and .png)
-  docs/model_tests_tables.tex (AER layout; compile with pdflatex)
+  micro-analysis/latex/model_tests_tables.tex (AER layout; compile with pdflatex)
 
 The village land price file lives in the Dropbox folder of the village grants project. It is found as the sibling
 folder "Rwanda - VVP" of the project root, or through the environment variable RWA_VVP_ROOT.
@@ -64,6 +64,7 @@ sys.path.insert(0, str(ROOT / "helpers"))
 sys.path.insert(0, str(ROOT / "micro-analysis"))
 import paths as P  # noqa: E402
 from regression import fe_ols  # noqa: E402
+import aer_tex  # noqa: E402  (stars, coefficient cells, table environments)
 import census_park_regressions as C  # noqa: E402  (catchments, distance panel, AER table helpers)
 
 import matplotlib  # noqa: E402
@@ -77,7 +78,7 @@ KIGALI = C.KIGALI
 PARKS3 = ["akagera", "nyungwe", "volcanoes"]
 LABEL = {"akagera": "Akagera", "nyungwe": "Nyungwe", "volcanoes": "Volcanoes", "gishwati_mukura": "Gishwati-Mukura"}
 FIG_DIR = P.FIGS / "model_tests"
-STAR_NOTE = C.STAR_NOTE
+STAR_NOTE = aer_tex.STAR_NOTE
 SE_NOTE = ("Standard errors clustered by district in parentheses; stars follow wild cluster restricted bootstrap "
            "p-values (Webb weights, 9,999 draws): " + STAR_NOTE + ".")
 TABLES = []                                  # LaTeX tables, in order
@@ -128,7 +129,7 @@ def two_rows(label, cells):
 
 
 def add_table(caption, label, ncols, header, lines, foot, notes):
-    TABLES.append(C._tex_wrap(caption, label, ncols, header, lines, foot, notes))
+    TABLES.append(aer_tex.adjustbox_table(caption, label, ncols, header, lines, foot, notes))
     TABLES.append(r"\clearpage")
 
 

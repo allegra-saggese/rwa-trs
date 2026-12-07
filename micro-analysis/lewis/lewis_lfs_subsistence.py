@@ -60,11 +60,11 @@ Park proximity (district only -- the LFS has no finer location):
   The interaction varies across 27 districts only: standard errors clustered by DISTRICT, wild cluster restricted
   bootstrap p-values with 9,999 draws.
 
-Sections (python micro-analysis/lewis_lfs_subsistence.py --list)
+Sections (python micro-analysis/lewis/lewis_lfs_subsistence.py --list)
   build   person extract -> data/harmonized/extracts/lfs_lewis_persons.parquet
   reg     T1, T3, T4 and T2 shares -> output/tables/regressions/lewis_lfs_subsistence.csv
-  tex     docs/lewis_lfs_subsistence_tables.tex (AER layout; compile with pdflatex)
-  prox    T5, T6 -> output/tables/regressions/lewis_lfs_proximity.csv, docs/lewis_lfs_proximity_tables.tex
+  tex     micro-analysis/latex/lewis_lfs_subsistence_tables.tex (AER layout; compile with pdflatex)
+  prox    T5, T6 -> output/tables/regressions/lewis_lfs_proximity.csv, micro-analysis/latex/lewis_lfs_proximity_tables.tex
 """
 import argparse
 import sys
@@ -74,16 +74,17 @@ import numpy as np
 import pandas as pd
 import pyreadstat
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repository root
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "helpers"))
 import paths as P  # noqa: E402
+import aer_tex  # noqa: E402  (stars, coefficient cells, table environments)
 from regression import fe_ols  # noqa: E402
 
 LFS = P.NISR / "Labour-Force-Survey-LFS/3_Final"
 EXTRACT = P.HARM_EXTRACTS / "lfs_lewis_persons.parquet"
 RESULTS = P.TABLES_REG / "lewis_lfs_subsistence.csv"
-TEX = ROOT / "docs" / "lewis_lfs_subsistence_tables.tex"
+TEX = P.REPO_LATEX / "lewis_lfs_subsistence_tables.tex"
 
 KIGALI = {11, 12, 13}
 MAIN = (2022, 2023, 2024, 2025)
@@ -262,17 +263,6 @@ def section_reg():
 
 
 # ---------------------------------------------------------------- tables
-def _st(p):
-    return "" if pd.isna(p) else "***" if p < 0.01 else "**" if p < 0.05 else "*" if p < 0.1 else ""
-
-
-def _cells(r, d=2):
-    if r is None:
-        return "", "", ""
-    p = "" if pd.isna(r.p_wcb) else f"[{r.p_wcb:.3f}]"
-    return f"{r.coef:.{d}f}{_st(r.p_wcb)}", f"({r.se:.{d}f})", p
-
-
 def _get(res, table, sample, outcome, term=None):
     q = res[(res.table == table) & (res["sample"] == sample) & (res.outcome == outcome)]
     if term is not None:
@@ -283,7 +273,7 @@ def _get(res, table, sample, outcome, term=None):
 def _block(res, table, cols, terms, labels, d=2, pval=True):
     lines = []
     for t, lab in zip(terms, labels):
-        cs = [_cells(_get(res, table, s, o, t), d) for s, o in cols]
+        cs = [aer_tex.cells(_get(res, table, s, o, t), d) for s, o in cols]
         for i in range(3 if pval else 2):
             lines.append(f"{lab if i == 0 else ''} & " + " & ".join(c[i] for c in cs) + r" \\")
     return lines
@@ -291,14 +281,6 @@ def _block(res, table, cols, terms, labels, d=2, pval=True):
 
 def _foot(res, table, cols, items):
     return [f"{name} & " + " & ".join(f(_get(res, table, s, o)) for s, o in cols) + r" \\" for name, f in items]
-
-
-def _wrap(caption, eq, ncol, head, body, notes):
-    return ([r"\begin{table}[p]\centering\footnotesize", rf"\caption{{{caption}}}", r"\begin{threeparttable}",
-             rf"\begin{{tabular}}{{l{'c' * ncol}}}", r"\toprule",
-             rf"\multicolumn{{{ncol + 1}}}{{c}}{{{eq}}} \\", r"\midrule"] + head + [r"\midrule"] + body +
-            [r"\bottomrule", r"\end{tabular}", r"\begin{tablenotes}\scriptsize", rf"\item \textit{{Notes:}} {notes}",
-             r"\end{tablenotes}", r"\end{threeparttable}", r"\end{table}"])
 
 
 COMMON = (r"Labour Force Survey, residents aged 16--64 outside Kigali City, one interview per person and year (first "
@@ -332,7 +314,7 @@ def section_tex():
         ("Share services", lambda r: f"{r.share_serv:.3f}"),
         ("Persons (observations)", lambda r: f"{int(r.obs):,}"), ("Households", lambda r: f"{int(r.households):,}"),
         ("PSUs (clusters)", lambda r: f"{int(r.clusters):,}")])
-    out += _wrap("Services Workers and Subsistence Producers: Housing and Electricity (T1)",
+    out += aer_tex.threeparttable("Services Workers and Subsistence Producers: Housing and Electricity (T1)",
                  r"$Y_i=\alpha_{d(i)t}+\beta S_i+X_i'\gamma+\varepsilon_i$", 4, head, body,
                  COMMON + r"Sample: services workers (employed, main job in ISIC G--U, any status in employment) and "
                  r"subsistence producers with no market job (NISR subsistence foodstuff producer flag, not employed). "
@@ -354,7 +336,7 @@ def section_tex():
         ("Mean $Y$, services workers", lambda r: f"{r.mean_serv:.1f}"),
         ("Years", lambda r: r.years), ("Persons (observations)", lambda r: f"{int(r.obs):,}"),
         ("PSUs (clusters)", lambda r: f"{int(r.clusters):,}"), ("District $\\times$ year FE, $X_i$", lambda r: "Yes")])
-    out += _wrap("Housing Components: Services Workers vs Subsistence Producers (T1, components)",
+    out += aer_tex.threeparttable("Housing Components: Services Workers vs Subsistence Producers (T1, components)",
                  r"$100\cdot\mathbf{1}[\text{component}_i]=\alpha_{d(i)t}+\beta S_i+X_i'\gamma+\varepsilon_i$", 5, head,
                  body, COMMON + r"As Table T1, columns (1), with each housing component (0/100) as the outcome.")
     out.append(r"\clearpage")
@@ -370,7 +352,7 @@ def section_tex():
             q = res[(res.table == "T2") & (res["sample"] == s) & (res.term == m)].set_index("outcome")
             body.append(f"{lab} & " + " & ".join(f"{q.loc[k, 'coef']:.1f}" for k in GROUPS) +
                         f" & {int(q.obs.iloc[0]):,} & {q.pop_share.iloc[0]:.1f} \\\\")
-        out += _wrap(f"Where Migrants Work, {yrs} (T2)", r"Weighted percent of each migrant group in each activity", 6,
+        out += aer_tex.threeparttable(f"Where Migrants Work, {yrs} (T2)", r"Weighted percent of each migrant group in each activity", 6,
                      head, body,
                      r"Labour Force Survey, residents aged 16--64 outside Kigali City, one interview per person and "
                      r"year. Shares weighted by LFS sampling weights; rows sum to 100. Recent migrant: moved into the "
@@ -392,7 +374,7 @@ def section_tex():
     body += [r"\midrule"] + _foot(res, "T3", cols, [
         ("Mean $Y$, natives", lambda r: f"{r.mean_native:.1f}"),
         ("Persons (observations)", lambda r: f"{int(r.obs):,}"), ("PSUs (clusters)", lambda r: f"{int(r.clusters):,}")])
-    out += _wrap("Migrant Status and Activity, Linear Probability Models (T3)",
+    out += aer_tex.threeparttable("Migrant Status and Activity, Linear Probability Models (T3)",
                  r"$100\cdot\mathbf{1}[G_i=k]=\alpha_{d(i)t}+\rho_R\,\text{Recent}_i+\rho_L\,\text{Lifetime}_i+X_i'\gamma+\varepsilon_i$",
                  8, head, body,
                  COMMON + r"All residents aged 16--64 with a known migrant status. Natives omitted. Activities as in "
@@ -412,7 +394,7 @@ def section_tex():
         ("Mean $Y$, subsistence producers", lambda r: f"{r.mean_subs:.1f}"),
         ("Share services", lambda r: f"{r.share_serv:.3f}"),
         ("Persons (observations)", lambda r: f"{int(r.obs):,}"), ("PSUs (clusters)", lambda r: f"{int(r.clusters):,}")])
-    out += _wrap("Services--Subsistence Gap by Migrant Status (T4)",
+    out += aer_tex.threeparttable("Services--Subsistence Gap by Migrant Status (T4)",
                  r"$Y_i=\alpha_{d(i)t}+\beta S_i+\rho_RR_i+\rho_LL_i+\pi_RS_iR_i+\pi_LS_iL_i+X_i'\gamma+\varepsilon_i$",
                  4, head, body,
                  COMMON + r"Sample as Table T1, restricted to persons with a known migrant status (migration is not "
@@ -425,7 +407,7 @@ def section_tex():
 
 EXPOSURE = P.HARM_DISTRICT / "district-park-exposure-border.csv"
 PROX_RESULTS = P.TABLES_REG / "lewis_lfs_proximity.csv"
-PROX_TEX = ROOT / "docs" / "lewis_lfs_proximity_tables.tex"
+PROX_TEX = P.REPO_LATEX / "lewis_lfs_proximity_tables.tex"
 
 
 def section_prox():
@@ -494,7 +476,7 @@ def section_prox():
     def blk(t, cols, terms, labels, pval=True):
         lines = []
         for term, lab in zip(terms, labels):
-            cs = [_cells(g(t, *c, term)) for c in cols]
+            cs = [aer_tex.cells(g(t, *c, term), 2) for c in cols]
             for i in range(3 if pval else 2):
                 lines.append(f"{lab if i == 0 else ''} & " + " & ".join(c[i] for c in cs) + r" \\")
         return lines
@@ -513,7 +495,7 @@ def section_prox():
                                                ("Mean $Exp_d$, exposed districts", lambda r: f"{r.exp_mean_exposed:.2f}"),
                                                ("Years", lambda r: r.years), ("Persons", lambda r: f"{int(r.obs):,}"),
                                                ("Districts (clusters)", lambda r: f"{int(r.clusters)}")])
-    out += _wrap("Services--Subsistence Gap and District Park Exposure (T5)",
+    out += aer_tex.threeparttable("Services--Subsistence Gap and District Park Exposure (T5)",
                  r"$Y_i=\alpha_{d(i)t}+\beta S_i+\phi\,S_i\,Exp_d+X_i'\gamma+\varepsilon_i$", 8, head, body,
                  note + r"Sample and outcomes as Table T1 of the LFS tables. $\phi$: change in the services--subsistence "
                  r"gap per 10 pp more of the district's population living next to a park.")
@@ -528,7 +510,7 @@ def section_prox():
     body += [r"\midrule"] + foot("T6", cols, [("Mean $Y$, natives", lambda r: f"{r.mean_native:.1f}"),
                                                ("Persons", lambda r: f"{int(r.obs):,}"),
                                                ("Districts (clusters)", lambda r: f"{int(r.clusters)}")])
-    out += _wrap("Where Migrants Work and District Park Exposure (T6)",
+    out += aer_tex.threeparttable("Where Migrants Work and District Park Exposure (T6)",
                  r"$100\cdot\mathbf{1}[G_i=k]=\alpha_{d(i)t}+\rho_RR_i+\rho_LL_i+\psi_RR_iExp_d+\psi_LL_iExp_d+X_i'\gamma+\varepsilon_i$",
                  8, head, body, note + r"Migrant groups and activities as Tables T2--T3; natives omitted. $\psi$: how "
                  r"much more (less) likely migrants are to be in activity $k$, relative to natives, per 10 pp exposure "

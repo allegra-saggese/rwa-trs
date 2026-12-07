@@ -1,6 +1,6 @@
 """
 sector_figures.py -- every figure on the 381 sectors outside Kigali City, one script, one folder (output/figures/sector/, AER style,
-one figure per file) and one document (docs/sector_figures.pdf, written with --tex).
+one figure per file) and one document (micro-analysis/latex/sector_figures.pdf, written with --tex).
 
 Sections (python results-scripts/sector_figures.py [--only gate questions descriptive] [--tex])
   gate         ranked_{farm,services}_{dot,bar}_{2002,2012,2022}  sectors ordered by distance to the nearest park gate; four classes (gate-touching,
@@ -41,7 +41,7 @@ Variables (Census sector x wave unless stated)
                         status, agricultural output and land rent (see each caption).
 
 
-Output: output/figures/sector/*.pdf; docs/sector_figures.tex (--tex), compiled to docs/sector_figures.pdf.
+Output: output/figures/sector/*.pdf; micro-analysis/latex/sector_figures.tex (--tex), compiled to micro-analysis/latex/sector_figures.pdf.
 """
 
 import argparse
@@ -829,7 +829,7 @@ def write_tex(only):
             body += [f"\\begin{{figure}}[H]\\centering\\includegraphics[width=0.78\\textwidth]{{{OUT / (n + '.pdf')}}}\n\\caption{{\\small {esc(CAP[n])}}}\n\\end{{figure}}" for n in SECTION_FIGS[key]]
     tex = ("\\documentclass[11pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{graphicx,float}\n\\usepackage[font=small,labelfont=bf]{caption}\n\\begin{document}\n"
            + "\n".join(body) + "\n\\end{document}\n")
-    p = ROOT / "docs" / "sector_figures.tex"
+    p = P.REPO_LATEX / "sector_figures.tex"
     p.write_text(tex)
     _log(f"-> {p} (compile with pdflatex)")
 
@@ -841,7 +841,7 @@ SECTIONS = {"gate": section_gate, "questions": section_questions, "descriptive":
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--only", nargs="+", choices=list(SECTIONS))
-    a.add_argument("--tex", action="store_true", help="write docs/sector_figures.tex")
+    a.add_argument("--tex", action="store_true", help="write micro-analysis/latex/sector_figures.tex")
     args = a.parse_args(argv)
     todo = args.only or list(SECTIONS)
     for k in todo:

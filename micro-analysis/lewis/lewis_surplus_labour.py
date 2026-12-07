@@ -74,11 +74,11 @@ sample, so bootstrap and conventional inference agree):
       Only current members are observed: permanent out-migrants are not in the roster.
   T0  descriptive means by sample (unweighted)
 
-Sections (python micro-analysis/lewis_surplus_labour.py --list)
+Sections (python micro-analysis/lewis/lewis_surplus_labour.py --list)
   build   household extract -> data/harmonized/extracts/eicv_lewis_households.parquet; persons 16-64 in those
           households -> data/harmonized/extracts/eicv_lewis_persons.parquet
   reg     T0-T7 -> output/tables/regressions/lewis_surplus_labour.csv
-  tex     docs/lewis_surplus_labour_tables.tex (AER layout; compile with pdflatex)
+  tex     micro-analysis/latex/lewis_surplus_labour_tables.tex (AER layout; compile with pdflatex)
 """
 import argparse
 import sys
@@ -88,17 +88,18 @@ import numpy as np
 import pandas as pd
 import pyreadstat
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repository root
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "helpers"))
 import paths as P  # noqa: E402
+import aer_tex  # noqa: E402  (stars, coefficient cells, table environments)
 from regression import fe_ols, fe_matrix, _resid  # noqa: E402
 
 EICV = P.NISR / "Household-Living-Conditions-EICV/1_Raw"
 EXTRACT = P.HARM_EXTRACTS / "eicv_lewis_households.parquet"
 EXTRACT_P = P.HARM_EXTRACTS / "eicv_lewis_persons.parquet"
 RESULTS = P.TABLES_REG / "lewis_surplus_labour.csv"
-TEX = ROOT / "docs" / "lewis_surplus_labour_tables.tex"
+TEX = P.REPO_LATEX / "lewis_surplus_labour_tables.tex"
 
 KIGALI = {11, 12, 13}
 B_DRAWS = 999
@@ -458,10 +459,6 @@ def section_reg():
 
 
 # ---------------------------------------------------------------------------------------------------------------- tex
-def _st(p):
-    return "" if pd.isna(p) else "***" if p < 0.01 else "**" if p < 0.05 else "*" if p < 0.1 else ""
-
-
 def _get(res, table, rnd, sample, outcome, term=None):
     q = res[(res.table == table) & (res["round"] == rnd) & (res["sample"] == sample) & (res.outcome == outcome)]
     if term is not None:
@@ -469,17 +466,10 @@ def _get(res, table, rnd, sample, outcome, term=None):
     return q.iloc[0] if len(q) else None
 
 
-def _cells(r, d=3, pval=True):
-    if r is None:
-        return ["", "", ""]
-    p = "" if pd.isna(r.p_wcb) or not pval else f"[{r.p_wcb:.3f}]"
-    return [f"{r.coef:.{d}f}{_st(r.p_wcb)}", f"({r.se:.{d}f})", p]
-
-
 def _rows(res, table, cols, terms, labels, d=3, pval=True):
     lines = []
     for t, lab in zip(terms, labels):
-        cs = [_cells(_get(res, table, rn, s, o, t), d, pval) for rn, s, o in cols]
+        cs = [aer_tex.cells(_get(res, table, rn, s, o, t), d, pval) for rn, s, o in cols]
         if all(c[0] == "" for c in cs):
             continue
         for i in range(3 if pval else 2):
@@ -493,12 +483,8 @@ def _foot(res, table, cols, items):
 
 
 def _wrap(caption, eq, ncol, head, body, notes, size=r"\scriptsize"):
-    return ([rf"\begin{{table}}[p]\centering{size}\setlength{{\tabcolsep}}{{4pt}}", rf"\caption{{{caption}}}",
-             r"\begin{threeparttable}",
-             rf"\begin{{tabular}}{{l{'c' * ncol}}}", r"\toprule",
-             rf"\multicolumn{{{ncol + 1}}}{{c}}{{{eq}}} \\", r"\midrule"] + head + [r"\midrule"] + body +
-            [r"\bottomrule", r"\end{tabular}", r"\begin{tablenotes}\scriptsize", rf"\item \textit{{Notes:}} {notes}",
-             r"\end{tablenotes}", r"\end{threeparttable}", r"\end{table}", r"\clearpage"])
+    """The EICV Lewis tables (here, lewis_wage_gap.py, lewis_subsistence_figures.py): narrow columns, one table per page."""
+    return aer_tex.threeparttable(caption, eq, ncol, head, body, notes, size=size, tabcolsep=True, clearpage=True)
 
 
 COMMON = (r"Households outside Kigali City that cultivated land in the last 12 months and report a positive harvest "

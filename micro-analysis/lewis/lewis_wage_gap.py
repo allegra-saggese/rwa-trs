@@ -67,15 +67,15 @@ person file (age, sex, schooling). Households outside Kigali City (districts 11-
    W6  all-farm households with a member in agricultural wage work: the member's own wage vs the household's MPL (per
        day and hour), the member's wage days and own-farm days per year, and the income forgone on own-farm days.
 
-Sections (python micro-analysis/lewis_wage_gap.py --list)
+Sections (python micro-analysis/lewis/lewis_wage_gap.py --list)
   build   wage-job and family-labour extracts -> data/harmonized/extracts/eicv_lewis_wagejobs.parquet,
           eicv_lewis_famdays.parquet
   cropmix interview month and crop-group value shares -> data/harmonized/extracts/eicv_lewis_cropmix.parquet
   reg     W1, W1C, W1T, W2, W3, W4, W5, W6 -> output/tables/regressions/lewis_wage_gap.csv
   landcrops parcels cultivated and large-crop kg at fixed EICV5 prices -> eicv_lewis_landcrops.parquet
   rounds  W2D, W2A -> output/tables/regressions/lewis_wage_gap_rounds.csv
-  tex     docs/lewis_wage_gap_tables.tex (AER layout; compile with pdflatex)
-  slides  docs/slide_tables/lewis_*.tex and .pdf: tables for the presentation, each a standalone document whose page
+  tex     micro-analysis/latex/lewis_wage_gap_tables.tex (AER layout; compile with pdflatex)
+  slides  micro-analysis/latex/slide_tables/lewis_*.tex and .pdf: tables for the presentation, each a standalone document whose page
           is cropped to the table. Built from the results file and from the tex above, so nothing is re-estimated.
           lewis_w1_slide, lewis_w3_slide: EICV5 only, focal coefficients, controls reported as Yes/No.
           lewis_w1_full, lewis_w3_full, lewis_w4_full, lewis_w5_full: the complete tables, unchanged.
@@ -87,11 +87,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repository root
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "helpers"))
 sys.path.insert(0, str(ROOT / "micro-analysis"))
 import paths as P  # noqa: E402
+import aer_tex  # noqa: E402  (stars, coefficient cells, table environments)
 from regression import fe_ols  # noqa: E402
 import lewis_surplus_labour as S  # noqa: E402  (household extract, round dictionaries, readers, 2SLS)
 import slide_tables  # noqa: E402  (standalone tables for the presentation)
@@ -100,7 +101,7 @@ JOBS_X = P.HARM_EXTRACTS / "eicv_lewis_wagejobs.parquet"
 FAM_X = P.HARM_EXTRACTS / "eicv_lewis_famdays.parquet"
 CROP_X = P.HARM_EXTRACTS / "eicv_lewis_cropmix.parquet"
 RESULTS = P.TABLES_REG / "lewis_wage_gap.csv"
-TEX = ROOT / "docs" / "lewis_wage_gap_tables.tex"
+TEX = P.REPO_LATEX / "lewis_wage_gap_tables.tex"
 
 WEEKS = 52 / 12                    # 4.33 weeks per month
 CONTRACT = {1: "PERM", 2: "FIXED", 3: "FIXED", 4: "FIXED", 6: "FIXED", 5: "DAILY"}   # s6cq16
@@ -568,7 +569,7 @@ def section_reg():
 
 
 # ---------------------------------------------------------------------------------------------------------------- tex
-_st, _cells, _wrap, _fmt = S._st, S._cells, S._wrap, S._fmt
+_wrap, _fmt = S._wrap, S._fmt
 
 
 def _get(res, table, rnd, sample, outcome, term=None):
@@ -581,7 +582,7 @@ def _get(res, table, rnd, sample, outcome, term=None):
 def _rows(res, table, cols, terms, labels, d=3, pval=True):
     lines = []
     for t, lab in zip(terms, labels):
-        cs = [_cells(_get(res, table, rn, s, o, t), d, pval) for rn, s, o in cols]
+        cs = [aer_tex.cells(_get(res, table, rn, s, o, t), d, pval) for rn, s, o in cols]
         if all(c[0] == "" for c in cs):
             continue
         for i in range(3 if pval else 2):
@@ -909,7 +910,7 @@ def tex_w2d(rr):
             r" & No controls & Controls & No controls & Controls \\", r" & (1) & (2) & (3) & (4) \\"]
     body = [r"\multicolumn{5}{l}{\textit{A. Components of output per family farm day (households in Table W2)}} \\"]
     for y, lab, lev in W2D_Y:
-        cs = [S._cells(g(s, sp, "main", y)) for s, sp in cols]
+        cs = [aer_tex.cells(g(s, sp, "main", y)) for s, sp in cols]
         ind = r"\quad" * (lev + 1)
         for i in range(3):
             body.append(f"{ind + ' ' + lab if i == 0 else ''} & " + " & ".join(c[i] for c in cs) + r" \\")
@@ -920,7 +921,7 @@ def tex_w2d(rr):
     body += foot("main") + [r"\midrule",
              r"\multicolumn{5}{l}{\textit{B. Price or quantity? Households that harvested large crops}} \\"]
     for y, lab in W2D_CHK:
-        cs = [S._cells(g(s, sp, "chk", y)) for s, sp in cols]
+        cs = [aer_tex.cells(g(s, sp, "chk", y)) for s, sp in cols]
         for i in range(3):
             body.append(f"{r'\quad ' + lab if i == 0 else ''} & " + " & ".join(c[i] for c in cs) + r" \\")
     body += foot("chk")
@@ -1116,7 +1117,7 @@ def tex_w4_w6(res, RL):
 
 
 # ------------------------------------------------------------------------------------------------------- slides
-# Complete tables shown on annex slides: file stem -> caption of the table in docs/lewis_wage_gap_tables.tex.
+# Complete tables shown on annex slides: file stem -> caption of the table in micro-analysis/latex/lewis_wage_gap_tables.tex.
 SLIDE_FULL = {
     "lewis_w1_full": "Crop Production Function with Family Labour in Days and Hours, 2SLS (W1)",
     "lewis_w3_full": "Wage Gaps by Sector, Wage Jobs (W3)",
@@ -1126,12 +1127,12 @@ SLIDE_FULL = {
 
 
 def _standalone(stem, table_lines):
-    """One table as a standalone document in docs/slide_tables/ (see slide_tables.py)."""
+    """One table as a standalone document in micro-analysis/latex/slide_tables/ (see slide_tables.py)."""
     log(f"-> {slide_tables.standalone(stem, table_lines)}")
 
 
 def _full_table(caption):
-    """One table of docs/lewis_wage_gap_tables.tex, found by its caption."""
+    """One table of micro-analysis/latex/lewis_wage_gap_tables.tex, found by its caption."""
     return slide_tables.full_table(TEX, caption)
 
 

@@ -8,19 +8,19 @@ DEFAULT SECTIONS (python micro-analysis/census_park_regressions.py [--drop-ring]
   catchments every sector assigned to its nearest national park (4 parks), with touch-the-park dummies and distance to
              the park, per park -> data/harmonized/analysis-panels/sector_park_catchment.csv (see park_catchments)
   distance   within-catchment distance to the park (linear and 5 km bands), per wave and pooled; main results without the
-             Gishwati-Mukura catchment -> census_park_distance.csv, docs/sector_distance_main.tex, docs/sector_distance_tables.tex
+             Gishwati-Mukura catchment -> census_park_distance.csv, micro-analysis/latex/sector_distance_main.tex, micro-analysis/latex/sector_distance_tables.tex
   gishwati   event study of the 2015 Gishwati-Mukura opening, its catchment only, 2012 base -> census_park_gishwati_event.csv
   migrants   recent in-migrants (moved from another district or abroad in the last 5 years), Census 2012 and 2022: M1 sector
              rate on catchment x distance; M2 person-level services work of in-migrants vs others by catchment x band, sector
-             FE; M3 Gishwati-Mukura 2012 vs 2022 -> census_park_migrants.csv, docs/sector_migration_tables.tex
+             FE; M3 Gishwati-Mukura 2012 vs 2022 -> census_park_migrants.csv, micro-analysis/latex/sector_migration_tables.tex
   landvalue  what predicts land-value proxies across sectors in 2022 (renter share, housing, built-up): OLS and random forest
-             with districts held out -> census_park_landvalue.csv, docs/sector_landvalue_tables.tex
+             with districts held out -> census_park_landvalue.csv, micro-analysis/latex/sector_landvalue_tables.tex
   questions  Q1-Q4, one OLS per Census wave (land: per land-cover year), no sector fixed effects and no base year:
                ln(workers_s) = a_district + b Park_s + lam ln(adults_s) [+ geography controls] + e_s
              Q1 park-adjacent vs interior; Q2 distance to the nearest park gate (bins, nearest-park FE); Q3 visit-share
              exposure E_s; Q4 land use (cropland, built-up). Every regression has a column without and a column with the
              geography controls (log area, log distance to road and to Kigali, elevation, slope, rainfall; z-scored).
-             -> census_park_questions[_no_ring].csv and docs/sector_question_tables.tex (AER tables). Specification, controls
+             -> census_park_questions[_no_ring].csv and micro-analysis/latex/sector_question_tables.tex (AER tables). Specification, controls
              and fixed effects of every row are columns of the CSV; docs/sector_level_regressions.md lists them.
 RETIRED SECTIONS (change-from-baseline designs with sector fixed effects; --legacy or --only <name>)
   gap person migration levels eicv_check status logs land shift opening -- described below and in each section's comments.
@@ -97,6 +97,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "helpers"))
 import paths as P  # noqa: E402
 from regression import fe_ols  # noqa: E402
+import aer_tex  # noqa: E402  (stars, coefficient cells, table environments)
 
 sys.modules.setdefault("adjustText", types.SimpleNamespace(adjust_text=lambda *a, **k: None))  # label placement only; not used here
 import treatment_groups as TG  # noqa: E402  (GATE_XY: the four park gates)
@@ -294,10 +295,6 @@ def section_gap():
     _log(f"-> {P.TABLES_REG / f'census_park_gap{_suffix()}.csv'} and .tex")
 
 
-def _stars(p):
-    return "^{***}" if p < .01 else "^{**}" if p < .05 else "^{*}" if p < .1 else ""
-
-
 def tex(res: pd.DataFrame):
     labels = [l for _, l in OUTCOMES + SECTOR_ONLY]
     cell = lambda l, t, k: res[(res.label == l) & (res.wave == t)].iloc[0][k]
@@ -309,7 +306,7 @@ def tex(res: pd.DataFrame):
          r"\midrule"]
     for t in (2012, 2022):
         L.append(f"Park-adjacent $\\times$ {t} & " + " & ".join(
-            f"${cell(l, t, 'coef'):.2f}{_stars(cell(l, t, 'p_wcb'))}$" for l in labels) + r" \\")
+            f"${cell(l, t, 'coef'):.2f}{aer_tex.stars(cell(l, t, 'p_wcb'), math=True)}$" for l in labels) + r" \\")
         L.append(" & " + " & ".join(f"$({cell(l, t, 'se'):.2f})$" for l in labels) + r" \\")
         L.append(" & " + " & ".join(f"$[{cell(l, t, 'p_wcb'):.3f}]$" for l in labels) + r" \\")
     L.append(r"\midrule")
@@ -489,7 +486,7 @@ def tex_person(res: pd.DataFrame, n: int, n_sec: int, n_park: int):
          " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{l}}}" for _, l in OUTCOMES) + r" \\",
          " & " + " & ".join(f"({i + 1})" for i in range(len(cols))) + r" \\", r"\midrule"]
     for t in (2012, 2022):
-        L.append(f"Park-adjacent $\\times$ {t} & " + " & ".join(f"${get(l, sp, t, 'coef'):.2f}{_stars(get(l, sp, t, 'p_wcb'))}$" for l, sp in cols) + r" \\")
+        L.append(f"Park-adjacent $\\times$ {t} & " + " & ".join(f"${get(l, sp, t, 'coef'):.2f}{aer_tex.stars(get(l, sp, t, 'p_wcb'), math=True)}$" for l, sp in cols) + r" \\")
         L.append(" & " + " & ".join(f"$({get(l, sp, t, 'se'):.2f})$" for l, sp in cols) + r" \\")
         L.append(" & " + " & ".join(f"$[{get(l, sp, t, 'p_wcb'):.3f}]$" for l, sp in cols) + r" \\")
     L += [r"\midrule", "Person and household controls $\\times$ wave & " + " & ".join("No" if sp == "no controls" else "Yes" for _, sp in cols) + r" \\",
@@ -636,7 +633,7 @@ def tex_migration(res: pd.DataFrame, n_sec: int, n_park: int):
          " & " + " & ".join(f"({i + 1})" for i in range(len(cols))) + r" \\", r"\midrule"]
     for l in labels:
         L.append(f"\\textit{{{l}}} & & & & & \\\\")
-        L.append("Park-adjacent $\\times$ 2022 & " + " & ".join(f"${get(l, lev, sp, 'coef'):.2f}{_stars(get(l, lev, sp, 'p_wcb'))}$" for lev, sp in cols) + r" \\")
+        L.append("Park-adjacent $\\times$ 2022 & " + " & ".join(f"${get(l, lev, sp, 'coef'):.2f}{aer_tex.stars(get(l, lev, sp, 'p_wcb'), math=True)}$" for lev, sp in cols) + r" \\")
         L.append(" & " + " & ".join(f"$({get(l, lev, sp, 'se'):.2f})$" for lev, sp in cols) + r" \\")
         L.append(" & " + " & ".join(f"$[{get(l, lev, sp, 'p_wcb'):.3f}]$" for lev, sp in cols) + r" \\")
     L += [r"\midrule",
@@ -1080,14 +1077,14 @@ def tex_build(suffix, ring):
 
 
 def tex_questions():
-    """docs/sector_question_tables.tex: one table per question, a panel per wave, full sample then no ring (from the CSVs that exist)."""
+    """micro-analysis/latex/sector_question_tables.tex: one table per question, a panel per wave, full sample then no ring (from the CSVs that exist)."""
     body = []
     for suffix, ring in (("", False), ("_no_ring", True)):
         if (P.TABLES_REG / f"census_park_questions{suffix}.csv").exists():
             body += tex_build(suffix, ring) + [r"\clearpage"]
-    tex = "\n".join([r"\documentclass[11pt]{article}", r"\usepackage[margin=0.8in]{geometry}", r"\usepackage{booktabs,float,amsmath,graphicx}",
-                     r"\usepackage[font=small,labelfont=bf]{caption}", r"\captionsetup[table]{position=top}", r"\begin{document}", *body, r"\end{document}"])
-    p = ROOT / "docs" / "sector_question_tables.tex"
+    tex = aer_tex.article(body, margin="0.8in", packages="booktabs,float,amsmath,graphicx",
+                          preamble=(r"\usepackage[font=small,labelfont=bf]{caption}", r"\captionsetup[table]{position=top}"))
+    p = P.REPO_LATEX / "sector_question_tables.tex"
     p.write_text(tex)
     _log(f"-> {p}")
 
@@ -1214,9 +1211,9 @@ def section_distance():
     restricted bootstrap p-values.
       main (set no_gm)  total area; the 95 sectors of the Gishwati-Mukura catchment dropped in every wave (park created 2015,
                         active conflict in the area), leaving 286 sectors in the Akagera, Nyungwe and Volcanoes catchments
-                        -> docs/sector_distance_main.tex (with the Gishwati-Mukura event study)
+                        -> micro-analysis/latex/sector_distance_main.tex (with the Gishwati-Mukura event study)
       all sectors (set all)  381 sectors; before 2015 the Gishwati-Mukura sectors take the nearest other park; total and
-                        usable area -> docs/sector_distance_tables.tex (robustness)
+                        usable area -> micro-analysis/latex/sector_distance_tables.tex (robustness)
     -> census_park_distance.csv"""
     d = distance_panel()
     m = d[d.park != GM]
@@ -1336,7 +1333,7 @@ def section_migrants():
                         the 2015 park in both waves. 2022 recent in-migrants arrived 2017-2022 (after the 2015 opening),
                         2012 ones 2007-2012 (before). Linear version: km x 1[2022].
     Standard errors clustered by district, wild cluster restricted bootstrap p-values.
-    -> census_park_migrants.csv, docs/sector_migration_tables.tex"""
+    -> census_park_migrants.csv, micro-analysis/latex/sector_migration_tables.tex"""
     d = migrant_person_data()
     s = (d.assign(wr=d.recent * d.census_weight).groupby(["sid", "wave"])
          .agg(rec=("wr", "sum"), ad=("census_weight", "sum")).reset_index())
@@ -1429,7 +1426,7 @@ def section_migrants():
 
 
 def tex_migrants():
-    """docs/sector_migration_tables.tex: M1 (bands, linear), M2 (person level), M3 (Gishwati-Mukura), from
+    """micro-analysis/latex/sector_migration_tables.tex: M1 (bands, linear), M2 (person level), M3 (Gishwati-Mukura), from
     census_park_migrants.csv and sector_recent_inmigrants.csv."""
     p = distance_panel().merge(pd.read_csv(MIG_SECTOR), on=["sid", "wave"], validate="1:1")
     r = pd.read_csv(P.TABLES_REG / "census_park_migrants.csv", keep_default_na=False, na_values=[""])
@@ -1476,7 +1473,7 @@ def tex_migrants():
              r"effects absorb every sector-level difference, including the band itself. Percentage points. Standard errors "
              r"clustered by district in parentheses; stars follow wild cluster restricted bootstrap p-values (Webb weights, "
              r"9,999 draws): " + STAR_NOTE + ".")
-    body += [_tex_wrap("Services Work of Recent In-Migrants by Distance to the Park (Person Level)", "tab:mig_person", 3,
+    body += [aer_tex.adjustbox_table("Services Work of Recent In-Migrants by Distance to the Park (Person Level)", "tab:mig_person", 3,
                        [r" & 2012 & 2022 & Pooled \\", r" & (1) & (2) & (3) \\"], lines, foot, note2), r"\clearpage"]
 
     # M3
@@ -1502,7 +1499,7 @@ def tex_migrants():
              + ", ".join(f"{gm[w]:.2f} in {w}" for w in MIG_WAVES) + r". With two waves there is no pre-period test. "
              r"Standard errors clustered by district in parentheses; stars follow wild cluster restricted bootstrap p-values "
              r"(Webb weights, 9,999 draws): " + STAR_NOTE + ".")
-    body += [_tex_wrap("Opening of Gishwati--Mukura National Park and Recent In-Migration", "tab:mig_gm", 2,
+    body += [aer_tex.adjustbox_table("Opening of Gishwati--Mukura National Park and Recent In-Migration", "tab:mig_gm", 2,
                        [r" & Bands & Linear \\", r" & (1) & (2) \\"], lines, foot, note3)]
     _tex_doc(body, "sector_migration_tables.tex")
 
@@ -1556,7 +1553,7 @@ def section_landvalue():
     wild cluster restricted bootstrap p-values. (2) Random forest (500 trees, at least 5 sectors per leaf), 5-fold
     cross-validation with whole districts held out; block importance = fall in held-out R2 when the block's columns are
     permuted together (mean over 20 permutations and 5 folds). Urban share is left out: it is close to a restatement of
-    the built-up and housing outcomes. -> census_park_landvalue.csv, docs/sector_landvalue_tables.tex"""
+    the built-up and housing outcomes. -> census_park_landvalue.csv, micro-analysis/latex/sector_landvalue_tables.tex"""
     from sklearn.ensemble import RandomForestRegressor
     from sklearn.model_selection import GroupKFold
     d = landvalue_panel()
@@ -1621,7 +1618,7 @@ def tex_landvalue(d):
             r"\% of households that grew crops in the last 12 months. Urban share is left out because it restates the outcomes. "
             r"No fixed effects. Standard errors clustered by district (27) in parentheses; stars follow wild cluster restricted "
             r"bootstrap p-values (Webb weights, 9,999 draws): " + STAR_NOTE + ".")
-    t1 = _tex_wrap("Land-Value Proxies across Sectors, 2022: OLS", "tab:lv_ols", 4, header, lines, foot, note)
+    t1 = aer_tex.adjustbox_table("Land-Value Proxies across Sectors, 2022: OLS", "tab:lv_ols", 4, header, lines, foot, note)
     order = sorted(LV_BLOCKS, key=lambda k: -rf[(rf.term == k)].coef.mean())
     l2 = []
     for k in order:
@@ -1635,7 +1632,7 @@ def tex_landvalue(d):
              r"20 permutations and 5 folds; standard deviation across folds in parentheses). Importance measures prediction, not "
              r"causation: correlated blocks share credit, and a block can matter in Table 1 yet add little prediction once the "
              r"others are known.")
-    t2 = _tex_wrap("Land-Value Proxies across Sectors, 2022: Random-Forest Block Importance", "tab:lv_rf", 4,
+    t2 = aer_tex.adjustbox_table("Land-Value Proxies across Sectors, 2022: Random-Forest Block Importance", "tab:lv_rf", 4,
                    [r" & Renting & Housing & Built-up & ln built-up \\", r" & households & quality & share & per km$^2$ \\",
                     r" & (1) & (2) & (3) & (4) \\"], l2, foot2, note2)
     _tex_doc([t1, r"\clearpage", t2], "sector_landvalue_tables.tex")
@@ -1652,7 +1649,7 @@ OUT_TEX = {"ln_services": "ln(services workers)", "ln_farm": "ln(farm workers)",
 # robustness document: total area, columns 1-4; usable (non-park) area, columns 5-8
 DIST_COLS = [("2002", "log_area"), ("2012", "log_area"), ("2022", "log_area"), ("pooled", "log_area"),
              ("2002", "log_usable"), ("2012", "log_usable"), ("2022", "log_usable"), ("pooled", "log_usable")]
-STAR_NOTE = r"*** $p<0.01$, ** $p<0.05$, * $p<0.1$"
+STAR_NOTE = aer_tex.STAR_NOTE
 
 
 def _dist_cell(r, d=3):
@@ -1660,14 +1657,6 @@ def _dist_cell(r, d=3):
         return "", ""
     st = tex_star(r.p_wcb)
     return (f"{tex_fmt(r.coef, d)}$^{{{st}}}$" if st else tex_fmt(r.coef, d)), f"({tex_fmt(r.se, d)})"
-
-
-def _tex_wrap(caption, label, ncols, header, lines, foot, notes):
-    return "\n".join([r"\begin{table}[H]", r"\centering\footnotesize\setlength{\tabcolsep}{4pt}", rf"\caption{{{caption}}}",
-                      rf"\label{{{label}}}", r"\begin{adjustbox}{max width=\textwidth, max totalheight=0.8\textheight}",
-                      rf"\begin{{tabular}}{{l{'c' * ncols}}}", r"\toprule", *header, r"\midrule", *lines, r"\midrule", *foot,
-                      r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}",
-                      r"\begin{minipage}{0.97\textwidth}\scriptsize", rf"\textit{{Notes:}} {notes}", r"\end{minipage}", r"\end{table}"])
 
 
 def _dist_table(r, y, design, caption, label, cols, robust=True):
@@ -1728,7 +1717,7 @@ def _dist_table(r, y, design, caption, label, cols, robust=True):
              + {2: "two", 3: "three"}.get(len({s for s, _ in cols if s != "pooled"}), "") + r" waves with wave fixed effects. "
              r"Standard errors clustered by district in parentheses; stars follow wild cluster restricted bootstrap p-values "
              r"(Webb weights, 9,999 draws): " + STAR_NOTE + ".")
-    return _tex_wrap(caption, label, len(cols), header, lines, foot, notes)
+    return aer_tex.adjustbox_table(caption, label, len(cols), header, lines, foot, notes)
 
 
 def _es_table(r, design, caption, label, base=2012):
@@ -1769,19 +1758,18 @@ def _es_table(r, design, caption, label, base=2012):
              r"work only if mainly for the market; column 3 adds back estimated subsistence farmers. Sector fixed effects absorb area. "
              r"Standard errors clustered by district (12 clusters) in parentheses; stars follow wild cluster restricted bootstrap "
              r"p-values (Webb weights, 9,999 draws): " + STAR_NOTE + ".")
-    return _tex_wrap(caption, label, 4, header, lines, foot, notes)
+    return aer_tex.adjustbox_table(caption, label, 4, header, lines, foot, notes)
 
 
 def _tex_doc(body, name):
-    tex = "\n".join([r"\documentclass[11pt]{article}", r"\usepackage[margin=0.6in]{geometry}", r"\usepackage{booktabs,float,amsmath,graphicx,adjustbox}",
-                     r"\usepackage[font=small,labelfont=bf]{caption}", r"\begin{document}", *body, r"\end{document}"])
-    p = ROOT / "docs" / name
+    tex = aer_tex.article(body)
+    p = P.REPO_LATEX / name
     p.write_text(tex)
     _log(f"-> {p}")
 
 
 def tex_distance():
-    """docs/sector_distance_tables.tex (robustness: all 381 sectors, total and usable area) from census_park_distance.csv."""
+    """micro-analysis/latex/sector_distance_tables.tex (robustness: all 381 sectors, total and usable area) from census_park_distance.csv."""
     r = pd.read_csv(P.TABLES_REG / "census_park_distance.csv", keep_default_na=False, na_values=[""])
     r["park"] = r.park.fillna("")
     r = r[r["set"] == "all"]
@@ -1798,7 +1786,7 @@ def tex_distance():
 
 
 def tex_distance_main():
-    """docs/sector_distance_main.tex: main distance results (286 sectors, total area) and the Gishwati-Mukura event study."""
+    """micro-analysis/latex/sector_distance_main.tex: main distance results (286 sectors, total area) and the Gishwati-Mukura event study."""
     r = pd.read_csv(P.TABLES_REG / "census_park_distance.csv", keep_default_na=False, na_values=[""])
     r["park"] = r.park.fillna("")
     r = r[r["set"] == "no_gm"]

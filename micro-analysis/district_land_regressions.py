@@ -17,7 +17,7 @@ Sections (python micro-analysis/district_land_regressions.py --list)
                  crop-mix and district features -> data/harmonized/analysis-panels/eicv_rent_parcels.csv (see build_parcels)
   rent_drivers   what predicts ln rent per ha across parcels of the same district, EICV 2014 (nominal RWF): OLS with
                  district FE in blocks (parcel, household, crop mix, market access) and gradient boosting on district-demeaned
-                 rent with grouped permutation importance -> district_rent_drivers.csv, docs/rent_drivers_tables.tex. EICV has
+                 rent with grouped permutation importance -> district_rent_drivers.csv, micro-analysis/latex/rent_drivers_tables.tex. EICV has
                  no sub-district geography, so park proximity cannot enter this model (see section_rent_drivers)
 Only 14 districts have any exposure (Nyungwe 5, Volcanoes 4, Akagera 3, Gishwati-Mukura 4; Rubavu and Nyabihu border two
 parks), so per-park coefficients rest on 3-5 treated districts. Descriptive; not causal.
@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "helpers"))
 import paths as P  # noqa: E402
+import aer_tex  # noqa: E402  (stars, coefficient cells, table environments)
 from regression import fe_ols  # noqa: E402
 sys.path.insert(0, str(ROOT / "micro-analysis"))
 
@@ -328,7 +329,7 @@ def _num(v, d=3):
 
 
 def tex_rent_drivers(d):
-    """docs/rent_drivers_tables.tex: OLS with district FE (Table 1), gradient-boosting importance (Table 2)."""
+    """micro-analysis/latex/rent_drivers_tables.tex: OLS with district FE (Table 1), gradient-boosting importance (Table 2)."""
     r = pd.DataFrame(RENT_ROWS)
     o = r[r.method == "OLS"]
     specs = sorted(o.spec.unique())
@@ -362,8 +363,8 @@ def tex_rent_drivers(d):
             r"Within-district R$^2$: share of the variation around district means explained by the features. Standard errors "
             r"clustered by enumeration area (the survey's primary sampling unit) in parentheses; stars follow wild cluster "
             r"restricted bootstrap p-values (Webb weights, 9,999 draws): *** $p<0.01$, ** $p<0.05$, * $p<0.1$.")
-    t1 = _wrap(rf"What Predicts Land Rent per Hectare within a District: OLS, EICV {RENT_YEAR}", "tab:rent_ols", k,
-               [" & " + " & ".join(specs) + r" \\"], lines, foot, note)
+    t1 = aer_tex.adjustbox_table(rf"What Predicts Land Rent per Hectare within a District: OLS, EICV {RENT_YEAR}", "tab:rent_ols", k,
+               [" & " + " & ".join(specs) + r" \\"], lines, foot, note, max_height="0.82")
     gb = r[r.method == "Gradient boosting"]
     order = sorted(RENT_BLOCKS, key=lambda b: -gb[gb.term == b].coef.iloc[0])
     l2 = [rf"{b} & {_num(gb[gb.term == b].coef.iloc[0])} & ({_num(gb[gb.term == b].se.iloc[0])}) \\" for b in order]
@@ -375,22 +376,12 @@ def tex_rent_drivers(d):
              r"held-out R$^2$ when the block's columns are permuted together (mean over 10 permutations and 5 folds; standard "
              r"deviation across folds in parentheses). Importance measures prediction, not causation: correlated blocks share "
              r"credit.")
-    t2 = _wrap(rf"What Predicts Land Rent per Hectare within a District: Gradient Boosting, EICV {RENT_YEAR}", "tab:rent_gb", 2,
-               [r"Block & $\Delta R^2$ & (SD) \\"], l2, foot2, note2)
-    tex = "\n".join([r"\documentclass[11pt]{article}", r"\usepackage[margin=0.7in]{geometry}",
-                     r"\usepackage{booktabs,float,amsmath,adjustbox}", r"\usepackage[font=small,labelfont=bf]{caption}",
-                     r"\begin{document}", t1, r"\clearpage", t2, r"\end{document}"])
-    path = ROOT / "docs" / "rent_drivers_tables.tex"
+    t2 = aer_tex.adjustbox_table(rf"What Predicts Land Rent per Hectare within a District: Gradient Boosting, EICV {RENT_YEAR}", "tab:rent_gb", 2,
+               [r"Block & $\Delta R^2$ & (SD) \\"], l2, foot2, note2, max_height="0.82")
+    tex = aer_tex.article([t1, r"\clearpage", t2], margin="0.7in", packages="booktabs,float,amsmath,adjustbox")
+    path = P.REPO_LATEX / "rent_drivers_tables.tex"
     path.write_text(tex)
     print(f"[rent] -> {path}")
-
-
-def _wrap(caption, label, ncols, header, lines, foot, note):
-    return "\n".join([r"\begin{table}[H]", r"\centering\footnotesize\setlength{\tabcolsep}{4pt}", rf"\caption{{{caption}}}",
-                      rf"\label{{{label}}}", r"\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}",
-                      rf"\begin{{tabular}}{{l{'c' * ncols}}}", r"\toprule", *header, r"\midrule", *lines,
-                      *([r"\midrule", *foot] if foot else []), r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}",
-                      r"\begin{minipage}{0.97\textwidth}\scriptsize", rf"\textit{{Notes:}} {note}", r"\end{minipage}", r"\end{table}"])
 
 
 SECTIONS = {"rent_rounds": section_rent_rounds, "first_last": section_first_last, "by_park": section_by_park,

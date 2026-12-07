@@ -36,3 +36,9 @@ data/processed/
 
 # Rendered outputs belong in Dropbox (Rwanda - TRS/_archive/ or output/), not the repo.
 _archive/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz

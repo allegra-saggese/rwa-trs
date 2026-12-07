@@ -23,7 +23,7 @@ Inputs: extracts written by lewis_surplus_labour.py (households) and lewis_wage_
 wage jobs). Run those first.
   F6b one file per round, one panel per main crop: ln harvest value vs ln family days, own farm only; that crop's
       households in colour over all own-farm-only households in grey, with the crop's own OLS slope (no controls)
-  P0  profile table by group and round -> docs/lewis_subsistence_profile.tex and docs/lewis_subsistence_profile.csv
+  P0  profile table by group and round -> micro-analysis/latex/lewis_subsistence_profile.tex and micro-analysis/latex/lewis_subsistence_profile.csv
   F9  harvest value in RWF (levels) vs ln family farm days, own farm only (scatter with a level-log OLS fit, no
       controls; slope = RWF per log point of days; y-axis shown up to the 99th percentile, all points in the fit)
   F8  harvest value (RWF) vs cultivated land (ares), all farm households, female vs male head (log-log scatter with
@@ -38,7 +38,7 @@ wage jobs). Run those first.
       log-log, 45-degree line, OLS fit per group (no controls)
 
 AER layout: each figure is also written as its own LaTeX page, figure on top and caption and notes below
-(docs/figures/lewis_subsistence/<name>.tex and .pdf). The plot carries no title; the caption holds it.
+(micro-analysis/latex/figures/lewis_subsistence/<name>.tex and .pdf). The plot carries no title; the caption holds it.
 P0 is reported as means with standard deviations in parentheses (AER layout).
 """
 import sys
@@ -51,7 +51,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repository root
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "helpers")); sys.path.insert(0, str(ROOT / "micro-analysis"))
 import paths as P  # noqa: E402
 import lewis_surplus_labour as S  # noqa: E402
@@ -59,7 +59,7 @@ import lewis_wage_gap as W  # noqa: E402
 
 RND = "EICV5"
 OUT = P.FIGS / "lewis"                              # PNG/PDF for coauthors (Dropbox)
-AER = P.REPO / "docs" / "figures" / "lewis_subsistence"  # AER pages, versioned in the repo
+AER = P.REPO_LATEX_FIGS / "lewis_subsistence"  # AER pages, versioned in the repo
 GROUPS = ["Own farm only", "Farm + farm wage", "Any non-farm job"]
 COL = {"Own farm only": "#1b4f72", "Farm + farm wage": "#7fb3d5", "Any non-farm job": "#bfbfbf"}
 plt.rcParams.update({"font.family": "sans-serif", "font.size": 10, "axes.spines.top": False,
@@ -83,7 +83,7 @@ AER_STEMS = []
 
 
 def save(fig, name, suffix=None, caption=None):
-    """Save PNG/PDF without a plot title, plus an AER page (figure, caption below, notes) in docs/figures/lewis_subsistence/."""
+    """Save PNG/PDF without a plot title, plus an AER page (figure, caption below, notes) in micro-analysis/latex/figures/lewis_subsistence/."""
     suffix = f"_{RND}" if suffix is None else suffix
     OUT.mkdir(parents=True, exist_ok=True); AER.mkdir(parents=True, exist_ok=True)
     cap = caption or (fig._suptitle.get_text() if fig._suptitle else "")
@@ -266,7 +266,7 @@ def profile(d):
             r.update({f"main_{c}": 100 * (x.main_crop == c).mean() for c in CROP_ORDER})
             rows.append(r)
     t = pd.DataFrame(rows)
-    out = P.REPO / "docs" / "lewis_subsistence_profile.csv"
+    out = P.REPO_LATEX / "lewis_subsistence_profile.csv"
     t.to_csv(out, index=False); print(f"-> {out}")
     cols = [(rn, g) for rn in ["EICV5", "EICV4"] for g in GROUPS + ["All farm households"]]
     cell = lambda rn, g, c, k: f"{t[(t['round'] == rn) & (t.group == g)][c].iloc[0]:,.{k}f}"
@@ -298,7 +298,7 @@ def profile(d):
                    r"Household-level variables, unweighted; a few are missing for some households (no unique head, "
                    r"no members 16--64), so cell counts can fall slightly below the household count.")
            + [r"\end{document}"])
-    (ROOT / "docs" / "lewis_subsistence_profile.tex").write_text("\n".join(tex) + "\n")
+    (P.REPO_LATEX / "lewis_subsistence_profile.tex").write_text("\n".join(tex) + "\n")
     print(t.set_index(["round", "group"]).T.round(1).to_string())
 
 

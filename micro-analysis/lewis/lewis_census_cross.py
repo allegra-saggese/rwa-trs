@@ -60,12 +60,12 @@ M. Native / migrant split (2012 and 2022 only: 2002 records previous residence i
    R  robustness: D2 and S with ln adults_s added (population is itself an outcome of demand, so a bad control;
       reported next to the main columns, not instead of them).
 
-Sections (python micro-analysis/lewis_census_cross.py --list)
+Sections (python micro-analysis/lewis/lewis_census_cross.py --list)
   build   person extract (sample, S_i, H_i, X_i, sector) -> data/harmonized/extracts/census_lewis_persons.parquet
   reg     D1, D2, S, D1-M, D2-M, R -> output/tables/regressions/lewis_census_cross.csv
           (sector migrant counts: data/harmonized/extracts/census_lewis_sector_mig.parquet, written by build)
-  tex     docs/lewis_census_cross_tables.tex (AER layout; compile with pdflatex)
-  slides  docs/slide_tables/census_d1_slide, census_d1m_2012_slide, census_d1m_2022_slide (.tex and .pdf):
+  tex     micro-analysis/latex/lewis_census_cross_tables.tex (AER layout; compile with pdflatex)
+  slides  micro-analysis/latex/slide_tables/census_d1_slide, census_d1m_2012_slide, census_d1m_2022_slide (.tex and .pdf):
           D1 and D1-M for slides, from the saved results; bands beyond 15 km estimated but not printed
           census_d1_full: Table D1 as in the tex section, cropped to one page for the annex
 """
@@ -77,11 +77,12 @@ import numpy as np
 import pandas as pd
 import pyreadstat
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repository root
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "helpers"))
 sys.path.insert(0, str(ROOT / "micro-analysis"))
 import paths as P  # noqa: E402
+import aer_tex  # noqa: E402  (stars, coefficient cells, table environments)
 from regression import fe_ols  # noqa: E402
 import slide_tables  # noqa: E402
 import census_park_regressions as C  # noqa: E402  (classify, education_group, catchments, sector area)
@@ -93,7 +94,7 @@ SECTOR_MIG = P.HARM_EXTRACTS / "census_lewis_sector_mig.parquet"
 MIG_WAVES = (2012, 2022)
 MIG_GROUPS = ("NATIVE", "LIFETIME", "RECENT")
 RESULTS = P.TABLES_REG / "lewis_census_cross.csv"
-TEX = ROOT / "docs" / "lewis_census_cross_tables.tex"
+TEX = P.REPO_LATEX / "lewis_census_cross_tables.tex"
 
 WAVES = (2002, 2012, 2022)
 KIGALI = {11, 12, 13}
@@ -354,20 +355,11 @@ def section_reg_migrants(persons, cat, bterms):
 
 
 # ---------------------------------------------------------------- tables
-def _st(p):
-    return "" if pd.isna(p) else "***" if p < 0.01 else "**" if p < 0.05 else "*" if p < 0.1 else ""
-
-
-def _cells(r, d=3):
-    p = "" if pd.isna(r.p_wcb) else f"[{r.p_wcb:.3f}]"
-    return f"{r.coef:.{d}f}{_st(r.p_wcb)}", f"({r.se:.{d}f})", p
-
-
 def _block(res, table, outcomes, terms, labels, d=3):
     """rows: one coefficient block per term; columns: outcome x wave."""
     lines = []
     for t, lab in zip(terms, labels):
-        cs = [_cells(res[(res.table == table) & (res.outcome == o) & (res.wave == y) & (res.term == t)].iloc[0], d)
+        cs = [aer_tex.cells(res[(res.table == table) & (res.outcome == o) & (res.wave == y) & (res.term == t)].iloc[0], d)
               for o in outcomes for y in WAVES]
         for i in range(3):
             lines.append(f"{lab if i == 0 else ''} & " + " & ".join(c[i] for c in cs) + r" \\")
@@ -380,14 +372,6 @@ def _foot(res, table, outcomes, items):
         vals = [f(res[(res.table == table) & (res.outcome == o) & (res.wave == y)].iloc[0]) for o in outcomes for y in WAVES]
         lines.append(f"{name} & " + " & ".join(vals) + r" \\")
     return lines
-
-
-def _wrap(caption, eq, ncol, head, body, notes):
-    return ([r"\begin{table}[p]\centering\footnotesize", rf"\caption{{{caption}}}", r"\begin{threeparttable}",
-             rf"\begin{{tabular}}{{l{'c' * ncol}}}", r"\toprule",
-             rf"\multicolumn{{{ncol + 1}}}{{c}}{{{eq}}} \\", r"\midrule"] + head + [r"\midrule"] + body +
-            [r"\bottomrule", r"\end{tabular}", r"\begin{tablenotes}\scriptsize", rf"\item \textit{{Notes:}} {notes}",
-             r"\end{tablenotes}", r"\end{threeparttable}", r"\end{table}"])
 
 
 COMMON = (r"Census 2002, 2012, 2022; each wave a separate cross-section. Standard errors clustered by district in "
@@ -414,7 +398,7 @@ def section_tex():
         ("Catchment FE", lambda r: "Yes")])
     cellnote = "; ".join(f"{lab}: " + "/".join(str(int(res[(res.table == 'D1') & (res.wave == y)].iloc[0][f'n_{t}']))
                                                 for y in WAVES) for t, lab in zip(bterms, blabs))
-    out += _wrap("Services Work and Distance to the Park, Sector Level (D1)",
+    out += aer_tex.threeparttable("Services Work and Distance to the Park, Sector Level (D1)",
                  r"$Y_s=\alpha_{p(s)}+\sum_{b}\delta_b\,\mathbf{1}[\text{km}_s\in b]+\lambda_1\ln\text{area}_s+\lambda_2\ln\text{adults}_s+\varepsilon_s$",
                  6, head, body,
                  COMMON + r"Unit: sector; all 381 sectors outside Kigali City. "
@@ -433,7 +417,7 @@ def section_tex():
         ("Mean $H$, farm workers", lambda r: f"{r.mean_H_farm:.1f}"), ("Share services", lambda r: f"{r.share_S:.3f}"),
         ("Workers (observations)", lambda r: f"{int(r.obs):,}"), ("Sectors", lambda r: f"{int(r.sectors)}"),
         ("Districts (clusters)", lambda r: f"{int(r.clusters)}"), ("Catchment FE, $X_i$", lambda r: "Yes")])
-    out += _wrap("Services--Farm Housing Gap by Distance to the Park, Person Level (D2)",
+    out += aer_tex.threeparttable("Services--Farm Housing Gap by Distance to the Park, Person Level (D2)",
                  r"$H_i=\alpha_{p(s)}+\beta S_i+\sum_b\delta_b B_{bs}+\sum_b\theta_b\,S_iB_{bs}+X_i'\gamma+\varepsilon_i$",
                  3, head, body,
                  COMMON + r"Unit: Census sample record; residents aged 16--64 in the 381 sectors of the D1 table whose "
@@ -455,7 +439,7 @@ def section_tex():
         ("$Sh_s$ p10--p90", lambda r: f"{r.Sh_p10:.1f}--{r.Sh_p90:.1f}"),
         ("Workers (observations)", lambda r: f"{int(r.obs):,}"), ("Sectors", lambda r: f"{int(r.sectors)}"),
         ("Districts (clusters)", lambda r: f"{int(r.clusters)}"), ("District FE, $X_i$", lambda r: "Yes")])
-    out += _wrap("Services--Farm Housing Gap by Sector Services Share, Person Level (S)",
+    out += aer_tex.threeparttable("Services--Farm Housing Gap by Sector Services Share, Person Level (S)",
                  r"$H_i=\alpha_{d(s)}+\beta S_i+\kappa\,Sh_s+\theta\,S_i\,Sh_s+X_i'\gamma+\varepsilon_i$",
                  3, head, body,
                  COMMON + r"Unit: Census sample record; residents aged 16--64 in the 381 sectors outside Kigali City "
@@ -473,7 +457,7 @@ def section_tex():
         ("$Sh_s$ mean (sd)", lambda r: f"{r.Sh_mean:.1f} ({r.Sh_sd:.1f})"),
         ("Workers (observations)", lambda r: f"{int(r.obs):,}"), ("Sectors (fixed effects)", lambda r: f"{int(r.sectors)}"),
         ("Districts (clusters)", lambda r: f"{int(r.clusters)}"), ("Sector FE, $X_i$", lambda r: "Yes")])
-    out += _wrap("Services--Farm Housing Gap by Sector Services Share, Sector Fixed Effects (S-FE)",
+    out += aer_tex.threeparttable("Services--Farm Housing Gap by Sector Services Share, Sector Fixed Effects (S-FE)",
                  r"$H_i=\alpha_{s}+\beta S_i+\theta\,S_i\,Sh_s+X_i'\gamma+\varepsilon_i$",
                  3, head, body,
                  COMMON + r"As the S table, with sector fixed effects in place of district fixed effects. $Sh_s$ "
@@ -496,10 +480,10 @@ def section_tex():
         for t in ("D2", "S", "SFE"):
             for y in WAVES:
                 r = res[(res.table == t) & (res.wave == y) & (res.term == x)]
-                cs.append(_cells(r.iloc[0], 2)[:2] if len(r) else ("", ""))
+                cs.append(aer_tex.cells(r.iloc[0], 2)[:2] if len(r) else ("", ""))
         body.append(f"{xlabs[x]} & " + " & ".join(c[0] for c in cs) + r" \\")
         body.append(" & " + " & ".join(c[1] for c in cs) + r" \\")
-    out += _wrap("Coefficients on the Worker Controls $X_i$ (Tables D2, S and S-FE)",
+    out += aer_tex.threeparttable("Coefficients on the Worker Controls $X_i$ (Tables D2, S and S-FE)",
                  r"Same regressions as Tables D2, S and S-FE; coefficients on $X_i$", 9, head, body,
                  r"Omitted categories: male, rural, age 25--29, primary education. Standard errors clustered by "
                  r"district in parentheses; no bootstrap p-values for controls. Blank: no variation in that sample.")
@@ -520,7 +504,7 @@ def _blk(res, cols, terms, labels, d=2, pval=True):
     """cols: list of (table, wave, outcome); blank cells where a term is absent."""
     lines = []
     for t, lab in zip(terms, labels):
-        cs = [_cells(r, d) if (r := _g(res, *c, t)) is not None else ("", "", "") for c in cols]
+        cs = [aer_tex.cells(r, d) if (r := _g(res, *c, t)) is not None else ("", "", "") for c in cols]
         for i in range(3 if pval else 2):
             lines.append(f"{lab if i == 0 else ''} & " + " & ".join(x[i] for x in cs) + r" \\")
     return lines
@@ -552,7 +536,7 @@ def tex_migrants(res, bterms, blabs):
                                                 ("Sectors (observations)", lambda r: f"{int(r.obs)}"),
                                                 ("Districts (clusters)", lambda r: f"{int(r.clusters)}"),
                                                 ("Catchment FE", lambda r: "Yes")])
-        out += _wrap(f"Who Fills Near-Park Services Work: Natives and Migrants, Sector Level, {y} (D1-M)",
+        out += aer_tex.threeparttable(f"Who Fills Near-Park Services Work: Natives and Migrants, Sector Level, {y} (D1-M)",
                      r"$Y_s=\alpha_{p(s)}+\sum_{b}\delta_b\,\mathbf{1}[\text{km}_s\in b]+\lambda_1\ln\text{area}_s+\lambda_2\ln\text{adults}_s+\varepsilon_s$",
                      6, head, body,
                      COMMON + r"Unit: sector; all 381 sectors outside Kigali City; catchment and distance as in Table "
@@ -574,7 +558,7 @@ def tex_migrants(res, bterms, blabs):
         ("Services / farm workers at 0--5 km", lambda r: f"{int(r.n_serv_0_5):,} / {int(r.n_farm_0_5):,}"),
         ("Workers (observations)", lambda r: f"{int(r.obs):,}"), ("Sectors", lambda r: f"{int(r.sectors)}"),
         ("Districts (clusters)", lambda r: f"{int(r.clusters)}"), ("Catchment FE, $X_i$", lambda r: "Yes")])
-    out += _wrap("Services--Farm Housing Gap by Distance to the Park, by Migrant Status (D2-M)",
+    out += aer_tex.threeparttable("Services--Farm Housing Gap by Distance to the Park, by Migrant Status (D2-M)",
                  r"$H_i=\alpha_{p(s)}+\beta S_i+\sum_b\delta_b B_{bs}+\sum_b\theta_b\,S_iB_{bs}+X_i'\gamma+\varepsilon_i$, within each migrant group",
                  6, head, body,
                  COMMON + r"Table D2 run separately for each migrant group. $\theta_b$: services--farm housing gap in "
@@ -583,9 +567,9 @@ def tex_migrants(res, bterms, blabs):
     out.append(r"\clearpage")
     body = []
     for x in X_COLS:
-        cs = [_cells(r, 2)[:2] if (r := _g(res, *c, x)) is not None else ("", "") for c in cols]
+        cs = [aer_tex.cells(r, 2)[:2] if (r := _g(res, *c, x)) is not None else ("", "") for c in cols]
         body += [f"{xl[x]} & " + " & ".join(c[0] for c in cs) + r" \\", " & " + " & ".join(c[1] for c in cs) + r" \\"]
-    out += _wrap("Coefficients on the Worker Controls $X_i$ (Table D2-M)", r"Same regressions as Table D2-M", 6, head,
+    out += aer_tex.threeparttable("Coefficients on the Worker Controls $X_i$ (Table D2-M)", r"Same regressions as Table D2-M", 6, head,
                  body, r"Omitted categories: male, rural, age 25--29, primary education. Standard errors clustered by "
                  r"district in parentheses. Blank: no variation in that sample.")
     out.append(r"\clearpage")
@@ -603,7 +587,7 @@ def tex_migrants(res, bterms, blabs):
         ("Workers (observations)", lambda r: f"{int(r.obs):,}"), ("Sectors", lambda r: f"{int(r.sectors)}"),
         ("Districts (clusters)", lambda r: f"{int(r.clusters)}"),
         ("Fixed effects", lambda r: "Catchment" if r.table == "RD2" else "District"), ("$X_i$", lambda r: "Yes")])
-    out += _wrap(r"Robustness: Sector Population Added (Tables D2 and S with $\ln$ adults$_s$)",
+    out += aer_tex.threeparttable(r"Robustness: Sector Population Added (Tables D2 and S with $\ln$ adults$_s$)",
                  r"Tables D2 and S, each with $\lambda\ln\text{adults}_s$ added", 6, head, body,
                  COMMON + r"$\ln$ adults$_s$: log of Census-weighted adults aged 16+ in the sector. Population near the "
                  r"parks is itself an outcome of demand (in-migration), so this is a robustness check, not the main "
@@ -638,7 +622,7 @@ def _slide_table(res, stem, cols, d, head, foot, notes, bterms, blabs):
                                    ("Catchment FE", lambda r: "Yes")])
     eq = (r"$Y_s=\alpha_{p(s)}+\sum_{b}\delta_b\,\mathbf{1}[\text{km}_s\in b]+\lambda_1\ln\text{area}_s"
           r"+\lambda_2\ln\text{adults}_s+\varepsilon_s$")
-    f = slide_tables.standalone(stem, _wrap("", eq, len(cols), head, body, notes + _far_note(res, cols, far)))
+    f = slide_tables.standalone(stem, aer_tex.threeparttable("", eq, len(cols), head, body, notes + _far_note(res, cols, far)))
     log(f"-> {f.with_suffix('.pdf')}")
 
 

@@ -42,8 +42,8 @@ restricted bootstrap p-values (Webb weights, 9,999 draws; helpers/regression.py:
 Sections (python micro-analysis/faber_gaubert_sector.py --list)
   build   sector panel -> data/harmonized/analysis-panels/sector_fg_census_groups.csv
   reg     FG1, FG1R, FG2 -> output/tables/regressions/faber_gaubert_sector.csv
-  tex     docs/faber_gaubert_sector_tables.tex (compile with pdflatex)
-  slides  docs/slide_tables/fg2_2012_slide (.tex and .pdf): FG2 for Census 2012, from the saved results
+  tex     micro-analysis/latex/faber_gaubert_sector_tables.tex (compile with pdflatex)
+  slides  micro-analysis/latex/slide_tables/fg2_2012_slide (.tex and .pdf): FG2 for Census 2012, from the saved results
 """
 import argparse
 import sys
@@ -57,6 +57,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "helpers"))
 sys.path.insert(0, str(ROOT / "micro-analysis"))
 import paths as P  # noqa: E402
+import aer_tex  # noqa: E402  (stars, coefficient cells, table environments)
 from regression import fe_ols  # noqa: E402
 import census_park_regressions as C  # noqa: E402  (catchments, distance panel, geography controls)
 import slide_tables  # noqa: E402
@@ -64,7 +65,7 @@ import slide_tables  # noqa: E402
 CENSUS_SUB = P.HARM_EXTRACTS / "census_sub.parquet"
 GROUPS_PANEL = P.HARM_PANELS / "sector_fg_census_groups.csv"
 RESULTS = P.TABLES_REG / "faber_gaubert_sector.csv"
-TEX = ROOT / "docs" / "faber_gaubert_sector_tables.tex"
+TEX = P.REPO_LATEX / "faber_gaubert_sector_tables.tex"
 
 WAVES = (2002, 2012, 2022)
 BANDS = C.DIST_BANDS
@@ -169,14 +170,6 @@ def section_reg():
 
 
 # ---------------------------------------------------------------------------- tables
-def _st(p):
-    return "" if pd.isna(p) else "***" if p < 0.01 else "**" if p < 0.05 else "*" if p < 0.1 else ""
-
-
-def _cells(r, d):
-    return f"{r.coef:.{d}f}{_st(r.p_wcb)}", f"({r.se:.{d}f})", f"[{r.p_wcb:.3f}]"
-
-
 def _table(res, caption, eq, cols, terms, foot, notes, d=3):
     """cols: [(header, filter dict)]; terms: [(term, label)]; foot: [(label, function of the column's first row)].
     Every coefficient of every regression in the table is shown, with standard error and bootstrap p-value."""
@@ -192,7 +185,7 @@ def _table(res, caption, eq, cols, terms, foot, notes, d=3):
              " & " + " & ".join(h for h, _ in cols) + r" \\",
              " & " + " & ".join(f"({i + 1})" for i in range(len(cols))) + r" \\", r"\midrule"]
     for t, lab in terms:
-        cs = [_cells(s[s.term == t].iloc[0], d) if (s.term == t).any() else ("", "", "") for s in sub]
+        cs = [aer_tex.cells(s[s.term == t].iloc[0], d) if (s.term == t).any() else ("", "", "") for s in sub]
         for i in range(3):
             lines.append(f"{lab if i == 0 else ''} & " + " & ".join(c[i] for c in cs) + r" \\")
     lines.append(r"\midrule")
@@ -242,7 +235,7 @@ def section_tex():
         blocks = [("None (Table FG1)", base, int(base.iloc[0].n_B0_5))] + \
                  [(C.PARK_LABEL[sp[5:]], r1[r1.spec == sp], int(r1[r1.spec == sp].iloc[0].n_B0_5)) for sp in sorted(r1.spec.unique())]
         for lab, b, nb5 in blocks:
-            cs = [_cells(b[b.outcome == k].iloc[0], 3) for k, _ in GROUPS]
+            cs = [aer_tex.cells(b[b.outcome == k].iloc[0], 3) for k, _ in GROUPS]
             for i in range(3):
                 tail = f" & {int(b.iloc[0].obs)} & {nb5}" if i == 0 else " & & "
                 lines.append(f"{lab if i == 0 else ''} & " + " & ".join(c[i] for c in cs) + tail + r" \\")
@@ -271,7 +264,7 @@ def section_tex():
 
 
 def section_slides():
-    """FG2, Census 2012, for the slides: docs/slide_tables/fg2_2012_slide (.tex and .pdf).
+    """FG2, Census 2012, for the slides: micro-analysis/latex/slide_tables/fg2_2012_slide (.tex and .pdf).
 
     Same regressions as Table FG2 (read from RESULTS, nothing re-estimated). The coefficient on tourism-industry
     work and on log adults are printed; log area and the five geography controls are shown as Yes/No rows. Their
@@ -288,10 +281,10 @@ def section_slides():
              rf"\multicolumn{{{n + 1}}}{{c}}{{$y^k_s = a_{{d(s)}} + m^k\,T_s + l_2 \ln \mathrm{{adults}}_s + X_s'g + e_s$}} \\",
              r"\midrule", " & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{lab}}}" for _, lab in FG2_GROUPS) + r" \\", cmid,
              " & " + " & ".join(f"({i + 1})" for i in range(n)) + r" \\", r"\midrule"]
-    cs = [_cells(s[s.term == "tour_p100"].iloc[0], 2) for s in sub]
+    cs = [aer_tex.cells(s[s.term == "tour_p100"].iloc[0], 2) for s in sub]
     lines += [f"{lab} & " + " & ".join(c[i] for c in cs) + r" \\"
               for i, lab in enumerate([X_LABELS["tour_p100"] + " ($T_s$)", "", ""])]
-    cs = [_cells(s[s.term == "log_adults"].iloc[0], 2) for s in sub]
+    cs = [aer_tex.cells(s[s.term == "log_adults"].iloc[0], 2) for s in sub]
     lines += [f"{lab} & " + " & ".join(c[i] for c in cs) + r" \\" for i, lab in enumerate(["Log adults 16+", ""])]
     geo = [v for v in XVARS if v != "log_area"]
     has = lambda s, vs: "Yes" if all((s.term == v).any() for v in vs) else "No"   # noqa: E731

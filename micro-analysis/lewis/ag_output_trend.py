@@ -42,9 +42,9 @@ Cropland. GLAD land cover collapsed to sectors (analysis-panels/sector_cropland_
   sector_panel.py), 381 sectors outside Kigali City: total cropland hectares and share of usable (non-park) land,
   2000-2020. Printed only, since it is a different period from the output series.
 
-Sections (python micro-analysis/ag_output_trend.py --list)
+Sections (python micro-analysis/lewis/ag_output_trend.py --list)
   published  parse the reports -> data/harmonized/analysis-panels/sas_published_production.csv
-  series     annual series -> docs/ag_output_trend.csv (the numbers on the slide), and the checks, printed
+  series     annual series -> micro-analysis/latex/ag_output_trend.csv (the numbers on the slide), and the checks, printed
 """
 import argparse
 import re
@@ -56,7 +56,7 @@ import numpy as np
 import pandas as pd
 import pyreadstat
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repository root
 sys.path.insert(0, str(ROOT))
 import paths as P  # noqa: E402
 
@@ -65,7 +65,7 @@ REPORT_DIR = SAS / "zz_Reports"
 PLOTCROP = SAS / "3_Final" / "SAS_pooled_plotcrop.dta"
 LFS = P.NISR / "Labour-Force-Survey-LFS" / "3_Final" / "LFS_pooled_person.dta"
 PUBLISHED = P.HARM_PANELS / "sas_published_production.csv"
-SERIES = ROOT / "docs" / "ag_output_trend.csv"
+SERIES = P.REPO_LATEX / "ag_output_trend.csv"
 CROPLAND = P.HARM_PANELS / "sector_cropland_builtup_glclu.csv"
 
 # report file -> the three years its Table 0 prints, left to right. Later entries are later reports.

@@ -22,6 +22,11 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
 
+# Versioned write-ups in the repo (not Dropbox): AER tables, figure pages and slide tables, .tex and compiled .pdf.
+REPO_LATEX = REPO / "micro-analysis" / "latex"
+REPO_SLIDES = REPO_LATEX / "slide_tables"           # one standalone table per slide (slide_tables.py)
+REPO_LATEX_FIGS = REPO_LATEX / "figures"            # figure pages (figure, caption, notes)
+
 ROOTS = {
     "matteo": "/Users/matteo/Library/CloudStorage/Dropbox/1-Ongoing Projects/Rwanda - TRS",
     "allegrasaggese": "/Users/allegrasaggese/Library/CloudStorage/Dropbox/Rwanda - TRS",

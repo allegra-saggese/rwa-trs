@@ -40,7 +40,7 @@ Inference: standard errors clustered by district (27); wild cluster restricted b
 that in mind (14 counting Gishwati-Mukura, which has no visitor series). Descriptive: Z is not randomly assigned; park-adjacent districts differ in trend for other reasons
 (e.g. COVID also hit tourism-heavy districts through channels other than park visits).
 
-Sections (python micro-analysis/lewis_labour_supply.py --list)
+Sections (python micro-analysis/lewis/lewis_labour_supply.py --list)
   panel   build the district-year panel and the employee wage file from the harmonised LFS
   reg     run the employment and wage regressions, the psi bootstrap, and write the tables
 
@@ -48,11 +48,11 @@ Outputs
   data/harmonized/district/district-lfs-lewis-panel.csv     district x year: workers by group, adults, Z
   data/harmonized/extracts/lfs_lewis_employees.csv           employee wage file
   output/tables/regressions/lewis_labour_supply.csv          every coefficient
-  docs/lewis_labour_supply_tables.tex                        AER layout (compile with pdflatex)
+  micro-analysis/latex/lewis_labour_supply_tables.tex                        AER layout (compile with pdflatex)
 
 Usage
-    python micro-analysis/lewis_labour_supply.py
-    python micro-analysis/lewis_labour_supply.py --only reg
+    python micro-analysis/lewis/lewis_labour_supply.py
+    python micro-analysis/lewis/lewis_labour_supply.py --only reg
 """
 import argparse
 import sys
@@ -62,10 +62,11 @@ import numpy as np
 import pandas as pd
 import pyreadstat
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # repository root
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "helpers"))
 import paths as P  # noqa: E402
+import aer_tex  # noqa: E402  (stars, coefficient cells, table environments)
 from regression import fe_ols  # noqa: E402
 
 LFS = P.NISR / "Labour-Force-Survey-LFS" / "4_Harmonized" / "H_LFS_person.dta"
@@ -74,7 +75,7 @@ VISITS = P.tourism("park_visitors_by_park.csv")
 PANEL = P.HARM_DISTRICT / "district-lfs-lewis-panel.csv"
 EMPLOYEES = P.HARM_EXTRACTS / "lfs_lewis_employees.csv"
 RESULTS = P.TABLES_REG / "lewis_labour_supply.csv"
-TEX = ROOT / "docs" / "lewis_labour_supply_tables.tex"
+TEX = P.REPO_LATEX / "lewis_labour_supply_tables.tex"
 
 KIGALI = {11, 12, 13}
 PARKS = ["volcanoes", "akagera", "nyungwe"]
@@ -266,12 +267,8 @@ def section_reg():
 
 
 # ---------------------------------------------------------------- table
-def _stars(p):
-    return "" if pd.isna(p) else "***" if p < 0.01 else "**" if p < 0.05 else "*" if p < 0.1 else ""
-
-
 def _cell(r):
-    return f"{r.coef:.3f}{_stars(r.p_wcb)}", f"({r.se:.3f})", f"[{r.p_wcb:.3f}]", f"{int(r.obs):,}"
+    return f"{r.coef:.3f}{aer_tex.stars(r.p_wcb)}", f"({r.se:.3f})", f"[{r.p_wcb:.3f}]", f"{int(r.obs):,}"
 
 
 def tex(res, dz):
