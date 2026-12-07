@@ -1,8 +1,9 @@
 # rwa-trs
 
 Code for the Rwanda Tourism Revenue Sharing (TRS) project. The repository holds code only. All data,
-results and figures live in the Dropbox folder `Rwanda - TRS`, and every script reads from and writes to
-that folder.
+results and figures exist in a local Dropbox folder `Rwanda - TRS`, and every script reads from and writes to
+that folder. If you would like the full zip replication of the raw data storage, please contact the authors!
+All data is publicly available from NISR unless other source is noted (i.e. Hansen data, etc). 
 
 ## 1. Set up (once per machine)
 
