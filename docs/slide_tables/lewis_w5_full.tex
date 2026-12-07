@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{booktabs,threeparttable,amsmath,amssymb}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccccc}
+\toprule
+\multicolumn{13}{c}{Shares and medians} \\
+\midrule
+ & \multicolumn{6}{c}{EICV5 (2016/17)} & \multicolumn{6}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+ & \% of sector & N & $w$ & $d$ & $m$ & $E$ & \% of sector & N & $w$ & $d$ & $m$ & $E$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Agriculture}} \\
+\quad Daily worker & 97.5 & 11,640 & 700 & 3 & 6 & 52,000 & 95.8 & 10,194 & 615 & 3 & 7 & 52,000 \\
+\quad Temporary, casual or seasonal & 1.2 & 142 & 1,000 & 3 & 4 & 50,000 & 2.8 & 293 & 900 & 3 & 4 & 52,000 \\
+\quad Permanent & 1.3 & 155 & 659 & 6 & 10 & 120,000 & 1.5 & 159 & 495 & 6 & 10 & 75,000 \\
+\multicolumn{13}{l}{\textit{Industry and construction}} \\
+\quad Daily worker & 90.8 & 3,979 & 1,200 & 4 & 3 & 62,400 & 92.2 & 4,219 & 1,200 & 4 & 3 & 69,333 \\
+\quad Temporary, casual or seasonal & 5.1 & 222 & 1,200 & 4 & 3 & 60,333 & 4.7 & 216 & 1,500 & 4 & 4 & 114,600 \\
+\quad Permanent & 4.1 & 181 & 1,415 & 6 & 11 & 240,000 & 3.1 & 140 & 1,721 & 5 & 12 & 312,000 \\
+\multicolumn{13}{l}{\textit{Services}} \\
+\quad Daily worker & 37.9 & 1,425 & 1,000 & 6 & 5 & 83,200 & 47.8 & 2,009 & 1,000 & 6 & 4 & 69,333 \\
+\quad Temporary, casual or seasonal & 10.9 & 410 & 1,200 & 6 & 5 & 96,000 & 10.1 & 423 & 1,154 & 6 & 6 & 120,000 \\
+\quad Permanent & 51.1 & 1,920 & 989 & 6 & 11 & 200,000 & 42.1 & 1,769 & 989 & 6 & 11 & 204,000 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Wage jobs as in Table W3. Contract type from the wage module: daily worker; temporary, casual, seasonal or other; permanent. $w$: median daily wage (RWF); $d$: days per week; $m$: months per year; $E$: median annual earnings (RWF). Permanent jobs are paid mostly by the month, so their daily rate is monthly pay over about 26 days. Share of permanent jobs with tax deducted from pay (EICV4 only): agriculture 8\%; industry and construction 31\%; services 38\%.
+\end{tablenotes}
+\end{threeparttable}
+\end{document}

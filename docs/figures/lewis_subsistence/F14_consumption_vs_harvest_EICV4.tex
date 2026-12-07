@@ -1,0 +1,14 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,caption,helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{empty}
+\begin{document}
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{F14_consumption_vs_harvest_EICV4_plot.pdf}
+\caption{Consumption and harvest value by type of household, EICV4 (2013/14)}
+\begin{minipage}{\textwidth}\footnotesize\textit{Notes:} Farm households outside Kigali City that cultivated land and report a positive harvest value. Own farm only: no member works off the household's own farm. Farm + farm wage: some member does farm wage work, none has a non-farm job. Any non-farm job: some member has a non-farm job. Consumption from the NISR poverty file: total consumption (cons1) and the value of own-produced food consumed (exp16\_2), RWF per year, nominal. Harvest value: household's reported value of the entire crop harvest (livestock excluded). Lines: OLS of log consumption on log harvest value per group, no controls. Median ratio: consumption / harvest value. Data: EICV, NISR. Script: micro-analysis/lewis\_subsistence\_figures.py (F14\_consumption\_vs\_harvest\_EICV4).\end{minipage}
+\end{figure}
+\end{document}

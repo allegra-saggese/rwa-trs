@@ -40,6 +40,13 @@ person file (age, sex, schooling). Households outside Kigali City (districts 11-
 4. Tables
    W1  production function in days and hours (2SLS), SUBS and FARM.
    W2  levels: medians and quartiles of APL, MPL, farm wage, IND wage, SERV wage, per day and per hour; ratios.
+       Levels in constant 2017 RWF (Rwandan CPI); the coefficients CSV keeps nominal RWF.
+   W2D why output per family farm day is lower in EICV5 (added 2026-12-05). Rounds pooled, constant 2017 RWF:
+       Y_h = a + d EICV5_h + e_h, and with district + interview-month FE and Z_h, for each term of
+       ln(Q/D) = ln Land + ln(Q/Land) - ln L - ln(D/4.33L) - ln 4.33, ln Land = ln parcels + ln(Land/parcels); the
+       d's add up exactly on one sample. Price vs quantity: large crops (codes 1-12, same in both rounds) in kg at
+       each round's district prices and at fixed EICV5 national prices.
+   W2A the same split as ratios of means (households weighted by output, land, days), plus medians.
        Village test: share of households whose MPL per day is below the median farm daily wage in their own village
        (EICV cluster with >= 3 farm wage jobs).
    W3  wage gaps, job level: ln w_j = a + b_I IND_j + b_S SERV_j + X_i'k + e_j  (AG omitted)
@@ -50,12 +57,28 @@ person file (age, sex, schooling). Households outside Kigali City (districts 11-
    (Webb, 999 draws) on the sector terms. Household and person FE are removed by within-demeaning; the FE are nested
    in clusters, so no degrees-of-freedom correction is made for them (as xtreg).
 
+5. Added 2026-12-05 (Allegra): what drives sector differences in wage income, and is farm wage work rationed?
+   Annual earnings of a wage job E_j = w_j x d_j x 4.33 x m_j (daily wage, days per week, months; 0 months -> 0.5).
+   W4  E and each component on IND, SERV and X_i, district FE and household FE, in logs (ln E = ln w + ln d + ln m +
+       ln 4.33, so the sector coefficients add up exactly) and in levels (E in '000 RWF). W4 levels table: component
+       medians by sector and a Shapley split of the gap in 4.33 w d m (at the medians) into rate, days and months.
+   W5  contract type (s6cq16: daily worker; temporary/casual/seasonal/other; permanent): shares and medians by sector;
+       ln w, ln E and E on contract and sector dummies; daily workers only; household FE.
+   W6  all-farm households with a member in agricultural wage work: the member's own wage vs the household's MPL (per
+       day and hour), the member's wage days and own-farm days per year, and the income forgone on own-farm days.
+
 Sections (python micro-analysis/lewis_wage_gap.py --list)
   build   wage-job and family-labour extracts -> data/harmonized/extracts/eicv_lewis_wagejobs.parquet,
           eicv_lewis_famdays.parquet
   cropmix interview month and crop-group value shares -> data/harmonized/extracts/eicv_lewis_cropmix.parquet
-  reg     W1, W1C, W2, W3 -> output/tables/regressions/lewis_wage_gap.csv
+  reg     W1, W1C, W1T, W2, W3, W4, W5, W6 -> output/tables/regressions/lewis_wage_gap.csv
+  landcrops parcels cultivated and large-crop kg at fixed EICV5 prices -> eicv_lewis_landcrops.parquet
+  rounds  W2D, W2A -> output/tables/regressions/lewis_wage_gap_rounds.csv
   tex     docs/lewis_wage_gap_tables.tex (AER layout; compile with pdflatex)
+  slides  docs/slide_tables/lewis_*.tex and .pdf: tables for the presentation, each a standalone document whose page
+          is cropped to the table. Built from the results file and from the tex above, so nothing is re-estimated.
+          lewis_w1_slide, lewis_w3_slide: EICV5 only, focal coefficients, controls reported as Yes/No.
+          lewis_w1_full, lewis_w3_full, lewis_w4_full, lewis_w5_full: the complete tables, unchanged.
 """
 import argparse
 import sys
@@ -71,6 +94,7 @@ sys.path.insert(0, str(ROOT / "micro-analysis"))
 import paths as P  # noqa: E402
 from regression import fe_ols  # noqa: E402
 import lewis_surplus_labour as S  # noqa: E402  (household extract, round dictionaries, readers, 2SLS)
+import slide_tables  # noqa: E402  (standalone tables for the presentation)
 
 JOBS_X = P.HARM_EXTRACTS / "eicv_lewis_wagejobs.parquet"
 FAM_X = P.HARM_EXTRACTS / "eicv_lewis_famdays.parquet"
@@ -79,6 +103,13 @@ RESULTS = P.TABLES_REG / "lewis_wage_gap.csv"
 TEX = ROOT / "docs" / "lewis_wage_gap_tables.tex"
 
 WEEKS = 52 / 12                    # 4.33 weeks per month
+CONTRACT = {1: "PERM", 2: "FIXED", 3: "FIXED", 4: "FIXED", 6: "FIXED", 5: "DAILY"}   # s6cq16
+CONTRACT_LAB = {"DAILY": "Daily worker", "FIXED": "Temporary, casual or seasonal", "PERM": "Permanent"}
+PDAYS_X = P.HARM_EXTRACTS / "eicv_lewis_persondays.parquet"
+W4_LOG = ["ln_E", "ln_w_day", "ln_dpw", "ln_months"]
+W4_LEV = ["E_k", "w_day", "dpw", "months_e"]
+W4_LAB = {"ln_E": r"$\ln E_j$", "ln_w_day": r"$\ln w_j$", "ln_dpw": r"$\ln d_j$", "ln_months": r"$\ln m_j$",
+          "E_k": r"$E_j$ ('000 RWF)", "w_day": r"$w_j$ (RWF)", "dpw": r"$d_j$ (days)", "months_e": r"$m_j$ (months)"}
 B_DRAWS = 999
 WAGE = {"EICV5": dict(days="s6bq09", amt="s6cq17a", unit="s6cq17b", ik="s6cq19a", iku="s6cq19b"),
         "EICV4": dict(days="s6bq11", amt="s6cq23a", unit="s6cq23b", ik="s6cq25a", iku="s6cq25b")}
@@ -100,6 +131,31 @@ CROP_LAB = {"banana": "Banana (cooking, beer, fruit)", "pulse": "Beans and other
             "sweetpot": "Sweet potato", "cassava": "Cassava", "cereal": "Maize, sorghum and other cereals",
             "coffee": "Coffee", "other": "Other (vegetables, fruit, yam, oilseeds)"}
 FE_M = ("district", "int_month")
+# Constant 2017 RWF for the levels in Table W2, so the two rounds compare in real terms.
+# Rwandan consumer price index, annual average (World Bank WDI FP.CPI.TOTL, 2010 = 100, retrieved 2026-12-05),
+# dated by the year each survey's fieldwork ends. value_2017RWF = value_nominal x CPI_2017 / CPI_year.
+# Base 2017 (EICV5, the main round) leaves EICV5 values unchanged, so they match the nominal RWF in W1 and W3-W6.
+CPI_BASE = 2017
+CPI = {2014: 123.236367612123, 2017: 146.629287289695}
+CPI_YEAR = {"EICV4": 2014, "EICV5": 2017}
+DEFL = {rn: CPI[y] / CPI[CPI_BASE] for rn, y in CPI_YEAR.items()}    # divide nominal by this: EICV4 0.840, EICV5 1
+LANDC_X = P.HARM_EXTRACTS / "eicv_lewis_landcrops.parquet"
+ROUNDS_CSV = P.TABLES_REG / "lewis_wage_gap_rounds.csv"
+FIXED_CROPS = list(range(1, 13))   # large-crop codes with the same meaning in both rounds: rice ... coffee
+# W2D outcomes. Identities (household level, exact): ln APL = ln Q - ln D; ln Q = ln Land + ln(Q/Land);
+# ln Land = ln parcels + ln(mean parcel size); ln D = ln person-months + ln(days per week) + ln 4.33.
+W2D_Y = [("r_lnAPL", r"$\ln(Q_h/D_h)$: output per family farm day", 0),
+         ("r_lnQ", r"$\ln Q_h$: harvest value", 1),
+         ("r_lnLand", r"$\ln\text{Land}_h$: area cultivated", 2),
+         ("r_lnNP", r"$\ln P_h$: parcels cultivated", 3),
+         ("r_lnPS", r"$\ln(\text{Land}_h/P_h)$: mean parcel size", 3),
+         ("r_lnYield", r"$\ln(Q_h/\text{Land}_h)$: harvest value per are", 2),
+         ("r_lnD", r"$\ln D_h$: family farm days", 1),
+         ("r_lnPM", r"$\ln L_h$: family person-months", 2),
+         ("r_lnDPW", r"$\ln(D_h/4.33L_h)$: days per week", 2)]
+W2D_CHK = [("r_lnQ", r"$\ln Q_h$: harvest value (same households)"),
+           ("r_lnQl", r"$\ln Q^{large}_h$: large crops, kg $\times$ own-round district price"),
+           ("r_lnQf", r"$\ln Q^{fixed}_h$: large crops, kg $\times$ EICV5 national price")]
 
 
 def log(msg):
@@ -115,8 +171,10 @@ def sector(isic):
 def job_frame(rnd):
     r, w = S.ROUNDS[rnd], WAGE[rnd]
     cols = ["hhid", "pid", "s6bq15", "s6bq4b", r["months"], r["worked7"], r["hours"], w["days"], w["amt"], w["unit"],
-            w["ik"], w["iku"]]
+            w["ik"], w["iku"], "s6cq16"] + (["s6cq22"] if rnd == "EICV4" else [])
     j = S._read(rnd, "jobs", cols)
+    j["contract"] = j.s6cq16.map(CONTRACT)
+    j["tax"] = j.s6cq22.eq(1).astype(float).where(j.s6cq22.isin([1, 2, 3])) if "s6cq22" in j else np.nan
     j["months"] = S._num(j[r["months"]]).clip(upper=12)
     j["w7"] = j[r["worked7"]].eq(1)
     j["days7"] = S._num(j[w["days"]]).where(j.w7 & S._num(j[w["days"]]).between(1, 7))
@@ -135,7 +193,7 @@ def _per_day(amount, unit, dpw, months):
 
 def section_build():
     hh = pd.read_parquet(S.EXTRACT)
-    fam_out, job_out = [], []
+    fam_out, job_out, pdays = [], [], []
     for rnd in S.ROUNDS:
         j = job_frame(rnd)
         # family labour in days and hours (own-farm jobs)
@@ -145,6 +203,8 @@ def section_build():
         o["D"] = o.months * WEEKS * o.dpw; o["H"] = o.months * WEEKS * o.hpw
         f = o.groupby("hhid").agg(D_fam=("D", lambda v: v.sum(min_count=1)),
                                   H_fam=("H", lambda v: v.sum(min_count=1))).reset_index().assign(round=rnd)
+        pdays.append(o.groupby(["hhid", "pid"]).agg(own_days=("D", "sum"), own_hours=("H", "sum"))
+                     .reset_index().assign(round=rnd))
         log(f"{rnd}: own-farm jobs {len(o):,}; worked last 7 days {o.days7.notna().mean():.1%}; imputed days/week "
             f"{md:.0f}, hours/week {mh:.0f}")
         fam_out.append(f)
@@ -174,9 +234,14 @@ def section_build():
     log(f"wage jobs {n0:,}; outside Kigali, 16-64, positive wage {n1:,}; after 1/99 trim {len(jobs):,}")
     jobs["urban"] = jobs.ur.eq(1).astype(float)
     jobs["clust_id"] = jobs["round"] + "_" + jobs.clust.astype(int).astype(str)
+    # annual earnings of the job: daily wage x days per week x 4.33 x months (0 months -> 0.5: under a month)
+    jobs["months_e"] = jobs.months.where(jobs.months > 0, 0.5)
+    jobs["E"] = jobs.w_day * jobs.dpw * WEEKS * jobs.months_e
     keep = ["round", "hhid", "pid", "clust_id", "district", "urban", "farm_hh", "age", "female", "school", "sector",
-            "s6bq15", "months", "w7", "days7", "hours7", "dpw", "w_day", "w_day_ik", "w_hour"]
+            "s6bq15", "contract", "tax", "months", "months_e", "w7", "days7", "hours7", "dpw", "w_day", "w_day_ik",
+            "w_hour", "E"]
     jobs[keep].to_parquet(JOBS_X, index=False)
+    pd.concat(pdays, ignore_index=True).to_parquet(PDAYS_X, index=False)
     fam.to_parquet(FAM_X, index=False)
     log(f"-> {JOBS_X} ({len(jobs):,}), {FAM_X} ({len(fam):,})")
 
@@ -191,6 +256,22 @@ def record(table, rnd, sample, outcome, est, n, G, extra=None):
 def stat(table, rnd, sample, outcome, v, n=np.nan, **kw):
     ROWS.append({"table": table, "round": rnd, "sample": sample, "outcome": outcome, "term": "stat", "coef": v,
                  "obs": n, **kw})
+
+
+def shapley(base, target):
+    """Shapley split of target_product - base_product (product of three factors x 4.33) into the contribution of
+    each factor: the average, over the 6 orderings, of the change when that factor moves from base to target."""
+    from itertools import permutations
+    names = ["rate", "days", "months"]
+    contrib = dict.fromkeys(names, 0.0)
+    orders = list(permutations(range(3)))
+    for o in orders:
+        cur = np.array(base, dtype=float)
+        for i in o:
+            before = cur.prod() * WEEKS
+            cur[i] = target[i]
+            contrib[names[i]] += (cur.prod() * WEEKS - before) / len(orders)
+    return contrib
 
 
 def within(d, y, xs, g):
@@ -291,13 +372,16 @@ def section_reg():
         hh["ln_D"] = np.log(hh.D_fam.where(hh.D_fam > 0))
         hh["ln_H"] = np.log(hh.H_fam.where(hh.H_fam > 0))
     jobs = pd.read_parquet(JOBS_X)
+    pdays = pd.read_parquet(PDAYS_X)
     for a, lo, hi in AGE_B:
         jobs[f"age_{a}"] = jobs.age.between(lo, hi).astype(float)
     jobs["IND"] = jobs.sector.eq("IND").astype(float)
     jobs["SERV"] = jobs.sector.eq("SERV").astype(float)
     with np.errstate(divide="ignore"):
-        for c in ["w_day", "w_day_ik", "w_hour"]:
+        for c in ["w_day", "w_day_ik", "w_hour", "E", "dpw"]:
             jobs[f"ln_{c}"] = np.log(jobs[c].where(jobs[c] > 0))
+        jobs["ln_months"] = np.log(jobs.months_e)
+    jobs["E_k"] = jobs.E / 1000
     for rnd in S.ROUNDS:
         samp = S.samples(hh[hh["round"] == rnd])
         J = jobs[jobs["round"] == rnd]
@@ -398,6 +482,86 @@ def section_reg():
             record("W3", rnd, "ALL", name, est, n, G, {"med_ag": mean_ag,
                                                       "groups": n_groups if fe != "district" else np.nan})
             log(f"W3 {rnd} {name}: IND={est.coef.get('IND', np.nan):.3f} SERV={est.coef.get('SERV', np.nan):.3f} n={n}")
+        # W4 annual earnings decomposition: ln E = ln w + ln dpw + ln months + ln 4.33 (exact, same sample)
+        Jd = J.dropna(subset=["ln_E", "ln_w_day", "ln_dpw", "ln_months"] + X_P).copy()
+        xh = terms + [x for x in X_P if x != "urban"]
+        for y in W4_LOG + W4_LEV:
+            est, n, G = fe_ols(Jd, y, terms + X_P, ["district"], "clust_id", B=B_DRAWS, test=terms)
+            record("W4", rnd, "DFE", y, est, n, G, {"mean_ag": Jd[Jd.sector == "AG"][y].mean()})
+            dw = within(Jd, y, xh, "hhid")
+            est, n, G = fe_ols(dw, y, xh, [], "clust_id", B=B_DRAWS, test=terms)
+            record("W4", rnd, "HFE", y, est, n, G, {"groups": dw.hhid.nunique()})
+        log(f"W4 {rnd}: n={len(Jd)}")
+        # W4 levels: medians by sector and Shapley split of the product-of-medians gap (rate, days/week, months)
+        med = Jd.groupby("sector")[["w_day", "dpw", "months_e", "E"]].median()
+        mean_E = Jd.groupby("sector").E.mean()
+        for sec in ("AG", "IND", "SERV"):
+            m = med.loc[sec]
+            stat("W4L", rnd, sec, "w", m.w_day); stat("W4L", rnd, sec, "dpw", m.dpw)
+            stat("W4L", rnd, sec, "months", m.months_e); stat("W4L", rnd, sec, "E_med", m.E)
+            stat("W4L", rnd, sec, "E_mean", mean_E[sec]); stat("W4L", rnd, sec, "n", (Jd.sector == sec).sum())
+            stat("W4L", rnd, sec, "E_prod", m.w_day * m.dpw * WEEKS * m.months_e)
+            if sec != "AG":
+                for k, v in shapley(med.loc["AG", ["w_day", "dpw", "months_e"]].values,
+                                    m[["w_day", "dpw", "months_e"]].values).items():
+                    stat("W4L", rnd, sec, f"sh_{k}", v)
+        # W5 contract type
+        Jc = J[J.contract.notna()].copy()
+        Jc["FIXED"] = Jc.contract.eq("FIXED").astype(float); Jc["PERM"] = Jc.contract.eq("PERM").astype(float)
+        for sec in ("AG", "IND", "SERV"):
+            x = Jc[Jc.sector == sec]
+            for c in ("DAILY", "FIXED", "PERM"):
+                xc = x[x.contract == c]
+                stat("W5D", rnd, sec, c, 100 * len(xc) / len(x), len(xc), w=xc.w_day.median(), dpw=xc.dpw.median(),
+                     months=xc.months_e.median(), E=xc.E.median(), tax=100 * xc.tax.mean())
+        ct = ["FIXED", "PERM"]
+        w5 = [("C1", "ln_w_day", ct + X_P, "district", Jc), ("C2", "ln_w_day", ct + terms + X_P, "district", Jc),
+              ("C3", "ln_w_day", terms + X_P, "district", Jc[Jc.contract == "DAILY"]),
+              ("C4", "ln_E", ct + terms + X_P, "district", Jc), ("C5", "E_k", ct + terms + X_P, "district", Jc),
+              ("C6", "ln_w_day", ct + terms + [x for x in X_P if x != "urban"], "hhid", Jc)]
+        for name, y, xs, fe, d in w5:
+            foc = [t for t in ct + terms if t in xs]
+            if fe == "district":
+                d = d.dropna(subset=[y] + xs)
+                est, n, G = fe_ols(d, y, xs, ["district"], "clust_id", B=B_DRAWS, test=foc)
+                grp = np.nan
+            else:
+                d = within(d, y, xs, fe); grp = d[fe].nunique()
+                xs = [x for x in xs if d[x].std() > 1e-9]
+                est, n, G = fe_ols(d, y, xs, [], "clust_id", B=B_DRAWS, test=[t for t in foc if t in xs])
+            record("W5", rnd, "ALL", name, est, n, G, {"groups": grp})
+            log(f"W5 {rnd} {name}: " + " ".join(f"{t}={est.coef[t]:.3f}" for t in foc if t in est.index) + f" n={n}")
+        # W6 rationing within the household: farm-wage members vs their own household's MPL
+        ag = J[(J.sector == "AG") & (J.farm_hh == 1)].copy()
+        ag["wage_days"] = ag.dpw * WEEKS * ag.months_e
+        mem = ag.groupby(["hhid", "pid"]).agg(w_day=("w_day", "median"), w_hour=("w_hour", "median"),
+                                              wage_days=("wage_days", "sum"), wage_months=("months_e", "sum"),
+                                              dpw=("dpw", "median")).reset_index()
+        mem = mem.merge(pdays[pdays["round"] == rnd][["hhid", "pid", "own_days"]], on=["hhid", "pid"], how="left")
+        mem["own_days"] = mem.own_days.fillna(0)
+        for s in ("FARM",):
+            md = mpl[(s, "ln_D")][["hhid", "mpl", "apl"]].rename(columns={"mpl": "mpl_d", "apl": "apl_d"})
+            mh = mpl[(s, "ln_H")][["hhid", "mpl"]].rename(columns={"mpl": "mpl_h"})
+            x = mem.merge(md, on="hhid", how="inner").merge(mh, on="hhid", how="left")
+            hhx = x.groupby("hhid").agg(w_day=("w_day", "median"), mpl_d=("mpl_d", "first"),
+                                        apl_d=("apl_d", "first")).reset_index()
+            xh = x.dropna(subset=["w_hour", "mpl_h"])
+            st = {"members": len(x), "households": len(hhx),
+                  "below_day": 100 * (hhx.mpl_d < hhx.w_day).mean(), "ratio_day": (hhx.mpl_d / hhx.w_day).median(),
+                  "apl_below_day": 100 * (hhx.apl_d < hhx.w_day).mean(),
+                  "below_hour": 100 * (xh.mpl_h < xh.w_hour).mean(), "ratio_hour": (xh.mpl_h / xh.w_hour).median(),
+                  "n_hour": len(xh), "w_day": x.w_day.median(), "mpl_day": hhx.mpl_d.median(),
+                  "wage_days": x.wage_days.median(), "wage_months": x.wage_months.median(), "dpw": x.dpw.median(),
+                  "also_own": 100 * (x.own_days > 0).mean(), "own_days": x[x.own_days > 0].own_days.median(),
+                  "total_days": (x.wage_days + x.own_days).median(),
+                  "own_lost": (x[(x.own_days > 0)].own_days * (x[(x.own_days > 0)].w_day -
+                                                              x[(x.own_days > 0)].mpl_d)).median()}
+            for k, v in st.items():
+                stat("W6", rnd, s, k, v)
+            # comparison: farm households with no farm-wage member
+            other = mpl[(s, "ln_D")][~mpl[(s, "ln_D")].hhid.isin(ag.hhid)]
+            stat("W6", rnd, s, "mpl_day_nowage", other.mpl.median(), len(other))
+            log(f"W6 {rnd} {s}: {st}")
     RESULTS.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(ROWS).to_csv(RESULTS, index=False)
     log(f"-> {RESULTS}")
@@ -434,6 +598,91 @@ COMMON = (r"OLS, unweighted. Standard errors clustered by EICV sampling cluster 
           r"restricted bootstrap p-values (Webb weights, 999 draws) in brackets for the focal terms; stars use those "
           r"p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. ")
 RL = {r: S.ROUNDS[r]["label"] for r in S.ROUNDS}
+
+
+# ---------------------------------------------------------------------------------------------------- landcrops
+def section_landcrops():
+    """Per household and round: number of parcels cultivated in the last 12 months, and large-crop output in kg
+    valued at fixed prices (EICV5 national median sale price per kg of each crop), a quantity index with no price
+    change between rounds."""
+    r5 = S.ROUNDS["EICV5"]
+    L5 = S._read("EICV5", "large", ["hhid", r5["crop"], r5["l_price"], r5["l_sold_kg"]])
+    price = (pd.DataFrame({"crop": S._num(L5[r5["crop"]]),
+                           "p": S._num(L5[r5["l_price"]]).where(S._num(L5[r5["l_sold_kg"]]) > 0)})
+             .dropna().groupby("crop").p.median())
+    log("EICV5 national median price per kg: " + ", ".join(f"{int(c)}={v:.0f}" for c, v in price.items()
+                                                             if c in FIXED_CROPS))
+    out = []
+    for rnd in S.ROUNDS:
+        r = S.ROUNDS[rnd]
+        pc = S._read(rnd, "parcels", ["hhid", r["cultivated"]])
+        npar = pc[S._num(pc[r["cultivated"]]).eq(1)].groupby("hhid").size().rename("n_parcels")
+        L = S._read(rnd, "large", ["hhid", r["crop"], r["l_kg"]])
+        L = pd.DataFrame({"hhid": L.hhid, "crop": S._num(L[r["crop"]]), "kg": S._num(L[r["l_kg"]])})
+        L = L[L.crop.isin(FIXED_CROPS)]
+        L["q_fixed"] = L.kg * L.crop.map(price)
+        q = L.groupby("hhid").agg(kg_large=("kg", lambda v: v.sum(min_count=1)),
+                                  Q_fixed=("q_fixed", lambda v: v.sum(min_count=1)))
+        d = pd.concat([npar, q], axis=1)
+        d.index.name = "hhid"
+        out.append(d.reset_index().assign(round=rnd))
+        log(f"{rnd}: parcels per cultivating household {npar.mean():.2f}; households with large crops {len(q):,}")
+    d = pd.concat(out, ignore_index=True)
+    d.to_parquet(LANDC_X, index=False)
+    log(f"-> {LANDC_X} ({len(d):,})")
+
+
+# ------------------------------------------------------------------------------------------------------- rounds
+def section_rounds():
+    """W2D: why output per family farm day is lower in EICV5 than in EICV4. Pooled rounds, real 2017 RWF.
+    Y_h = a + d EICV5_h + e_h (raw) and Y_h = a_district + a_month + d EICV5_h + Z_h'g + e_h (controls), for each
+    component of ln(Q/D); on one sample the d's add up through the identities above. Also the ratio-of-means
+    (aggregate) version, which weights households by their size instead of equally."""
+    start = len(ROWS)
+    hh = (S._logs(pd.read_parquet(S.EXTRACT)).merge(pd.read_parquet(FAM_X), on=["hhid", "round"], how="left")
+          .merge(pd.read_parquet(CROP_X)[["hhid", "round", "int_month"]], on=["hhid", "round"], how="left")
+          .merge(pd.read_parquet(LANDC_X), on=["hhid", "round"], how="left"))
+    real = 1 / hh["round"].map(DEFL)                    # nominal RWF -> 2017 RWF
+    hh["Q_r"] = hh.Q * real
+    lg = lambda v: np.log(v.where(v > 0))
+    with np.errstate(divide="ignore"):
+        hh["r_lnQ"] = lg(hh.Q_r); hh["r_lnD"] = lg(hh.D_fam); hh["r_lnAPL"] = hh.r_lnQ - hh.r_lnD
+        hh["r_lnLand"] = lg(hh.Land); hh["r_lnYield"] = hh.r_lnQ - hh.r_lnLand
+        hh["r_lnNP"] = lg(hh.n_parcels); hh["r_lnPS"] = hh.r_lnLand - hh.r_lnNP
+        hh["r_lnPM"] = lg(hh.Lfam); hh["r_lnDPW"] = hh.r_lnD - hh.r_lnPM - np.log(WEEKS)
+        hh["r_lnQl"] = lg(hh.Q_large * real); hh["r_lnQf"] = lg(hh.Q_fixed)
+    hh["EICV5"] = hh["round"].eq("EICV5").astype(float)
+    hh["one"] = 1.0
+    zs = list(S.Z_COLS)
+    main_y = [y for y, _, _ in W2D_Y]
+    for s in ("SUBS", "FARM"):
+        d = pd.concat([S.samples(hh[hh["round"] == rn])[s] for rn in S.ROUNDS])
+        d = d.dropna(subset=main_y + zs + ["district", "int_month"]).reset_index(drop=True)
+        chk = d.dropna(subset=["r_lnQl", "r_lnQf"]).reset_index(drop=True)
+        for tag, dd, ys in [("main", d, main_y), ("chk", chk, [y for y, _ in W2D_CHK])]:
+            nr = dd.groupby("round").size()
+            for y in ys:
+                for spec in ("RAW", "CTRL"):
+                    if spec == "RAW":
+                        est, n, G = fe_ols(dd, y, ["EICV5", "one"], [], "clust_id", B=B_DRAWS, test=["EICV5"])
+                    else:
+                        est, n, G = fe_ols(dd, y, ["EICV5"] + zs, ["district", "int_month"], "clust_id",
+                                           B=B_DRAWS, test=["EICV5"])
+                    record("W2D", "POOLED", f"{s}_{spec}_{tag}", y, est.loc[["EICV5"]], n, G,
+                           {"n5": nr.get("EICV5", 0), "n4": nr.get("EICV4", 0)})
+            log(f"W2D {s} {tag}: n={len(dd):,} ({nr.to_dict()})")
+        # aggregate (ratio of means) decomposition, same main sample
+        for rn in S.ROUNDS:
+            g = d[d["round"] == rn]
+            m = g[["Q_r", "Land", "n_parcels", "D_fam", "Lfam"]].mean()
+            vals = {"Q": m.Q_r, "Land": m.Land, "P": m.n_parcels, "PS": m.Land / m.n_parcels,
+                    "Yield": m.Q_r / m.Land, "D": m.D_fam, "PM": m.Lfam, "DPW": m.D_fam / (WEEKS * m.Lfam),
+                    "APL": m.Q_r / m.D_fam, "Q_med": g.Q_r.median(), "Land_med": g.Land.median(),
+                    "D_med": g.D_fam.median(), "APL_med": (g.Q_r / g.D_fam).median()}
+            for k, v in vals.items():
+                stat("W2A", rn, s, k, v, len(g))
+    pd.DataFrame(ROWS[start:]).to_csv(ROUNDS_CSV, index=False)
+    log(f"-> {ROUNDS_CSV}")
 
 
 def section_tex():
@@ -475,16 +724,16 @@ def section_tex():
             " & " + " & ".join(S.SLAB[s] for _, s, _ in cols) + r" \\", r" & (1) & (2) & (3) & (4) \\"]
     tl = [("lnD_c", r"$\tilde d_h=\ln D^{fam}_h-\overline{\ln D}$ ($\beta_D$)"),
           ("lnD2", r"$\tfrac12\tilde d_h^2$ ($\beta_{DD}$)"), ("lnDL", r"$\tilde d_h\,\tilde l_h$ ($\beta_{DL}$)"),
-          ("lnL_c", r"$\tilde l_h=\ln\text{Land}_h-\overline{\ln\text{Land}}$"), ("lnL2", r"$\tfrac12\tilde l_h^2$")]
+          ("lnL_c", r"$\tilde l_h=\ln\text{Land}_h-\overline{\ln\text{Land}}$")]
     body = _rows(res, "W1T", cols, [t for t, _ in tl], [l for _, l in tl])
-    body += _rows(res, "W1T", cols, zs, zl, pval=False)
+    body += _rows(res, "W1T", cols, ["lnL2"] + zs, [r"$\tfrac12\tilde l_h^2$"] + zl, pval=False)
     body += [r"\midrule"] + _foot(res, "W1T", cols, [
         (r"Cobb-Douglas test $\beta_{DD}=\beta_{DL}=0$: $\chi^2_2$ [p]", lambda r: f"{r.cd_wald:.2f} [{r.cd_p:.3f}]"),
         (r"First-stage F: $\tilde d$, $\tfrac12\tilde d^2$, $\tilde d\tilde l$",
          lambda r: f"{r.fs_F_lnD:.0f}, {r.fs_F_lnD2:.0f}, {r.fs_F_lnDL:.0f}"),
         (r"Median household elasticity $\hat e_h$", lambda r: f"{r.e_med:.3f}"),
         (r"Households with $\hat e_h\le 0$ (\%)", lambda r: f"{r.e_neg:.1f}"),
-        ("Median MPL (RWF per day)", lambda r: _fmt(r.mpl_med)), ("Median farm wage (RWF per day)", lambda r: _fmt(r.farm_wage)),
+        ("Median MPL / median farm wage (RWF per day)", lambda r: f"{_fmt(r.mpl_med)} / {_fmt(r.farm_wage)}"),
         ("Households (observations)", lambda r: _fmt(r.obs)), ("Clusters", lambda r: _fmt(r.clusters))])
     qb = []
     for rn in S.ROUNDS:
@@ -493,8 +742,6 @@ def section_tex():
             for q in range(1, 6):
                 r = _get(res, "W1T_Q", rn, s, f"q{q}")
                 qb.append(rf"\quad Q{q} & {r.dpa:.1f} & {r.coef:.3f} ({r.se:.3f}) & {_fmt(r.mpl)} & {r.below:.0f} \\")
-    body += [r"\midrule", r"\multicolumn{5}{l}{\textit{Panel B. Elasticity and MPL by labour intensity}} \\",
-             r" & Median days/are & $\hat e$ at median (s.e.) & Median MPL & \% MPL $<$ farm wage \\"] + qb
     out += _wrap("Translog Crop Production Function, 2SLS (W1T)",
                  r"$\ln Q_h=\alpha_{d(h)}+\mu_{m(h)}+\beta_D\tilde d_h+\tfrac12\beta_{DD}\tilde d_h^2+\beta_{DL}\tilde d_h"
                  r"\tilde l_h+\lambda\tilde l_h+\tfrac12\lambda_{LL}\tilde l_h^2+Z_h'\gamma+\varepsilon_h,\quad "
@@ -505,9 +752,18 @@ def section_tex():
                  r"$\ln N^{16\text{--}64}_h$. District and interview-month fixed effects; standard errors clustered by "
                  r"village; conventional cluster-robust p-values in brackets for the production terms. First-stage F: "
                  r"cluster-robust Wald test of the three excluded instruments in each first stage, divided by 3. "
-                 r"Household MPL $=\hat e_h\,Q_h/D^{fam}_h$. Panel B: $\hat e$ evaluated at the quintile's median "
-                 r"$\tilde d$ and $\tilde l$ (delta-method s.e.); farm wage = round median daily farm wage. "
-                 + S.SAMPNOTE + S.ZNOTE)
+                 r"Household MPL $=\hat e_h\,Q_h/D^{fam}_h$. Elasticity and MPL by labour intensity: next table. "
+                 r"Samples as in Table W1. " + S.ZNOTE)
+    out += _wrap("Translog: Elasticity and MPL by Labour Intensity (W1T, continued)",
+                 r"$\hat e=\beta_D+\beta_{DD}\tilde d+\beta_{DL}\tilde l$ at each quintile's medians", 4,
+                 [r" & Median days/are & $\hat e$ at median (s.e.) & Median MPL (RWF/day) & \% MPL $<$ farm wage \\"],
+                 qb,
+                 r"Estimates from the translog table (same samples and specification). Households grouped by quintile "
+                 r"of family farm days per are cultivated. $\hat e$ evaluated at the quintile's median $\tilde d$ and "
+                 r"$\tilde l$ (delta-method s.e.); median household MPL $=\hat e_h Q_h/D^{fam}_h$ within the quintile; "
+                 r"farm wage = round median daily farm wage. In the own-farm-only sample the curvature terms are weakly "
+                 r"identified (first-stage F for $\tfrac12\tilde d^2$ of 3--12) and Cobb-Douglas is not rejected, so the "
+                 r"fall in MPL across quintiles there comes from the average product, not from a falling elasticity.")
 
     # W1C crop-mix robustness, one table per round
     W1C_COLS = ["FE_D", "FE_DM", "CROPSH"] + [f"MAIN_{g}" for g in ["banana", "pulse", "sweetpot", "cereal", "cassava",
@@ -542,26 +798,34 @@ def section_tex():
 
     # W2 levels
     cols = list(S.ROUNDS)
-    def cell(rn, sample, outcome, d=0):
+    def cell(rn, sample, outcome, d=0, fx=None):
         r = _get(res, "W2", rn, sample, outcome)
-        return "" if r is None else f"{_fmt(r.coef, d)} [{_fmt(r.p25, d)}, {_fmt(r.p75, d)}]"
+        k = 1 if fx is None else fx[rn]          # divide by the CPI deflator to get constant 2017 RWF
+        return "" if r is None else f"{_fmt(r.coef / k, d)} [{_fmt(r.p25 / k, d)}, {_fmt(r.p75 / k, d)}]"
     def n_(rn, sample, outcome):
         r = _get(res, "W2", rn, sample, outcome)
         return "" if r is None else _fmt(r.obs)
-    body = []
-    for unit, ulab, d in [("day", "RWF per day", 0), ("hour", "RWF per hour", 0)]:
-        body += [rf"\multicolumn{{5}}{{l}}{{\textit{{{ulab}}}}} \\"]
-        for nm, sample, lab in [("APL", "SUBS", "Farm average product, own farm only"),
-                                ("MPL", "SUBS", "Farm MPL, own farm only"),
-                                ("APL", "FARM", "Farm average product, all farm"),
-                                ("MPL", "FARM", "Farm MPL, all farm")]:
-            body.append(f"\\quad {lab} & " + " & ".join(f"{cell(rn, sample, f'{nm}_{unit}', d)} & "
-                                                        f"{n_(rn, sample, f'{nm}_{unit}')}" for rn in cols) + r" \\")
-        for sec in ("AG", "IND", "SERV"):
-            body.append(f"\\quad Wage, {SECTOR_LAB[sec].lower()} & " +
-                        " & ".join(f"{cell(rn, sec, f'wage_{unit}', d)} & {n_(rn, sec, f'wage_{unit}')}"
-                                   for rn in cols) + r" \\")
-        body.append(r"\midrule")
+    def level_panels(units, fx=None):
+        """Per-day and per-hour panels of Table W2 (APL, MPL, wages by sector); fx deflates to 2017 RWF."""
+        rows = []
+        for unit, ulab, d in units:
+            rows += [rf"\multicolumn{{5}}{{l}}{{\textit{{{ulab}}}}} \\"]
+            for nm, sample, lab in [("APL", "SUBS", "Farm average product, own farm only"),
+                                    ("MPL", "SUBS", "Farm MPL, own farm only"),
+                                    ("APL", "FARM", "Farm average product, all farm"),
+                                    ("MPL", "FARM", "Farm MPL, all farm")]:
+                rows.append(f"\\quad {lab} & " + " & ".join(f"{cell(rn, sample, f'{nm}_{unit}', d, fx)} & "
+                                                            f"{n_(rn, sample, f'{nm}_{unit}')}" for rn in cols) + r" \\")
+            for sec in ("AG", "IND", "SERV"):
+                rows.append(f"\\quad Wage, {SECTOR_LAB[sec].lower()} & " +
+                            " & ".join(f"{cell(rn, sec, f'wage_{unit}', d, fx)} & {n_(rn, sec, f'wage_{unit}')}"
+                                       for rn in cols) + r" \\")
+            rows.append(r"\midrule")
+        return rows
+    body = level_panels([("day", "2017 RWF per day", 0), ("hour", "2017 RWF per hour", 0)], fx=DEFL)
+    body += [r"\multicolumn{5}{l}{\textit{Price level}} \\",
+             r"\quad Nominal RWF multiplied by (CPI 2017 / CPI survey year) & " + " & ".join(
+                 f"{1 / DEFL[rn]:.3f} & " for rn in cols) + r" \\", r"\midrule"]
     rat = lambda rn, a, sa, b, sb: _fmt(_get(res, "W2", rn, sa, a).coef / _get(res, "W2", rn, sb, b).coef, 2)
     body += [r"\multicolumn{5}{l}{\textit{Ratios of medians (per day)}} \\",
              r"\quad Farm MPL / farm wage, own farm only & " + " & ".join(
@@ -586,9 +850,12 @@ def section_tex():
             f"{_fmt(g(rn, 'village_apl_below').coef, 1)} & " for rn in cols) + r" \\")
     head = [rf" & \multicolumn{{2}}{{c}}{{{RL['EICV5']}}} & \multicolumn{{2}}{{c}}{{{RL['EICV4']}}} \\",
             r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}", r" & Median [p25, p75] & N & Median [p25, p75] & N \\"]
-    out += _wrap("Farm Marginal Product and Wages by Sector, in RWF (W2)", r"Medians and interquartile ranges", 4,
-                 head, body,
-                 r"Households and wage jobs outside Kigali City; nominal RWF of each survey. Farm average product: "
+    out += _wrap("Farm Marginal Product and Wages by Sector, in Constant 2017 RWF (W2)",
+                 r"Medians and interquartile ranges", 4, head, body,
+                 r"Households and wage jobs outside Kigali City. Levels in constant 2017 RWF: EICV4 (dated 2014, the "
+                 r"year its fieldwork ended) multiplied by the ratio of the Rwandan consumer price index in 2017 to "
+                 r"2014 (World Bank WDI, FP.CPI.TOTL; 146.63 / 123.24 = 1.190); EICV5 (2017) unchanged. Ratios and the "
+                 r"village test compare values within a round and do not depend on the deflator. Farm average product: "
                  r"harvest value $Q_h$ over family farm days (hours). Farm MPL: $\hat\alpha_X\times Q_h/X_h$, with "
                  r"$\hat\alpha_X$ the 2SLS elasticity of Table W1 for the same sample and unit. Wages: net cash wage of "
                  r"wage jobs (wage farm or wage non-farm status) of persons aged 16--64, converted to a daily rate by "
@@ -597,6 +864,10 @@ def section_tex():
                  r"industry and construction (B--F), services (G--U, including domestic workers). Village test: "
                  r"households in EICV clusters with at least three farm wage jobs; village farm wage = median daily "
                  r"wage of those jobs. N: households (farm rows), jobs (wage rows), households in the village test.")
+
+    # W2D why output per family day fell between rounds (pooled, real 2017 RWF)
+    if ROUNDS_CSV.exists():
+        out += tex_w2d(pd.read_csv(ROUNDS_CSV))
 
     # W3 wage gaps
     cols = [(rn, "ALL", s) for rn in S.ROUNDS for s in ("D1", "D2", "HFE", "H2", "IK", "PFE")]
@@ -623,12 +894,304 @@ def section_tex():
                  r"effects are removed by within-demeaning (singletons dropped); in (6) and (12) the sample is persons "
                  r"holding wage jobs in at least two sectors, so the gap compares the same person's wages across "
                  r"sectors. $X_i$: female, age bands (25--29 omitted), years of schooling, urban. ")
+    out += tex_w4_w6(res, RL)
     out.append(r"\end{document}")
     TEX.write_text("\n".join(out) + "\n")
     log(f"-> {TEX}")
 
 
-SECTIONS = {"build": section_build, "cropmix": section_cropmix, "reg": section_reg, "tex": section_tex}
+def tex_w2d(rr):
+    """Tables W2D (household log decomposition of the round gap) and W2A (ratio-of-means version)."""
+    cols = [(s, spec) for s in ("SUBS", "FARM") for spec in ("RAW", "CTRL")]
+    g = lambda s, spec, tag, y: _get(rr, "W2D", "POOLED", f"{s}_{spec}_{tag}", y, "EICV5")
+    head = [r" & \multicolumn{2}{c}{Own farm only} & \multicolumn{2}{c}{All farm} \\",
+            r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}",
+            r" & No controls & Controls & No controls & Controls \\", r" & (1) & (2) & (3) & (4) \\"]
+    body = [r"\multicolumn{5}{l}{\textit{A. Components of output per family farm day (households in Table W2)}} \\"]
+    for y, lab, lev in W2D_Y:
+        cs = [S._cells(g(s, sp, "main", y)) for s, sp in cols]
+        ind = r"\quad" * (lev + 1)
+        for i in range(3):
+            body.append(f"{ind + ' ' + lab if i == 0 else ''} & " + " & ".join(c[i] for c in cs) + r" \\")
+    foot = lambda tag: [
+        "Households, EICV5 / EICV4 & " + " & ".join(
+            f"{_fmt(g(s, sp, tag, 'r_lnQ').n5)} / {_fmt(g(s, sp, tag, 'r_lnQ').n4)}" for s, sp in cols) + r" \\",
+        "Clusters & " + " & ".join(_fmt(g(s, sp, tag, "r_lnQ").clusters) for s, sp in cols) + r" \\"]
+    body += foot("main") + [r"\midrule",
+             r"\multicolumn{5}{l}{\textit{B. Price or quantity? Households that harvested large crops}} \\"]
+    for y, lab in W2D_CHK:
+        cs = [S._cells(g(s, sp, "chk", y)) for s, sp in cols]
+        for i in range(3):
+            body.append(f"{r'\quad ' + lab if i == 0 else ''} & " + " & ".join(c[i] for c in cs) + r" \\")
+    body += foot("chk")
+    zl = ", ".join(S.ZLAB[z].lower() if not S.ZLAB[z].startswith("Head") else S.ZLAB[z] for z in S.Z_COLS)
+    out = _wrap("Why Output per Family Farm Day Is Lower in EICV5 than in EICV4: Household Decomposition (W2D)",
+                r"$Y_h=\alpha+\delta\,\text{EICV5}_h+\varepsilon_h$ \ (1),(3);\quad "
+                r"$Y_h=\alpha_{d(h)}+\alpha_{m(h)}+\delta\,\text{EICV5}_h+Z_h'\gamma+\varepsilon_h$ \ (2),(4)",
+                4, head, body,
+                r"Each cell: $\hat\delta$ from a separate regression on the two rounds pooled. Standard errors "
+                r"clustered by village in parentheses; wild cluster bootstrap p-values (999 draws) in brackets; "
+                r"*** $p<0.01$, ** $p<0.05$, * $p<0.1$. Controls: district ($d$) and interview-month ($m$) fixed "
+                r"effects and $Z_h$ as in Table W1 (coefficients in the results file). Constant 2017 RWF (EICV4 "
+                r"$\times$ 1.190, Rwandan CPI). Identities, exact on one sample: $\ln(Q/D)=\ln Q-\ln D$; "
+                r"$\ln Q=\ln\text{Land}+\ln(Q/\text{Land})$; $\ln\text{Land}=\ln P+\ln(\text{Land}/P)$; "
+                r"$\ln D=\ln L+\ln(D/4.33L)+\ln 4.33$; indented rows sum to the row above. $Q$: harvest value, all "
+                r"crops; $D$: family farm days; $L$: family person-months; $P$: parcels cultivated. Panel B: crops "
+                r"coded identically in both rounds (cereals, potato, pulses, sunflower, coffee; not banana, cassava, "
+                r"sweet potato). $Q^{large}$: kg at each round's district median sale price, deflated; $Q^{fixed}$: kg "
+                r"at the EICV5 national median price, so it moves only with quantities.")
+    # W2A: ratio of means (households weighted by their size in Q, Land, D)
+    rows = [("Q", "Harvest value $\\bar Q$ (2017 RWF)", 0), ("Land", r"Area cultivated $\overline{\text{Land}}$ (ares)", 1),
+            ("P", r"Parcels $\bar P$", 2), ("PS", r"Area per parcel $\overline{\text{Land}}/\bar P$", 2),
+            ("Yield", r"Harvest value per are $\bar Q/\overline{\text{Land}}$", 1),
+            ("D", r"Family farm days $\bar D$", 0), ("PM", r"Family person-months $\bar L$", 1),
+            ("DPW", r"Days per week $\bar D/4.33\bar L$", 1),
+            ("APL", r"Output per family farm day $\bar Q/\bar D$", 0)]
+    meds = [("Q_med", "Harvest value"), ("Land_med", "Area cultivated"), ("D_med", "Family farm days"),
+            ("APL_med", r"Output per family farm day, $Q_h/D_h$")]
+    v = lambda s, rn, k: _get(rr, "W2A", rn, s, k).coef
+    def line(lab, k, d):
+        cells = []
+        for s in ("SUBS", "FARM"):
+            a4, a5 = v(s, "EICV4", k), v(s, "EICV5", k)
+            dd = 0 if a4 > 100 else 2
+            cells += [_fmt(a4, dd), _fmt(a5, dd), f"{np.log(a5 / a4):.3f}"]
+        return f"{r'\quad' * (d + 1)} {lab} & " + " & ".join(cells) + r" \\"
+    head = [r" & \multicolumn{3}{c}{Own farm only} & \multicolumn{3}{c}{All farm} \\",
+            r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}",
+            r" & EICV4 & EICV5 & $\Delta\ln$ & EICV4 & EICV5 & $\Delta\ln$ \\"]
+    body = [r"\multicolumn{7}{l}{\textit{Means, and ratios of means}} \\"] + [line(l, k, d) for k, l, d in rows]
+    body += [r"\midrule", r"\multicolumn{7}{l}{\textit{Medians}} \\"] + [line(l, k, 0) for k, l in meds]
+    body += [r"\midrule", "Households & " + " & ".join(
+        f"{_fmt(_get(rr, 'W2A', 'EICV4', s, 'Q').obs)} & {_fmt(_get(rr, 'W2A', 'EICV5', s, 'Q').obs)} & "
+        for s in ("SUBS", "FARM")) + r" \\"]
+    out += _wrap("Why Output per Family Farm Day Is Lower in EICV5: Ratio-of-Means Decomposition (W2A)",
+                 r"$\Delta\ln(\bar Q/\bar D)=\Delta\ln\overline{\text{Land}}+\Delta\ln(\bar Q/\overline{\text{Land}})"
+                 r"-\Delta\ln\bar L-\Delta\ln(\bar D/4.33\bar L)$", 6, head, body,
+                 r"Same households as Table W2D, panel A. Means over households in each round; $\Delta\ln$ = "
+                 r"$\ln(\text{EICV5}/\text{EICV4})$. Ratios of means weight households by their output, land or "
+                 r"days, where Table W2D weights them equally; within each panel the $\Delta\ln$ of the indented "
+                 r"rows sum to the row above, and $\Delta\ln(\bar Q/\bar D)=\Delta\ln\bar Q-\Delta\ln\bar D$. "
+                 r"Values in constant 2017 RWF (EICV4 $\times$ 1.190, Rwandan CPI). Medians do not decompose.")
+    return out
+
+
+def tex_w4_w6(res, RL):
+    out = []
+    rnds = list(S.ROUNDS)
+    xh = [x for x in X_P if x != "urban"]
+    ehead = lambda ys: [rf" & \multicolumn{{4}}{{c}}{{{RL['EICV5']}}} & \multicolumn{{4}}{{c}}{{{RL['EICV4']}}} \\",
+                        r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}",
+                        " & " + " & ".join(W4_LAB[y] for _ in rnds for y in ys) + r" \\",
+                        " & " + " & ".join(f"({i})" for i in range(1, 9)) + r" \\"]
+    W4NOTE = (r"Wage jobs of persons aged 16--64 in households outside Kigali City; agricultural wage jobs omitted. "
+              r"Annual earnings of the job $E_j=w_j\times d_j\times4.33\times m_j$: $w_j$ net cash wage per day, $d_j$ "
+              r"days worked per week (last 7 days, or the round $\times$ sector median if the job was not worked that "
+              r"week), $m_j$ months worked in the last 12 (0 months set to 0.5). In logs the identity is exact, so "
+              r"within a panel the sector coefficients in the $w$, $d$ and $m$ columns sum to the $E$ column. ")
+    for fe, flab, xs in [("DFE", "District Fixed Effects", X_P), ("HFE", "Household Fixed Effects", xh)]:
+        for ys, ylab in [(W4_LOG, "Logs"), (W4_LEV, "Levels")]:
+            cols = [(rn, fe, y) for rn in rnds for y in ys]
+            body = _rows(res, "W4", cols, ["IND", "SERV"], ["Industry and construction", "Services"],
+                         d=3 if ys is W4_LOG else 2)
+            body += _rows(res, "W4", cols, xs, [XLAB[x] for x in xs], d=3 if ys is W4_LOG else 2, pval=False)
+            items = [("Wage jobs (observations)", lambda r: _fmt(r.obs)), ("Clusters", lambda r: _fmt(r.clusters))]
+            if fe == "HFE":
+                items = [("Households (FE groups)", lambda r: _fmt(r.groups))] + items
+            else:
+                items = [("Mean of $Y$, agricultural wage jobs", lambda r: f"{r.mean_ag:,.2f}")] + items
+            body += [r"\midrule"] + _foot(res, "W4", cols, items)
+            eq = (r"$Y_j=\alpha_{g(j)}+\beta_I\,\text{IND}_j+\beta_S\,\text{SERV}_j+X_i'\kappa+\varepsilon_j,\quad "
+                  + (r"\ln E_j=\ln w_j+\ln d_j+\ln m_j+\ln 4.33$" if ys is W4_LOG else r"E_j=4.33\,w_jd_jm_j$"))
+            out += _wrap(f"Annual Earnings Gap by Sector: Rate, Days and Months ({ylab}, {flab}) (W4)", eq, 8,
+                         ehead(ys), body,
+                         COMMON + W4NOTE + ("Household fixed effects removed by within-demeaning (singletons "
+                                            "dropped); urban is absorbed. " if fe == "HFE" else "")
+                         + r"$X_i$: female, age bands (25--29 omitted), years of schooling" +
+                         (", urban." if fe == "DFE" else ".") + (" Levels: $E_j$ in thousands of RWF per year."
+                                                                  if ys is W4_LEV else ""))
+    # W4L medians and Shapley
+    g = lambda rn, sec, o: _get(res, "W4L", rn, sec, o)
+    rows = [("w", "Daily wage $w$ (RWF)", 0), ("dpw", "Days per week $d$", 0), ("months", "Months per year $m$", 1),
+            ("E_prod", r"$4.33\,w\,d\,m$ at the medians (RWF/yr)", 0), ("E_med", "Median annual earnings (RWF/yr)", 0),
+            ("E_mean", "Mean annual earnings (RWF/yr)", 0), ("n", "Wage jobs", 0)]
+    body = [f"{lab} & " + " & ".join(_fmt(g(rn, sec, o).coef, dd) for rn in rnds for sec in ("AG", "IND", "SERV"))
+            + r" \\" for o, lab, dd in rows]
+    body += [r"\midrule", r"\multicolumn{7}{l}{\textit{Gap to agriculture in $4.33\,w\,d\,m$ (RWF/yr), Shapley "
+                          r"split}} \\"]
+    for k, lab in [("rate", "Daily wage"), ("days", "Days per week"), ("months", "Months per year")]:
+        body.append(rf"\quad {lab} & " + " & ".join(
+            "" if sec == "AG" else _fmt(g(rn, sec, f"sh_{k}").coef) for rn in rnds for sec in ("AG", "IND", "SERV"))
+            + r" \\")
+    body.append(r"\quad Total & " + " & ".join(
+        "" if sec == "AG" else _fmt(g(rn, sec, "E_prod").coef - g(rn, "AG", "E_prod").coef)
+        for rn in rnds for sec in ("AG", "IND", "SERV")) + r" \\")
+    head = [rf" & \multicolumn{{3}}{{c}}{{{RL['EICV5']}}} & \multicolumn{{3}}{{c}}{{{RL['EICV4']}}} \\",
+            r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}", r" & Agriculture & Industry & Services & Agriculture & "
+            r"Industry & Services \\"]
+    out += _wrap("Annual Earnings in Levels: Medians and Decomposition (W4)", r"Medians by sector; Shapley split", 6,
+                 head, body,
+                 r"Wage jobs as in the W4 regressions (sample with non-missing person controls). Medians of each "
+                 r"component by sector; annual earnings $E=4.33\,w\,d\,m$ per job. The product of the component "
+                 r"medians is not the median of the product; the Shapley rows split the gap in that product between a "
+                 r"sector and agriculture into the part due to each component, averaging over the six orders in which "
+                 r"the components can be switched from the agricultural to the sector median. Means exceed medians "
+                 r"because permanent, full-year jobs sit in the upper tail.")
+    # W5 descriptive
+    body = []
+    for sec in ("AG", "IND", "SERV"):
+        body.append(rf"\multicolumn{{13}}{{l}}{{\textit{{{SECTOR_LAB[sec]}}}}} \\")
+        for c in ("DAILY", "FIXED", "PERM"):
+            cells = []
+            for rn in rnds:
+                r = _get(res, "W5D", rn, sec, c)
+                cells += [_fmt(r.coef, 1), _fmt(r.obs), _fmt(r.w), _fmt(r.dpw), _fmt(r.months), _fmt(r.E)]
+            body.append(rf"\quad {CONTRACT_LAB[c]} & " + " & ".join(cells) + r" \\")
+    head = [rf" & \multicolumn{{6}}{{c}}{{{RL['EICV5']}}} & \multicolumn{{6}}{{c}}{{{RL['EICV4']}}} \\",
+            r"\cmidrule(lr){2-7}\cmidrule(lr){8-13}",
+            r" & \% of sector & N & $w$ & $d$ & $m$ & $E$ & \% of sector & N & $w$ & $d$ & $m$ & $E$ \\"]
+    tax = "; ".join(f"{SECTOR_LAB[sec].lower()} {_fmt(_get(res, 'W5D', 'EICV4', sec, 'PERM').tax, 0)}\\%"
+                    for sec in ("AG", "IND", "SERV"))
+    out += _wrap("Contract Type by Sector (W5)", r"Shares and medians", 12, head, body,
+                 r"Wage jobs as in Table W3. Contract type from the wage module: daily worker; temporary, casual, "
+                 r"seasonal or other; permanent. $w$: median daily wage (RWF); $d$: days per week; $m$: months per "
+                 r"year; $E$: median annual earnings (RWF). Permanent jobs are paid mostly by the month, so their daily "
+                 r"rate is monthly pay over about 26 days. Share of permanent jobs with tax deducted from pay (EICV4 "
+                 r"only): " + tax + ".")
+    # W5 regressions
+    cols = [(rn, "ALL", c) for rn in rnds for c in ("C1", "C2", "C3", "C4", "C5", "C6")]
+    head = [rf" & \multicolumn{{6}}{{c}}{{{RL['EICV5']}}} & \multicolumn{{6}}{{c}}{{{RL['EICV4']}}} \\",
+            r"\cmidrule(lr){2-7}\cmidrule(lr){8-13}",
+            r" & $\ln w$ & $\ln w$ & $\ln w$ & $\ln E$ & $E$ & $\ln w$ & $\ln w$ & $\ln w$ & $\ln w$ & $\ln E$ & $E$ "
+            r"& $\ln w$ \\", r" & & & Daily only & & ('000) & & & & Daily only & & ('000) & \\",
+            " & " + " & ".join(f"({i})" for i in range(1, 13)) + r" \\"]
+    body = _rows(res, "W5", cols, ["FIXED", "PERM", "IND", "SERV"],
+                 ["Temporary, casual or seasonal", "Permanent", "Industry and construction", "Services"])
+    body += _rows(res, "W5", cols, X_P, [XLAB[x] for x in X_P], pval=False)
+    fe = {"C1": "District", "C2": "District", "C3": "District", "C4": "District", "C5": "District", "C6": "Household"}
+    body += [r"\midrule", "Fixed effects & " + " & ".join(fe[c] for _, _, c in cols) + r" \\"] + _foot(
+        res, "W5", cols, [("Households (FE groups)", lambda r: _fmt(r.groups)),
+                          ("Wage jobs (observations)", lambda r: _fmt(r.obs)), ("Clusters", lambda r: _fmt(r.clusters))])
+    out += _wrap("Wages by Contract Type and Sector (W5)",
+                 r"$Y_j=\alpha_{g(j)}+\delta_F\text{FIXED}_j+\delta_P\text{PERM}_j+\beta_I\text{IND}_j+\beta_S"
+                 r"\text{SERV}_j+X_i'\kappa+\varepsilon_j$", 12, head, body,
+                 COMMON + r"Wage jobs as in Table W3. Omitted: daily workers in agriculture. (3) and (9): daily "
+                 r"workers only, so the sector gaps are among casual day labour. $E$: annual earnings of the job, "
+                 r"$4.33\,w\,d\,m$ (levels in thousands of RWF). Household fixed effects removed by within-demeaning. "
+                 r"$X_i$: female, age bands (25--29 omitted), years of schooling, urban (absorbed with household FE).")
+    # W6 rationing
+    g = lambda rn, o: _get(res, "W6", rn, "FARM", o)
+    rows = [("households", "Farm households with a member in farm wage work", 0),
+            ("members", "Members in farm wage work", 0),
+            ("w_day", "Member's farm daily wage, median (RWF)", 0),
+            ("mpl_day", "Household farm MPL per day, median (RWF)", 0),
+            ("mpl_day_nowage", "Farm MPL per day, households with no farm-wage member (RWF)", 0),
+            ("below_day", r"Households with MPL below the member's wage, per day (\%)", 1),
+            ("ratio_day", "Median MPL / member's wage, per day", 2),
+            ("apl_below_day", r"Households with average product below the member's wage (\%)", 1),
+            ("below_hour", r"Members with MPL below their own wage, per hour (\%)", 1),
+            ("ratio_hour", "Median MPL / own wage, per hour", 2),
+            ("n_hour", "Members with an hourly wage (worked last 7 days)", 0),
+            ("dpw", "Farm wage days per week, median", 0), ("wage_months", "Farm wage months per year, median", 1),
+            ("wage_days", "Farm wage days per year, median", 0),
+            ("also_own", r"Members who also work on the own farm (\%)", 1),
+            ("own_days", "Own-farm days per year, median (if any)", 0),
+            ("total_days", "Wage + own-farm days per year, median", 0),
+            ("own_lost", r"Own-farm days $\times$ (wage $-$ MPL), median (RWF/yr)", 0)]
+    body = [f"{lab} & " + " & ".join(_fmt(g(rn, o).coef, dd) for rn in rnds) + r" \\" for o, lab, dd in rows]
+    head = [rf" & {RL['EICV5']} & {RL['EICV4']} \\"]
+    out += _wrap("Rationing within the Household: Farm-Wage Workers and Their Own Farm's MPL (W6)",
+                 r"Medians and shares", 2, head, body,
+                 r"All-farm households (cultivating, positive harvest value, outside Kigali) with at least one member "
+                 r"aged 16--64 holding an agricultural wage job. MPL per day (hour): $\hat\alpha_X Q_h/X_h$ from Table "
+                 r"W1 (all farm, district and interview-month fixed effects). Member's wage: median daily (hourly) "
+                 r"wage over the member's agricultural wage jobs; household comparison uses the median across its "
+                 r"farm-wage members. Hourly comparison: members who worked for wages in the last 7 days. Farm wage "
+                 r"days per year: $d\times4.33\times m$ summed over the member's agricultural wage jobs. Last row: the "
+                 r"wage the member would earn on the days spent on the own farm, minus what those days add to output "
+                 r"at the household's MPL; members with own-farm days only. If more wage days were available at the "
+                 r"going wage, moving own-farm days to wage work would raise income; members do not, which is "
+                 r"consistent with wage work being rationed (or with costs of wage work not observed here).")
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------- slides
+# Complete tables shown on annex slides: file stem -> caption of the table in docs/lewis_wage_gap_tables.tex.
+SLIDE_FULL = {
+    "lewis_w1_full": "Crop Production Function with Family Labour in Days and Hours, 2SLS (W1)",
+    "lewis_w3_full": "Wage Gaps by Sector, Wage Jobs (W3)",
+    "lewis_w4_full": "Annual Earnings Gap by Sector: Rate, Days and Months (Logs, District Fixed Effects) (W4)",
+    "lewis_w5_full": "Contract Type by Sector (W5)",
+}
+
+
+def _standalone(stem, table_lines):
+    """One table as a standalone document in docs/slide_tables/ (see slide_tables.py)."""
+    log(f"-> {slide_tables.standalone(stem, table_lines)}")
+
+
+def _full_table(caption):
+    """One table of docs/lewis_wage_gap_tables.tex, found by its caption."""
+    return slide_tables.full_table(TEX, caption)
+
+
+def section_slides():
+    """Presentation tables. Reads the results file and the compiled tex; estimates nothing."""
+    res = pd.read_csv(RESULTS)
+    rn = "EICV5"
+    yes = lambda cols, flags: " & ".join("Yes" if f else "No" for f in flags)
+
+    # W1 on a slide: EICV5, the four columns of the full table, labour and land coefficients only.
+    cols = [(rn, s, X) for s in ("SUBS", "FARM") for X in ("ln_D", "ln_H")]
+    head = [" & " + " & ".join(S.SLAB[s] for _, s, _ in cols) + r" \\",
+            " & " + " & ".join("Days" if X == "ln_D" else "Hours" for _, _, X in cols) + r" \\",
+            r" & (1) & (2) & (3) & (4) \\"]
+    body = []
+    for X, lab in [("ln_D", r"$\ln D^{fam}_h$ (family farm days)"), ("ln_H", r"$\ln H^{fam}_h$ (family farm hours)")]:
+        body += _rows(res, "W1", cols, [X], [lab])
+    body += _rows(res, "W1", cols, ["ln_Land"], [r"$\ln\text{Land}_h$"], pval=False)
+    # Median household MPL over the median farm wage, same unit as the column (medians from W2).
+    def mpl_ratio(s, X):
+        u = "day" if X == "ln_D" else "hour"
+        return _get(res, "W2", rn, s, f"MPL_{u}").coef / _get(res, "W2", rn, "AG", f"wage_{u}").coef
+    body += [r"\midrule", r"Household controls $Z_h$ & " + yes(cols, [True] * 4) + r" \\",
+             "District and interview-month FE & " + yes(cols, [True] * 4) + r" \\",
+             "Median MPL / median farm wage & " + " & ".join(f"{mpl_ratio(s, X):.2f}" for _, s, X in cols) + r" \\"]
+    body += _foot(res, "W1", cols, [("First-stage F", lambda r: f"{r.fs_F:.0f}"),
+                                    ("Households", lambda r: _fmt(r.obs)), ("Clusters", lambda r: _fmt(r.clusters))])
+    _standalone("lewis_w1_slide", _wrap(
+        "", r"$\ln Q_h=\alpha_{d(h)}+\alpha_X\ln X_h+\lambda\ln\text{Land}_h+Z_h'\gamma+\varepsilon_h,\quad "
+        r"X\in\{D^{fam},H^{fam}\}$", 4, head, body,
+        rf"{RL[rn]}, farm households outside Kigali City. 2SLS: family labor is instrumented by the log number of "
+        r"members aged 16--64. Own farm only: no member has any job off the household's own farm. $Z_h$: "
+        + ", ".join(S.ZLAB[z].lower() for z in S.Z_COLS) + r". MPL $=\hat\alpha_X Q_h/X_h$. Standard errors clustered by "
+        r"village in parentheses; cluster-robust p-values in brackets; *** $p<0.01$, ** $p<0.05$, * $p<0.1$."))
+
+    # W3 on a slide: EICV5, the six columns of the full table, sector coefficients only.
+    specs = ("D1", "D2", "HFE", "H2", "IK", "PFE")
+    cols = [(rn, "ALL", s) for s in specs]
+    fe = {"D1": "District", "D2": "District", "HFE": "Household", "H2": "District", "IK": "District", "PFE": "Person"}
+    head = [r" & Daily & Daily & Daily & Hourly & Daily + in-kind & Daily \\", r" & (1) & (2) & (3) & (4) & (5) & (6) \\"]
+    body = _rows(res, "W3", cols, ["IND", "SERV"], ["Industry and construction", "Services"])
+    body += [r"\midrule",
+             r"Person controls $X_i$ & " + yes(cols, [_get(res, "W3", rn, "ALL", s, "school") is not None for s in specs])
+             + r" \\", "Fixed effects & " + " & ".join(fe[s] for s in specs) + r" \\"]
+    body += _foot(res, "W3", cols, [("Wage jobs", lambda r: _fmt(r.obs)), ("Clusters", lambda r: _fmt(r.clusters))])
+    _standalone("lewis_w3_slide", _wrap(
+        "", r"$\ln w_j=\alpha_{g(j)}+\beta_I\,\text{IND}_j+\beta_S\,\text{SERV}_j+X_i'\kappa+\varepsilon_j$", 6, head,
+        body,
+        rf"{RL[rn]}, wage jobs of persons aged 16--64 outside Kigali City. Log points against agricultural wage jobs. "
+        r"$X_i$: female, age bands, years of schooling, urban. Column (6): persons with wage jobs in at least two "
+        r"sectors, so the gap is within the same person. Standard errors clustered by village in parentheses; wild "
+        r"cluster bootstrap p-values in brackets; *** $p<0.01$, ** $p<0.05$, * $p<0.1$."))
+
+    # Complete tables for the annex slides, copied from the compiled tex.
+    for stem, caption in SLIDE_FULL.items():
+        _standalone(stem, _full_table(caption))
+
+
+SECTIONS = {"build": section_build, "cropmix": section_cropmix, "reg": section_reg, "landcrops": section_landcrops,
+            "rounds": section_rounds, "tex": section_tex, "slides": section_slides}
 
 
 def main(argv=None) -> int:

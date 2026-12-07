@@ -1,0 +1,41 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{booktabs,threeparttable,amsmath,amssymb}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{$Y_s=\alpha_{p(s)}+\sum_{b}\delta_b\,\mathbf{1}[\text{km}_s\in b]+\lambda_1\ln\text{area}_s+\lambda_2\ln\text{adults}_s+\varepsilon_s$} \\
+\midrule
+ & \multicolumn{3}{c}{$\ln N^{serv}_s$} & \multicolumn{3}{c}{Services share of farm + services (pp)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & 2002 & 2012 & 2022 & 2002 & 2012 & 2022 \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+0--5 km & 0.307*** & 0.240** & 0.057 & 4.069*** & 5.224** & -0.052 \\
+ & (0.102) & (0.097) & (0.111) & (1.191) & (2.084) & (3.476) \\
+ & [0.003] & [0.029] & [0.623] & [0.002] & [0.024] & [0.989] \\
+5--10 km & 0.215 & 0.173** & 0.016 & 2.492 & 2.298 & -0.131 \\
+ & (0.118) & (0.073) & (0.085) & (1.792) & (1.955) & (3.477) \\
+ & [0.104] & [0.036] & [0.859] & [0.260] & [0.279] & [0.969] \\
+10--15 km & -0.066 & 0.033 & -0.098 & -0.054 & 1.906 & 0.365 \\
+ & (0.142) & (0.090) & (0.073) & (1.152) & (1.418) & (2.594) \\
+ & [0.657] & [0.718] & [0.194] & [0.964] & [0.180] & [0.895] \\
+$\ln$ area & -0.492 & -0.572 & -0.449 & -5.924 & -11.668 & -14.716 \\
+ & (0.127) & (0.093) & (0.069) & (1.839) & (2.597) & (2.489) \\
+$\ln$ adults 16+ & 1.899 & 1.904 & 1.852 & 14.008 & 18.679 & 22.622 \\
+ & (0.096) & (0.081) & (0.073) & (3.270) & (3.167) & (2.951) \\
+\midrule
+15--30 km bands (three) & Yes & Yes & Yes & Yes & Yes & Yes \\
+Sectors within 0--5 km & 38 & 38 & 46 & 38 & 38 & 46 \\
+Sectors (observations) & 381 & 381 & 381 & 381 & 381 & 381 \\
+Districts (clusters) & 27 & 27 & 27 & 27 & 27 & 27 \\
+Catchment FE & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Bands 15--20, 20--25 and 25--30 km are in the regression and not shown: none differs from zero at the 10\% level.
+\end{tablenotes}
+\end{threeparttable}
+\end{document}

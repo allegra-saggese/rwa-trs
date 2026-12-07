@@ -1,0 +1,51 @@
+\documentclass[border=6pt,varwidth]{standalone}
+\usepackage{booktabs,threeparttable,amsmath,amssymb,adjustbox}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\scriptsize\setlength{\tabcolsep}{4pt}\setlength{\parindent}{0pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccc}
+\toprule
+\multicolumn{11}{c}{$y^k_s = a_{d(s)} + m^k\,T_s + l_2 \ln \mathrm{adults}_s + X_s'g + e_s$} \\
+\midrule
+ & Other services & Other services & Trade & Trade & Manufacturing & Manufacturing & Other industry & Other industry & Farm & Farm \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
+\midrule
+Tourism-industry workers per 100 adults & 6.59*** & 6.39*** & 1.74*** & 1.67** & 0.56*** & 0.53*** & 0.86** & 0.86** & -4.98*** & -5.69*** \\
+ & (1.70) & (1.80) & (0.36) & (0.40) & (0.22) & (0.23) & (0.33) & (0.33) & (1.51) & (1.68) \\
+ & [0.008] & [0.006] & [0.009] & [0.010] & [0.003] & [0.001] & [0.018] & [0.023] & [0.009] & [0.004] \\
+Log adults 16+ & 6.52*** & 6.28*** & 2.17*** & 2.14*** & 0.30 & 0.44* & 1.16*** & 1.21** & -4.44* & -4.99* \\
+ & (0.98) & (1.24) & (0.33) & (0.41) & (0.22) & (0.23) & (0.40) & (0.43) & (2.23) & (2.57) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.190] & [0.085] & [0.009] & [0.010] & [0.059] & [0.067] \\
+Log area & -1.38*** & -1.40*** & -0.45*** & -0.49*** & -0.07 & -0.14** & -0.14 & -0.14 & 2.38** & 1.70** \\
+ & (0.21) & (0.30) & (0.09) & (0.13) & (0.07) & (0.05) & (0.17) & (0.20) & (0.94) & (0.79) \\
+ & [0.000] & [0.000] & [0.000] & [0.001] & [0.345] & [0.021] & [0.399] & [0.467] & [0.014] & [0.047] \\
+Log distance to road &  & -0.38** &  & -0.06 &  & 0.08** &  & 0.02 &  & -0.04 \\
+ &  & (0.15) &  & (0.04) &  & (0.04) &  & (0.11) &  & (0.47) \\
+ &  & [0.020] &  & [0.167] &  & [0.028] &  & [0.843] &  & [0.929] \\
+Log distance to Kigali &  & -0.82 &  & -0.23 &  & -0.00 &  & -1.08* &  & -1.36 \\
+ &  & (0.59) &  & (0.20) &  & (0.11) &  & (0.48) &  & (1.52) \\
+ &  & [0.202] &  & [0.273] &  & [0.976] &  & [0.080] &  & [0.390] \\
+Elevation &  & 0.48 &  & 0.22 &  & -0.01 &  & 0.26 &  & 2.66 \\
+ &  & (0.45) &  & (0.20) &  & (0.16) &  & (0.30) &  & (1.94) \\
+ &  & [0.308] &  & [0.313] &  & [0.966] &  & [0.436] &  & [0.198] \\
+Slope &  & -0.16 &  & -0.13 &  & -0.08 &  & 0.14 &  & -2.60** \\
+ &  & (0.37) &  & (0.14) &  & (0.12) &  & (0.24) &  & (0.98) \\
+ &  & [0.661] &  & [0.392] &  & [0.519] &  & [0.588] &  & [0.028] \\
+Rainfall &  & 0.21 &  & 0.10 &  & 0.35 &  & -0.29 &  & 1.11 \\
+ &  & (0.78) &  & (0.22) &  & (0.26) &  & (0.43) &  & (2.15) \\
+ &  & [0.795] &  & [0.655] &  & [0.222] &  & [0.504] &  & [0.608] \\
+\midrule
+Mean of $y$ & 9.38 & 9.38 & 2.69 & 2.69 & 1.59 & 1.59 & 3.26 & 3.26 & 28.02 & 28.02 \\
+Sectors & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 \\
+District clusters & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 \\
+District fixed effects & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} $y^k_s$ = workers in group $k$ per 100 adults; $T_s$ = tourism workers per 100 adults (mean 0.39, s.d.\ 0.43); Census 2022; 381 sectors outside Kigali City. Odd columns: $X$ = log area. Even columns add log distance to the nearest trunk or primary road, log distance to Kigali, mean elevation, mean slope and mean rainfall. All $X$ are standardised. $m^k$ is a within-district correlation, not a causal multiplier. Industry of main work, adults 16+, Census-weighted. Tourism industries: accommodation and food (ISIC I) plus arts and recreation (R). Other services: all other services (G--U), whoever buys them. Trade (wholesale and retail) is part of other services. Other industry: mining, utilities, construction. OLS. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. 
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{document}

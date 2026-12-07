@@ -1,0 +1,513 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{booktabs,threeparttable,amsmath,amssymb}
+\begin{document}
+\begin{table}[p]\centering\footnotesize
+\caption{Services Work and Distance to the Park, Sector Level (D1)}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{$Y_s=\alpha_{p(s)}+\sum_{b}\delta_b\,\mathbf{1}[\text{km}_s\in b]+\lambda_1\ln\text{area}_s+\lambda_2\ln\text{adults}_s+\varepsilon_s$} \\
+\midrule
+ & \multicolumn{3}{c}{$\ln N^{serv}_s$} & \multicolumn{3}{c}{Services share of farm + services (pp)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & 2002 & 2012 & 2022 & 2002 & 2012 & 2022 \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+0--5 km & 0.307*** & 0.240** & 0.057 & 4.069*** & 5.224** & -0.052 \\
+ & (0.102) & (0.097) & (0.111) & (1.191) & (2.084) & (3.476) \\
+ & [0.003] & [0.029] & [0.623] & [0.002] & [0.024] & [0.989] \\
+5--10 km & 0.215 & 0.173** & 0.016 & 2.492 & 2.298 & -0.131 \\
+ & (0.118) & (0.073) & (0.085) & (1.792) & (1.955) & (3.477) \\
+ & [0.104] & [0.036] & [0.859] & [0.260] & [0.279] & [0.969] \\
+10--15 km & -0.066 & 0.033 & -0.098 & -0.054 & 1.906 & 0.365 \\
+ & (0.142) & (0.090) & (0.073) & (1.152) & (1.418) & (2.594) \\
+ & [0.657] & [0.718] & [0.194] & [0.964] & [0.180] & [0.895] \\
+15--20 km & 0.106 & 0.168 & -0.059 & 2.916 & 4.076 & 1.823 \\
+ & (0.138) & (0.102) & (0.092) & (2.268) & (2.267) & (3.381) \\
+ & [0.479] & [0.136] & [0.538] & [0.292] & [0.122] & [0.609] \\
+20--25 km & 0.033 & 0.079 & -0.003 & 1.306 & 3.691 & 0.456 \\
+ & (0.170) & (0.124) & (0.112) & (1.477) & (2.499) & (3.231) \\
+ & [0.860] & [0.530] & [0.975] & [0.453] & [0.182] & [0.894] \\
+25--30 km & 0.112 & -0.030 & -0.027 & 0.979 & -0.363 & 1.206 \\
+ & (0.130) & (0.075) & (0.062) & (1.146) & (1.263) & (2.484) \\
+ & [0.412] & [0.697] & [0.689] & [0.430] & [0.777] & [0.639] \\
+$\ln$ area & -0.492 & -0.572 & -0.449 & -5.924 & -11.668 & -14.716 \\
+ & (0.127) & (0.093) & (0.069) & (1.839) & (2.597) & (2.489) \\
+ &  &  &  &  &  &  \\
+$\ln$ adults 16+ & 1.899 & 1.904 & 1.852 & 14.008 & 18.679 & 22.622 \\
+ & (0.096) & (0.081) & (0.073) & (3.270) & (3.167) & (2.951) \\
+ &  &  &  &  &  &  \\
+\midrule
+Sectors (observations) & 381 & 381 & 381 & 381 & 381 & 381 \\
+Districts (clusters) & 27 & 27 & 27 & 27 & 27 & 27 \\
+Catchment FE & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Census 2002, 2012, 2022; each wave a separate cross-section. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets, shown for the focal terms only; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Unit: sector; all 381 sectors outside Kigali City. $p(s)$: catchment, the nearest park open at the Census: Volcanoes, Akagera or Nyungwe in 2002 and 2012; these plus Gishwati-Mukura (opened 2015) in 2022, when 95 sectors move to its catchment. Distance from the sector centroid to its park's boundary; 30 km and over omitted. $N^{serv}_s$: Census-weighted workers aged 16+ whose main work is in ISIC G--U. Sectors per band (2002/2012/2022): 0--5 km: 38/38/46; 5--10 km: 36/36/48; 10--15 km: 26/26/42; 15--20 km: 26/26/29; 20--25 km: 32/32/31; 25--30 km: 30/30/30.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{Services--Farm Housing Gap by Distance to the Park, Person Level (D2)}
+\begin{threeparttable}
+\begin{tabular}{lccc}
+\toprule
+\multicolumn{4}{c}{$H_i=\alpha_{p(s)}+\beta S_i+\sum_b\delta_b B_{bs}+\sum_b\theta_b\,S_iB_{bs}+X_i'\gamma+\varepsilon_i$} \\
+\midrule
+ & \multicolumn{3}{c}{Housing index $H_i$ (0--100)} \\
+\cmidrule(lr){2-4}
+ & 2002 & 2012 & 2022 \\
+ & (1) & (2) & (3) \\
+\midrule
+Services worker $S_i$ & 17.54*** & 11.76*** & 11.46*** \\
+ & (1.19) & (0.69) & (0.82) \\
+ & [0.000] & [0.000] & [0.000] \\
+$S_i\times$ 0--5 km & -5.79** & -3.66* & -4.63*** \\
+ & (2.31) & (1.85) & (1.48) \\
+ & [0.028] & [0.098] & [0.004] \\
+$S_i\times$ 5--10 km & -2.55 & -1.17 & -3.09* \\
+ & (2.44) & (1.38) & (1.49) \\
+ & [0.337] & [0.417] & [0.055] \\
+$S_i\times$ 10--15 km & -9.04*** & -3.80* & -3.44*** \\
+ & (2.64) & (1.76) & (1.21) \\
+ & [0.009] & [0.074] & [0.008] \\
+$S_i\times$ 15--20 km & -2.84 & -2.66 & -2.92 \\
+ & (2.00) & (2.61) & (1.72) \\
+ & [0.176] & [0.400] & [0.109] \\
+$S_i\times$ 20--25 km & -2.26 & -1.32 & -2.18* \\
+ & (3.00) & (2.24) & (1.21) \\
+ & [0.526] & [0.657] & [0.090] \\
+$S_i\times$ 25--30 km & -3.42* & -2.62 & -1.08 \\
+ & (1.85) & (1.75) & (1.06) \\
+ & [0.075] & [0.167] & [0.325] \\
+0--5 km & -9.52 & -8.29 & -3.04 \\
+ & (2.29) & (3.04) & (2.57) \\
+ &  &  &  \\
+5--10 km & -7.62 & -6.90 & -1.55 \\
+ & (2.14) & (2.21) & (2.09) \\
+ &  &  &  \\
+10--15 km & -3.38 & -3.30 & -1.18 \\
+ & (2.52) & (2.28) & (1.54) \\
+ &  &  &  \\
+15--20 km & -0.96 & -2.45 & -0.47 \\
+ & (2.17) & (2.56) & (2.10) \\
+ &  &  &  \\
+20--25 km & -0.15 & -1.28 & 1.04 \\
+ & (1.98) & (2.44) & (2.13) \\
+ &  &  &  \\
+25--30 km & 2.23 & 0.37 & 2.21 \\
+ & (1.44) & (1.65) & (1.61) \\
+ &  &  &  \\
+\midrule
+Mean $H$, farm workers & 49.2 & 56.1 & 60.0 \\
+Share services & 0.058 & 0.123 & 0.290 \\
+Workers (observations) & 270,879 & 334,327 & 247,296 \\
+Sectors & 381 & 381 & 381 \\
+Districts (clusters) & 27 & 27 & 27 \\
+Catchment FE, $X_i$ & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Census 2002, 2012, 2022; each wave a separate cross-section. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets, shown for the focal terms only; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Unit: Census sample record; residents aged 16--64 in the 381 sectors of the D1 table whose main work is farm (ISIC A) or services (G--U), with a housing index. $H_i$: 100 $\times$ mean of four household indicators (brick, block or stone wall; improved floor; improved water; private toilet). $\theta_b$: services--farm gap in band $b$ minus the gap beyond 30 km. $X_i$: female, urban, age bands (25--29 omitted), education (primary omitted). Unweighted. In 2022 farm work counts only if mainly for the market.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{Services--Farm Housing Gap by Sector Services Share, Person Level (S)}
+\begin{threeparttable}
+\begin{tabular}{lccc}
+\toprule
+\multicolumn{4}{c}{$H_i=\alpha_{d(s)}+\beta S_i+\kappa\,Sh_s+\theta\,S_i\,Sh_s+X_i'\gamma+\varepsilon_i$} \\
+\midrule
+ & \multicolumn{3}{c}{Housing index $H_i$ (0--100)} \\
+\cmidrule(lr){2-4}
+ & 2002 & 2012 & 2022 \\
+ & (1) & (2) & (3) \\
+\midrule
+Services worker $S_i$ & 14.57*** & 10.37*** & 8.96*** \\
+ & (0.63) & (0.51) & (0.43) \\
+ & [0.000] & [0.000] & [0.000] \\
+$S_i\times Sh_s$ (per 10 pp) & -1.02 & -0.64 & 0.35 \\
+ & (0.74) & (0.55) & (0.32) \\
+ & [0.328] & [0.401] & [0.293] \\
+$Sh_s$ (per 10 pp) & 2.68*** & 1.34** & 1.05** \\
+ & (0.61) & (0.47) & (0.44) \\
+ & [0.000] & [0.026] & [0.041] \\
+\midrule
+Mean $H$, farm workers & 49.2 & 56.1 & 60.0 \\
+Share services & 0.058 & 0.123 & 0.290 \\
+$Sh_s$ mean (sd) & 5.5 (8.1) & 11.5 (10.6) & 26.9 (14.6) \\
+$Sh_s$ p10--p90 & 1.6--8.7 & 4.8--20.1 & 13.5--44.7 \\
+Workers (observations) & 270,879 & 334,327 & 247,296 \\
+Sectors & 381 & 381 & 381 \\
+Districts (clusters) & 27 & 27 & 27 \\
+District FE, $X_i$ & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Census 2002, 2012, 2022; each wave a separate cross-section. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets, shown for the focal terms only; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Unit: Census sample record; residents aged 16--64 in the 381 sectors outside Kigali City whose main work is farm or services, with a housing index. $Sh_s$: services workers as a share of farm plus services workers aged 16+ in the sector, centred at the wave's sector mean, in units of 10 percentage points. $\theta$: change in the services--farm housing gap per 10 pp more services work; Lewis predicts $\theta=0$. $H_i$ and $X_i$ as in the D2 table. Unweighted.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{Services--Farm Housing Gap by Sector Services Share, Sector Fixed Effects (S-FE)}
+\begin{threeparttable}
+\begin{tabular}{lccc}
+\toprule
+\multicolumn{4}{c}{$H_i=\alpha_{s}+\beta S_i+\theta\,S_i\,Sh_s+X_i'\gamma+\varepsilon_i$} \\
+\midrule
+ & \multicolumn{3}{c}{Housing index $H_i$ (0--100)} \\
+\cmidrule(lr){2-4}
+ & 2002 & 2012 & 2022 \\
+ & (1) & (2) & (3) \\
+\midrule
+Services worker $S_i$ & 13.55*** & 10.03*** & 8.92*** \\
+ & (0.61) & (0.53) & (0.42) \\
+ & [0.000] & [0.000] & [0.000] \\
+$S_i\times Sh_s$ (per 10 pp) & 0.78 & 0.07 & 0.36 \\
+ & (0.59) & (0.47) & (0.27) \\
+ & [0.261] & [0.896] & [0.224] \\
+\midrule
+Mean $H$, farm workers & 49.2 & 56.1 & 60.0 \\
+Share services & 0.058 & 0.123 & 0.290 \\
+$Sh_s$ mean (sd) & 5.5 (8.1) & 11.5 (10.6) & 26.9 (14.6) \\
+Workers (observations) & 270,879 & 334,327 & 247,296 \\
+Sectors (fixed effects) & 381 & 381 & 381 \\
+Districts (clusters) & 27 & 27 & 27 \\
+Sector FE, $X_i$ & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Census 2002, 2012, 2022; each wave a separate cross-section. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets, shown for the focal terms only; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. As the S table, with sector fixed effects in place of district fixed effects. $Sh_s$ varies only by sector and is absorbed, so $\kappa$ is not identified. $\beta$: services--farm housing gap among workers in the same sector with the same $X_i$, at the wave's mean services share. $\theta$: change in that within-sector gap per 10 pp more services work; Lewis predicts $\theta=0$. Unweighted.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{Coefficients on the Worker Controls $X_i$ (Tables D2, S and S-FE)}
+\begin{threeparttable}
+\begin{tabular}{lccccccccc}
+\toprule
+\multicolumn{10}{c}{Same regressions as Tables D2, S and S-FE; coefficients on $X_i$} \\
+\midrule
+ & \multicolumn{3}{c}{Table D2} & \multicolumn{3}{c}{Table S} & \multicolumn{3}{c}{Table S-FE} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ & 2002 & 2012 & 2022 & 2002 & 2012 & 2022 & 2002 & 2012 & 2022 \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) \\
+\midrule
+Female & 0.99 & 0.52 & 0.50 & 0.97 & 0.54 & 0.40 & 0.85 & 0.48 & 0.40 \\
+ & (0.10) & (0.09) & (0.11) & (0.09) & (0.08) & (0.10) & (0.08) & (0.07) & (0.10) \\
+Urban & 6.48 & 10.47 & 9.02 & 2.25 & 8.86 & 7.81 & 1.07 & 8.89 & 8.32 \\
+ & (1.47) & (0.84) & (0.60) & (1.63) & (0.96) & (0.74) & (1.26) & (0.62) & (0.61) \\
+Age 16-19 & -0.04 & -0.76 & 2.57 & 0.10 & -0.80 & 2.63 & 0.12 & -0.65 & 2.68 \\
+ & (0.17) & (0.29) & (0.41) & (0.21) & (0.28) & (0.37) & (0.19) & (0.25) & (0.38) \\
+Age 20-24 & -0.53 & -1.16 & 0.41 & -0.41 & -1.19 & 0.38 & -0.43 & -1.06 & 0.39 \\
+ & (0.16) & (0.19) & (0.22) & (0.15) & (0.19) & (0.23) & (0.15) & (0.16) & (0.22) \\
+Age 30-34 & 0.66 & 0.91 & 1.94 & 0.80 & 0.93 & 1.89 & 0.73 & 0.95 & 1.93 \\
+ & (0.17) & (0.19) & (0.21) & (0.15) & (0.18) & (0.21) & (0.15) & (0.17) & (0.19) \\
+Age 35-39 & 1.82 & 1.36 & 3.95 & 1.85 & 1.34 & 3.86 & 1.82 & 1.29 & 3.83 \\
+ & (0.22) & (0.23) & (0.23) & (0.20) & (0.22) & (0.22) & (0.18) & (0.20) & (0.20) \\
+Age 40-44 & 2.29 & 1.26 & 4.96 & 2.30 & 1.30 & 4.86 & 2.12 & 1.38 & 4.80 \\
+ & (0.24) & (0.28) & (0.28) & (0.23) & (0.28) & (0.28) & (0.21) & (0.25) & (0.24) \\
+Age 45-49 & 2.59 & 1.70 & 5.50 & 2.65 & 1.81 & 5.27 & 2.40 & 1.77 & 5.29 \\
+ & (0.27) & (0.29) & (0.32) & (0.28) & (0.31) & (0.34) & (0.26) & (0.27) & (0.32) \\
+Age 50-54 & 2.71 & 2.24 & 5.43 & 2.83 & 2.24 & 5.23 & 2.54 & 2.16 & 5.20 \\
+ & (0.26) & (0.26) & (0.38) & (0.29) & (0.27) & (0.36) & (0.24) & (0.24) & (0.32) \\
+Age 55-59 & 2.77 & 2.17 & 5.77 & 2.95 & 2.26 & 5.57 & 2.79 & 2.06 & 5.60 \\
+ & (0.36) & (0.38) & (0.38) & (0.36) & (0.38) & (0.36) & (0.31) & (0.36) & (0.36) \\
+Age 60-64 & 2.79 & 1.89 & 6.44 & 2.82 & 2.12 & 6.22 & 2.66 & 1.88 & 6.20 \\
+ & (0.40) & (0.39) & (0.43) & (0.39) & (0.40) & (0.43) & (0.32) & (0.31) & (0.46) \\
+Education: none & -4.71 & -4.08 & -4.75 & -4.66 & -4.00 & -4.41 & -4.05 & -3.64 & -4.24 \\
+ & (0.33) & (0.32) & (0.35) & (0.30) & (0.23) & (0.27) & (0.20) & (0.15) & (0.22) \\
+Education: secondary & 9.92 & 7.47 & 7.14 & 9.55 & 7.26 & 7.10 & 9.68 & 7.31 & 7.07 \\
+ & (0.61) & (0.31) & (0.28) & (0.62) & (0.31) & (0.28) & (0.59) & (0.31) & (0.27) \\
+Education: tertiary & 8.15 & 14.26 & 15.03 & 7.74 & 14.44 & 14.56 & 8.11 & 14.25 & 14.37 \\
+ & (0.57) & (0.76) & (0.70) & (0.62) & (0.72) & (0.71) & (0.47) & (0.70) & (0.68) \\
+Education: not stated & -1.03 & 1.69 &  & -1.30 & 1.43 &  & -0.57 & 1.21 &  \\
+ & (0.53) & (0.40) &  & (0.43) & (0.39) &  & (0.47) & (0.34) &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Omitted categories: male, rural, age 25--29, primary education. Standard errors clustered by district in parentheses; no bootstrap p-values for controls. Blank: no variation in that sample.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\begin{table}[p]\centering\footnotesize
+\caption{Who Fills Near-Park Services Work: Natives and Migrants, Sector Level, 2012 (D1-M)}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{$Y_s=\alpha_{p(s)}+\sum_{b}\delta_b\,\mathbf{1}[\text{km}_s\in b]+\lambda_1\ln\text{area}_s+\lambda_2\ln\text{adults}_s+\varepsilon_s$} \\
+\midrule
+ & \multicolumn{4}{c}{Services workers per 100 adults} & & \\
+\cmidrule(lr){2-5}
+ & All & Natives & Lifetime & Recent & \shortstack{Recent in-migrants\\(any activity)} & \shortstack{Native services\\share (pp)} \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+0--5 km & 2.41** & 1.45** & 0.58* & 0.38 & 0.09 & 5.18** \\
+ & (0.96) & (0.49) & (0.29) & (0.33) & (1.38) & (1.93) \\
+ & [0.024] & [0.015] & [0.058] & [0.271] & [0.951] & [0.016] \\
+5--10 km & 1.13 & 1.23*** & 0.10 & -0.21 & -0.05 & 2.65 \\
+ & (1.00) & (0.33) & (0.36) & (0.44) & (1.36) & (1.56) \\
+ & [0.303] & [0.005] & [0.781] & [0.655] & [0.974] & [0.136] \\
+10--15 km & 0.62 & 0.50 & 0.23 & -0.12 & 0.90 & 2.15* \\
+ & (0.75) & (0.40) & (0.26) & (0.29) & (1.36) & (1.15) \\
+ & [0.406] & [0.246] & [0.401] & [0.681] & [0.571] & [0.069] \\
+15--20 km & 1.44 & 0.70 & 0.44 & 0.30 & 1.08 & 3.09* \\
+ & (1.06) & (0.45) & (0.30) & (0.44) & (1.08) & (1.55) \\
+ & [0.218] & [0.160] & [0.189] & [0.520] & [0.339] & [0.079] \\
+20--25 km & 1.18 & 0.10 & 0.74 & 0.34 & 1.13 & 3.50 \\
+ & (1.07) & (0.50) & (0.43) & (0.37) & (1.19) & (2.32) \\
+ & [0.292] & [0.840] & [0.127] & [0.395] & [0.384] & [0.181] \\
+25--30 km & -0.35 & -0.06 & -0.03 & -0.26 & 1.35 & 0.21 \\
+ & (0.73) & (0.48) & (0.22) & (0.26) & (1.71) & (1.13) \\
+ & [0.646] & [0.906] & [0.881] & [0.344] & [0.587] & [0.851] \\
+$\ln$ area & -6.24 & -3.42 & -1.22 & -1.60 & 0.80 & -9.59 \\
+ & (1.21) & (0.34) & (0.48) & (0.53) & (1.83) & (2.20) \\
+$\ln$ adults 16+ & 9.72 & 3.59 & 2.76 & 3.37 & 9.37 & 14.73 \\
+ & (1.28) & (0.50) & (0.51) & (0.49) & (1.41) & (2.95) \\
+\midrule
+Mean $Y$ & 7.29 & 5.08 & 1.04 & 1.16 & 6.37 & 10.24 \\
+Sectors (observations) & 381 & 381 & 381 & 381 & 381 & 381 \\
+Districts (clusters) & 27 & 27 & 27 & 27 & 27 & 27 \\
+Catchment FE & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Census 2002, 2012, 2022; each wave a separate cross-section. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets, shown for the focal terms only; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Unit: sector; all 381 sectors outside Kigali City; catchment and distance as in Table D1 (parks open at the Census). Outcomes are Census-weighted counts per 100 adults aged 16+ in the sector: services workers (ISIC G--U) in total and by migrant status (columns 2--4 sum to column 1 less workers of unknown status), all recent in-migrants (column 5), and the services share of native farm plus services workers (column 6). Migrant status (2012 and 2022; adults 16+): recent = moved in from another district or from abroad within the last five years (moves within a district are missed); lifetime = not recent, born in another district or abroad; native = not recent, born in the current district. 
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{Who Fills Near-Park Services Work: Natives and Migrants, Sector Level, 2022 (D1-M)}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{$Y_s=\alpha_{p(s)}+\sum_{b}\delta_b\,\mathbf{1}[\text{km}_s\in b]+\lambda_1\ln\text{area}_s+\lambda_2\ln\text{adults}_s+\varepsilon_s$} \\
+\midrule
+ & \multicolumn{4}{c}{Services workers per 100 adults} & & \\
+\cmidrule(lr){2-5}
+ & All & Natives & Lifetime & Recent & \shortstack{Recent in-migrants\\(any activity)} & \shortstack{Native services\\share (pp)} \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+0--5 km & 0.88 & 1.24** & 0.03 & -0.38 & -1.69 & 1.07 \\
+ & (1.32) & (0.58) & (0.37) & (0.54) & (1.52) & (2.99) \\
+ & [0.522] & [0.045] & [0.943] & [0.489] & [0.298] & [0.728] \\
+5--10 km & -0.24 & 0.95** & -0.34 & -0.85 & -2.05 & 1.15 \\
+ & (1.19) & (0.41) & (0.42) & (0.57) & (1.49) & (2.96) \\
+ & [0.850] & [0.036] & [0.470] & [0.158] & [0.190] & [0.712] \\
+10--15 km & -0.91 & -0.06 & -0.03 & -0.82* & -2.10* & 1.25 \\
+ & (0.85) & (0.37) & (0.31) & (0.41) & (1.18) & (2.28) \\
+ & [0.296] & [0.881] & [0.913] & [0.059] & [0.088] & [0.588] \\
+15--20 km & -0.45 & -0.20 & 0.21 & -0.46 & -0.91 & 2.99 \\
+ & (1.21) & (0.47) & (0.48) & (0.54) & (1.40) & (3.04) \\
+ & [0.719] & [0.683] & [0.709] & [0.402] & [0.527] & [0.358] \\
+20--25 km & 0.26 & 0.13 & 0.39 & -0.26 & -0.71 & 1.48 \\
+ & (1.20) & (0.62) & (0.42) & (0.37) & (1.07) & (2.94) \\
+ & [0.840] & [0.834] & [0.382] & [0.501] & [0.521] & [0.639] \\
+25--30 km & -0.06 & -0.24 & 0.26 & -0.08 & 0.07 & 1.71 \\
+ & (0.69) & (0.34) & (0.32) & (0.35) & (0.96) & (2.17) \\
+ & [0.937] & [0.494] & [0.439] & [0.823] & [0.951] & [0.446] \\
+$\ln$ area & -6.14 & -2.81 & -1.42 & -1.90 & -2.05 & -11.95 \\
+ & (1.15) & (0.27) & (0.52) & (0.54) & (1.34) & (2.30) \\
+$\ln$ adults 16+ & 11.16 & 2.76 & 3.88 & 4.52 & 11.98 & 17.05 \\
+ & (1.28) & (0.39) & (0.52) & (0.71) & (1.49) & (2.63) \\
+\midrule
+Mean $Y$ & 9.78 & 6.56 & 1.60 & 1.62 & 6.43 & 24.51 \\
+Sectors (observations) & 381 & 381 & 381 & 381 & 381 & 381 \\
+Districts (clusters) & 27 & 27 & 27 & 27 & 27 & 27 \\
+Catchment FE & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Census 2002, 2012, 2022; each wave a separate cross-section. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets, shown for the focal terms only; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Unit: sector; all 381 sectors outside Kigali City; catchment and distance as in Table D1 (parks open at the Census). Outcomes are Census-weighted counts per 100 adults aged 16+ in the sector: services workers (ISIC G--U) in total and by migrant status (columns 2--4 sum to column 1 less workers of unknown status), all recent in-migrants (column 5), and the services share of native farm plus services workers (column 6). Migrant status (2012 and 2022; adults 16+): recent = moved in from another district or from abroad within the last five years (moves within a district are missed); lifetime = not recent, born in another district or abroad; native = not recent, born in the current district. 
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{Services--Farm Housing Gap by Distance to the Park, by Migrant Status (D2-M)}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{$H_i=\alpha_{p(s)}+\beta S_i+\sum_b\delta_b B_{bs}+\sum_b\theta_b\,S_iB_{bs}+X_i'\gamma+\varepsilon_i$, within each migrant group} \\
+\midrule
+ & \multicolumn{2}{c}{Natives} & \multicolumn{2}{c}{Lifetime migrants} & \multicolumn{2}{c}{Recent migrants} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & 2012 & 2022 & 2012 & 2022 & 2012 & 2022 \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+Services worker $S_i$ & 10.18*** & 9.74*** & 11.96*** & 10.82*** & 16.98*** & 16.66*** \\
+ & (0.67) & (0.77) & (0.95) & (0.97) & (1.10) & (1.07) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+$S_i\times$ 0--5 km & -2.43 & -3.41** & -4.89** & -4.81** & -10.32** & -7.26** \\
+ & (1.67) & (1.36) & (2.09) & (1.98) & (3.75) & (2.49) \\
+ & [0.219] & [0.016] & [0.041] & [0.029] & [0.014] & [0.026] \\
+$S_i\times$ 5--10 km & -0.83 & -2.69* & -1.55 & -3.34* & 0.21 & -3.10 \\
+ & (1.16) & (1.32) & (2.18) & (1.55) & (2.32) & (1.70) \\
+ & [0.479] & [0.069] & [0.491] & [0.062] & [0.918] & [0.108] \\
+$S_i\times$ 10--15 km & -3.72* & -2.56** & -3.88 & -3.38** & -0.95 & -4.06 \\
+ & (1.83) & (1.16) & (3.18) & (1.40) & (1.90) & (2.54) \\
+ & [0.092] & [0.046] & [0.269] & [0.021] & [0.636] & [0.175] \\
+$S_i\times$ 15--20 km & -2.83 & -1.86 & -2.98 & -3.84 & -0.29 & -3.45 \\
+ & (2.15) & (1.72) & (3.01) & (2.23) & (4.14) & (2.23) \\
+ & [0.254] & [0.305] & [0.399] & [0.156] & [0.950] & [0.112] \\
+$S_i\times$ 20--25 km & -1.67 & -1.33 & -0.06 & -1.57 & -0.47 & -3.74 \\
+ & (1.79) & (1.23) & (3.23) & (1.51) & (3.29) & (2.26) \\
+ & [0.422] & [0.294] & [0.987] & [0.333] & [0.914] & [0.224] \\
+$S_i\times$ 25--30 km & -1.81 & -0.53 & -3.75 & -1.26 & -1.99 & -1.01 \\
+ & (1.66) & (1.08) & (2.63) & (1.62) & (2.73) & (1.59) \\
+ & [0.319] & [0.638] & [0.375] & [0.500] & [0.588] & [0.556] \\
+0--5 km & -11.56 & -4.91 & 1.25 & 1.99 & 0.01 & 0.56 \\
+ & (2.85) & (2.81) & (2.39) & (1.67) & (1.67) & (1.87) \\
+5--10 km & -7.70 & -2.18 & -4.29 & 0.08 & -7.09 & -1.82 \\
+ & (2.36) & (2.29) & (1.59) & (1.85) & (2.85) & (1.95) \\
+10--15 km & -4.75 & -2.05 & 0.70 & 0.30 & -3.91 & -0.80 \\
+ & (2.47) & (1.64) & (2.90) & (2.41) & (2.83) & (2.80) \\
+15--20 km & -2.75 & -1.12 & -1.38 & 1.48 & -4.30 & -0.97 \\
+ & (2.55) & (2.25) & (3.12) & (2.59) & (3.50) & (2.49) \\
+20--25 km & -1.25 & 0.62 & -2.65 & 1.21 & -3.68 & 1.20 \\
+ & (2.35) & (2.06) & (3.20) & (2.30) & (2.70) & (2.50) \\
+25--30 km & -0.38 & 2.04 & 1.86 & 1.67 & -0.74 & 1.25 \\
+ & (1.52) & (1.64) & (2.02) & (1.68) & (1.96) & (2.05) \\
+\midrule
+Mean $H$, farm workers & 55.9 & 59.2 & 57.1 & 63.0 & 56.4 & 61.6 \\
+Share services & 0.101 & 0.244 & 0.161 & 0.321 & 0.281 & 0.561 \\
+Services / farm workers at 0--5 km & 2,219 / 24,515 & 4,812 / 20,196 & 404 / 3,532 & 883 / 3,695 & 344 / 2,333 & 625 / 1,429 \\
+Workers (observations) & 266,128 & 179,324 & 41,284 & 42,716 & 26,915 & 25,256 \\
+Sectors & 381 & 381 & 381 & 379 & 380 & 381 \\
+Districts (clusters) & 27 & 27 & 27 & 27 & 27 & 27 \\
+Catchment FE, $X_i$ & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Census 2002, 2012, 2022; each wave a separate cross-section. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets, shown for the focal terms only; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Table D2 run separately for each migrant group. $\theta_b$: services--farm housing gap in band $b$ minus the gap beyond 30 km, within the group. Controls $X_i$ in the appendix table. Migrant status (2012 and 2022; adults 16+): recent = moved in from another district or from abroad within the last five years (moves within a district are missed); lifetime = not recent, born in another district or abroad; native = not recent, born in the current district. Unweighted.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{Coefficients on the Worker Controls $X_i$ (Table D2-M)}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{Same regressions as Table D2-M} \\
+\midrule
+ & \multicolumn{2}{c}{Natives} & \multicolumn{2}{c}{Lifetime migrants} & \multicolumn{2}{c}{Recent migrants} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & 2012 & 2022 & 2012 & 2022 & 2012 & 2022 \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+Female & 0.55 & 0.20 & -0.04 & 0.30 & 0.46 & 1.04 \\
+ & (0.09) & (0.12) & (0.24) & (0.22) & (0.28) & (0.35) \\
+Urban & 9.67 & 8.41 & 10.74 & 8.27 & 8.32 & 7.77 \\
+ & (0.93) & (0.78) & (0.78) & (0.62) & (0.94) & (0.59) \\
+Age 16-19 & -1.33 & 1.45 & -1.78 & 1.29 & 4.04 & 8.89 \\
+ & (0.29) & (0.45) & (0.71) & (0.81) & (0.72) & (0.64) \\
+Age 20-24 & -1.41 & 0.02 & -0.94 & 0.57 & 1.20 & 2.49 \\
+ & (0.21) & (0.20) & (0.31) & (0.57) & (0.34) & (0.48) \\
+Age 30-34 & 0.75 & 1.91 & 1.15 & 2.74 & 1.08 & 1.32 \\
+ & (0.19) & (0.23) & (0.62) & (0.39) & (0.38) & (0.38) \\
+Age 35-39 & 1.02 & 3.84 & 1.65 & 5.27 & 1.68 & 2.20 \\
+ & (0.30) & (0.24) & (0.35) & (0.47) & (0.50) & (0.69) \\
+Age 40-44 & 0.79 & 4.83 & 1.70 & 5.97 & 0.99 & 3.59 \\
+ & (0.37) & (0.35) & (0.52) & (0.45) & (0.57) & (0.74) \\
+Age 45-49 & 1.02 & 5.26 & 2.08 & 6.81 & 3.17 & 3.17 \\
+ & (0.43) & (0.40) & (0.38) & (0.36) & (0.62) & (0.73) \\
+Age 50-54 & 1.68 & 4.96 & 2.43 & 7.20 & 1.49 & 2.90 \\
+ & (0.39) & (0.47) & (0.46) & (0.55) & (0.95) & (0.90) \\
+Age 55-59 & 1.57 & 5.33 & 2.32 & 7.03 & 2.26 & 4.94 \\
+ & (0.51) & (0.51) & (0.51) & (0.58) & (0.75) & (1.34) \\
+Age 60-64 & 1.21 & 5.80 & 2.50 & 8.52 & 1.23 & 3.60 \\
+ & (0.55) & (0.51) & (0.86) & (0.80) & (0.91) & (1.79) \\
+Education: none & -4.23 & -4.87 & -3.78 & -5.22 & -3.48 & -2.70 \\
+ & (0.32) & (0.38) & (0.54) & (0.49) & (0.56) & (0.79) \\
+Education: secondary & 7.18 & 7.31 & 8.23 & 8.83 & 5.57 & 4.03 \\
+ & (0.33) & (0.32) & (0.68) & (0.51) & (0.73) & (0.40) \\
+Education: tertiary & 15.10 & 16.08 & 14.17 & 15.73 & 9.62 & 10.60 \\
+ & (0.57) & (0.70) & (1.19) & (0.90) & (0.79) & (0.75) \\
+Education: not stated & 1.09 &  & 2.73 &  & 4.21 &  \\
+ & (0.48) &  & (1.45) &  & (1.42) &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Omitted categories: male, rural, age 25--29, primary education. Standard errors clustered by district in parentheses. Blank: no variation in that sample.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{Robustness: Sector Population Added (Tables D2 and S with $\ln$ adults$_s$)}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{Tables D2 and S, each with $\lambda\ln\text{adults}_s$ added} \\
+\midrule
+ & \multicolumn{3}{c}{Table D2 + $\ln$ adults$_s$} & \multicolumn{3}{c}{Table S + $\ln$ adults$_s$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & 2002 & 2012 & 2022 & 2002 & 2012 & 2022 \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+Services worker $S_i$ & 17.08*** & 11.61*** & 11.29*** & 14.57*** & 10.37*** & 8.98*** \\
+ & (1.15) & (0.75) & (0.82) & (0.62) & (0.51) & (0.43) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+$S_i\times$ 0--5 km & -5.74** & -3.59* & -4.36*** &  &  &  \\
+ & (2.24) & (1.80) & (1.48) &  &  &  \\
+ & [0.024] & [0.096] & [0.007] &  &  &  \\
+$S_i\times$ 5--10 km & -2.68 & -1.64 & -3.25** &  &  &  \\
+ & (2.41) & (1.26) & (1.37) &  &  &  \\
+ & [0.320] & [0.218] & [0.032] &  &  &  \\
+$S_i\times$ 10--15 km & -8.28** & -3.49* & -3.34** &  &  &  \\
+ & (2.60) & (1.74) & (1.27) &  &  &  \\
+ & [0.014] & [0.095] & [0.012] &  &  &  \\
+$S_i\times$ 15--20 km & -4.77* & -2.73 & -3.09 &  &  &  \\
+ & (2.31) & (2.64) & (1.80) &  &  &  \\
+ & [0.065] & [0.391] & [0.110] &  &  &  \\
+$S_i\times$ 20--25 km & -1.67 & -2.22 & -2.12 &  &  &  \\
+ & (3.00) & (2.79) & (1.22) &  &  &  \\
+ & [0.629] & [0.635] & [0.101] &  &  &  \\
+$S_i\times$ 25--30 km & -2.82 & -2.52 & -0.94 &  &  &  \\
+ & (1.87) & (1.70) & (1.06) &  &  &  \\
+ & [0.148] & [0.171] & [0.393] &  &  &  \\
+$S_i\times Sh_s$ (per 10 pp) &  &  &  & -1.01 & -0.61 & 0.35 \\
+ &  &  &  & (0.74) & (0.54) & (0.32) \\
+ &  &  &  & [0.335] & [0.424] & [0.284] \\
+$Sh_s$ (per 10 pp) &  &  &  & 2.63*** & 1.23* & 0.89 \\
+ &  &  &  & (0.71) & (0.55) & (0.53) \\
+ &  &  &  & [0.002] & [0.054] & [0.130] \\
+$\ln$ adults$_s$ & 6.28 & 6.64 & 3.09 & 0.38 & 0.88 & 1.40 \\
+ & (1.96) & (1.72) & (1.43) & (2.19) & (2.05) & (1.81) \\
+ &  &  &  & [0.871] & [0.679] & [0.470] \\
+0--5 km & -8.88 & -8.52 & -3.47 &  &  &  \\
+ & (2.35) & (3.01) & (2.56) &  &  &  \\
+5--10 km & -7.34 & -6.96 & -1.72 &  &  &  \\
+ & (1.96) & (1.98) & (2.10) &  &  &  \\
+10--15 km & -3.11 & -3.14 & -1.24 &  &  &  \\
+ & (2.48) & (2.33) & (1.66) &  &  &  \\
+15--20 km & -0.42 & -2.10 & -0.50 &  &  &  \\
+ & (1.95) & (2.49) & (2.14) &  &  &  \\
+20--25 km & 0.17 & -1.69 & 0.86 &  &  &  \\
+ & (1.89) & (2.26) & (2.03) &  &  &  \\
+25--30 km & 2.62 & 0.30 & 2.27 &  &  &  \\
+ & (1.38) & (1.55) & (1.59) &  &  &  \\
+\midrule
+Workers (observations) & 270,879 & 334,327 & 247,296 & 270,879 & 334,327 & 247,296 \\
+Sectors & 381 & 381 & 381 & 381 & 381 & 381 \\
+Districts (clusters) & 27 & 27 & 27 & 27 & 27 & 27 \\
+Fixed effects & Catchment & Catchment & Catchment & District & District & District \\
+$X_i$ & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Census 2002, 2012, 2022; each wave a separate cross-section. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets, shown for the focal terms only; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. $\ln$ adults$_s$: log of Census-weighted adults aged 16+ in the sector. Population near the parks is itself an outcome of demand (in-migration), so this is a robustness check, not the main specification. All other terms as in Tables D2 and S. Unweighted.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\end{document}

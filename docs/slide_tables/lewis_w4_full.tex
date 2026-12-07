@@ -1,0 +1,48 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{booktabs,threeparttable,amsmath,amssymb}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{lcccccccc}
+\toprule
+\multicolumn{9}{c}{$Y_j=\alpha_{g(j)}+\beta_I\,\text{IND}_j+\beta_S\,\text{SERV}_j+X_i'\kappa+\varepsilon_j,\quad \ln E_j=\ln w_j+\ln d_j+\ln m_j+\ln 4.33$} \\
+\midrule
+ & \multicolumn{4}{c}{EICV5 (2016/17)} & \multicolumn{4}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & $\ln E_j$ & $\ln w_j$ & $\ln d_j$ & $\ln m_j$ & $\ln E_j$ & $\ln w_j$ & $\ln d_j$ & $\ln m_j$ \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+\midrule
+Industry and construction & 0.236*** & 0.536*** & 0.220*** & -0.520*** & 0.300*** & 0.522*** & 0.226*** & -0.448*** \\
+ & (0.026) & (0.011) & (0.009) & (0.021) & (0.027) & (0.013) & (0.009) & (0.022) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Services & 0.792*** & 0.224*** & 0.498*** & 0.069*** & 0.617*** & 0.194*** & 0.501*** & -0.079*** \\
+ & (0.027) & (0.015) & (0.011) & (0.022) & (0.027) & (0.016) & (0.011) & (0.023) \\
+ & [0.000] & [0.000] & [0.000] & [0.001] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Female & -0.291 & -0.142 & -0.061 & -0.088 & -0.285 & -0.164 & -0.063 & -0.057 \\
+ & (0.016) & (0.008) & (0.007) & (0.013) & (0.017) & (0.009) & (0.007) & (0.014) \\
+Age 16-19 & -0.628 & -0.414 & 0.051 & -0.265 & -0.778 & -0.481 & 0.023 & -0.320 \\
+ & (0.037) & (0.020) & (0.014) & (0.028) & (0.037) & (0.021) & (0.014) & (0.027) \\
+Age 20-24 & -0.205 & -0.164 & 0.051 & -0.093 & -0.265 & -0.161 & 0.030 & -0.134 \\
+ & (0.030) & (0.013) & (0.011) & (0.022) & (0.028) & (0.015) & (0.011) & (0.021) \\
+Age 30-39 & 0.164 & 0.087 & 0.009 & 0.068 & 0.124 & 0.056 & 0.006 & 0.062 \\
+ & (0.026) & (0.011) & (0.010) & (0.019) & (0.025) & (0.012) & (0.010) & (0.019) \\
+Age 40-49 & 0.136 & 0.074 & 0.016 & 0.046 & 0.112 & 0.052 & 0.001 & 0.060 \\
+ & (0.028) & (0.012) & (0.011) & (0.021) & (0.029) & (0.014) & (0.012) & (0.023) \\
+Age 50-64 & 0.127 & 0.108 & 0.024 & -0.005 & 0.095 & 0.093 & 0.002 & 0.000 \\
+ & (0.030) & (0.013) & (0.012) & (0.024) & (0.030) & (0.015) & (0.013) & (0.023) \\
+Years of schooling & 0.068 & 0.062 & 0.005 & 0.001 & 0.071 & 0.067 & 0.005 & -0.001 \\
+ & (0.003) & (0.002) & (0.001) & (0.002) & (0.004) & (0.002) & (0.001) & (0.002) \\
+Urban & 0.418 & 0.141 & 0.051 & 0.226 & 0.385 & 0.132 & 0.062 & 0.191 \\
+ & (0.049) & (0.022) & (0.015) & (0.038) & (0.041) & (0.023) & (0.014) & (0.028) \\
+\midrule
+Mean of $Y$, agricultural wage jobs & 10.70 & 6.54 & 1.06 & 1.63 & 10.71 & 6.49 & 1.03 & 1.72 \\
+Wage jobs (observations) & 20,072 & 20,072 & 20,072 & 20,072 & 19,424 & 19,424 & 19,424 & 19,424 \\
+Clusters & 1,080 & 1,080 & 1,080 & 1,080 & 1,080 & 1,080 & 1,080 & 1,080 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} OLS, unweighted. Standard errors clustered by EICV sampling cluster (village) in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 999 draws) in brackets for the focal terms; stars use those p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Wage jobs of persons aged 16--64 in households outside Kigali City; agricultural wage jobs omitted. Annual earnings of the job $E_j=w_j\times d_j\times4.33\times m_j$: $w_j$ net cash wage per day, $d_j$ days worked per week (last 7 days, or the round $\times$ sector median if the job was not worked that week), $m_j$ months worked in the last 12 (0 months set to 0.5). In logs the identity is exact, so within a panel the sector coefficients in the $w$, $d$ and $m$ columns sum to the $E$ column. $X_i$: female, age bands (25--29 omitted), years of schooling, urban.
+\end{tablenotes}
+\end{threeparttable}
+\end{document}

@@ -1,0 +1,14 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,caption,helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{empty}
+\begin{document}
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{F13_value_check_plot.pdf}
+\caption{Self-reported harvest value vs quantity at district median prices, large crops, all farm households}
+\begin{minipage}{\textwidth}\footnotesize\textit{Notes:} All farm households outside Kigali City with a positive large-crop harvest (cereals, pulses, Irish potato, coffee and other crops in EICV module s7d). y: household's own reported value of the entire harvest, summed over large crops. x: kg harvested x the median sale price per kg of that crop among sellers in the household's district (the crop's national median where the district has fewer than 10 sellers), summed over large crops. Ratio = y / x. Small crops (banana, cassava, sweet potato, vegetables) have no quantity-price check. Data: EICV, NISR. Script: micro-analysis/lewis\_subsistence\_figures.py (F13\_value\_check).\end{minipage}
+\end{figure}
+\end{document}

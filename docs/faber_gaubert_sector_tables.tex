@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{booktabs,threeparttable,amsmath,amssymb,adjustbox}
+\usepackage[skip=8pt]{caption}
+\begin{document}
+\begin{table}[p]\centering\footnotesize
+\caption{FG1. Workers per 100 adults by distance to the nearest park, Census 2002}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{$y^k_s = a_{p(s)} + \sum_b d^k_b\,\mathbf{1}[\mathrm{km}_s \in b] + l_1 \ln \mathrm{area}_s + l_2 \ln \mathrm{adults}_s + e_s$} \\
+\midrule
+ & Tourism industries & Other services & Trade & Manufacturing & Other industry & Farm \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+0--5 km & 0.063*** & 1.397*** & 0.704*** & 0.714** & 0.085 & -9.523*** \\
+ & (0.019) & (0.481) & (0.170) & (0.279) & (0.079) & (1.932) \\
+ & [0.002] & [0.003] & [0.000] & [0.022] & [0.272] & [0.001] \\
+5--10 km & 0.025 & 0.949 & 0.475 & 0.266 & -0.041 & -8.152*** \\
+ & (0.038) & (0.797) & (0.348) & (0.151) & (0.133) & (1.639) \\
+ & [0.586] & [0.330] & [0.296] & [0.157] & [0.787] & [0.001] \\
+10--15 km & -0.009 & -0.140 & 0.173 & 0.064 & -0.153 & -2.744 \\
+ & (0.016) & (0.592) & (0.269) & (0.165) & (0.095) & (2.379) \\
+ & [0.570] & [0.818] & [0.597] & [0.737] & [0.121] & [0.299] \\
+15--20 km & 0.008 & 0.871 & 0.435 & 0.055 & 0.008 & -4.019 \\
+ & (0.020) & (0.694) & (0.252) & (0.146) & (0.092) & (2.741) \\
+ & [0.701] & [0.267] & [0.145] & [0.719] & [0.931] & [0.207] \\
+20--25 km & 0.001 & 0.467 & 0.227 & -0.061 & -0.037 & -6.385** \\
+ & (0.016) & (0.757) & (0.260) & (0.108) & (0.140) & (2.741) \\
+ & [0.953] & [0.632] & [0.466] & [0.580] & [0.798] & [0.027] \\
+25--30 km & 0.018 & 0.615 & 0.211 & -0.020 & 0.164* & -2.592 \\
+ & (0.030) & (0.608) & (0.205) & (0.130) & (0.092) & (1.978) \\
+ & [0.576] & [0.359] & [0.343] & [0.882] & [0.093] & [0.252] \\
+Log area & -0.080** & -2.422*** & -0.822*** & -0.368*** & -0.269*** & 8.223** \\
+ & (0.029) & (0.704) & (0.212) & (0.087) & (0.101) & (2.884) \\
+ & [0.020] & [0.002] & [0.003] & [0.000] & [0.002] & [0.017] \\
+Log adults 16+ & 0.173*** & 5.224*** & 1.715*** & 0.179 & 0.502*** & -21.184*** \\
+ & (0.046) & (0.936) & (0.401) & (0.177) & (0.113) & (2.993) \\
+ & [0.001] & [0.000] & [0.000] & [0.333] & [0.000] & [0.000] \\
+\midrule
+Mean of $y$ & 0.05 & 3.56 & 0.97 & 0.82 & 0.58 & 72.42 \\
+Mean of $y$, 30 km and over & 0.05 & 3.37 & 0.85 & 0.70 & 0.58 & 74.71 \\
+Share of sectors with $y=0$ & 0.72 & 0.00 & 0.02 & 0.06 & 0.02 & 0.00 \\
+Sectors & 381 & 381 & 381 & 381 & 381 & 381 \\
+District clusters & 27 & 27 & 27 & 27 & 27 & 27 \\
+Catchment fixed effects & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} $y^k_s$ = workers in group $k$ per 100 adults aged 16 and over in sector $s$, Census 2002; one regression per column. 381 sectors outside Kigali City. Sectors per band: 0--5 km 38, 5--10 km 36, 10--15 km 26, 15--20 km 26, 20--25 km 32, 25--30 km 30. Industry of main work, adults 16+, Census-weighted. Tourism industries: accommodation and food (ISIC I) plus arts and recreation (R). Other services: all other services (G--U), whoever buys them. Trade (wholesale and retail) is part of other services. Other industry: mining, utilities, construction. Each sector belongs to the catchment of the national park nearest its centroid among the parks open at the time; bands are distance from the centroid to that park's boundary, 30 km and over omitted. OLS. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. 
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{FG1. Workers per 100 adults by distance to the nearest park, Census 2012}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{$y^k_s = a_{p(s)} + \sum_b d^k_b\,\mathbf{1}[\mathrm{km}_s \in b] + l_1 \ln \mathrm{area}_s + l_2 \ln \mathrm{adults}_s + e_s$} \\
+\midrule
+ & Tourism industries & Other services & Trade & Manufacturing & Other industry & Farm \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+0--5 km & 0.172 & 2.241** & 1.313*** & 0.998** & -0.531* & -6.063* \\
+ & (0.097) & (0.895) & (0.341) & (0.408) & (0.269) & (3.523) \\
+ & [0.104] & [0.026] & [0.006] & [0.041] & [0.065] & [0.083] \\
+5--10 km & 0.082 & 1.044 & 0.852** & -0.014 & -0.171 & -5.670** \\
+ & (0.075) & (0.954) & (0.318) & (0.180) & (0.424) & (2.671) \\
+ & [0.299] & [0.318] & [0.035] & [0.940] & [0.703] & [0.040] \\
+10--15 km & 0.071 & 0.545 & 0.756** & 0.093 & -0.598* & -5.228** \\
+ & (0.066) & (0.717) & (0.377) & (0.249) & (0.302) & (2.377) \\
+ & [0.304] & [0.437] & [0.044] & [0.733] & [0.056] & [0.041] \\
+15--20 km & 0.015 & 1.427 & 0.921** & 0.085 & -0.407 & -9.385** \\
+ & (0.059) & (1.039) & (0.441) & (0.212) & (0.287) & (3.196) \\
+ & [0.803] & [0.216] & [0.039] & [0.697] & [0.173] & [0.014] \\
+20--25 km & 0.071 & 1.112 & 0.483 & 0.085 & -0.553** & -4.984 \\
+ & (0.103) & (1.008) & (0.329) & (0.204) & (0.266) & (3.343) \\
+ & [0.560] & [0.292] & [0.177] & [0.765] & [0.046] & [0.172] \\
+25--30 km & -0.033 & -0.318 & -0.234 & -0.097 & -0.624** & -1.501 \\
+ & (0.046) & (0.726) & (0.186) & (0.147) & (0.251) & (1.729) \\
+ & [0.470] & [0.674] & [0.221] & [0.516] & [0.016] & [0.415] \\
+Log area & -0.343*** & -5.897*** & -2.128*** & -0.454** & -0.504** & 8.121*** \\
+ & (0.094) & (1.124) & (0.331) & (0.191) & (0.262) & (2.728) \\
+ & [0.000] & [0.000] & [0.000] & [0.022] & [0.050] & [0.004] \\
+Log adults 16+ & 0.449*** & 9.268*** & 3.392*** & 0.770** & 1.375*** & -16.894*** \\
+ & (0.097) & (1.209) & (0.497) & (0.256) & (0.250) & (3.224) \\
+ & [0.000] & [0.000] & [0.000] & [0.013] & [0.000] & [0.000] \\
+\midrule
+Mean of $y$ & 0.45 & 6.84 & 2.11 & 1.59 & 2.21 & 61.14 \\
+Mean of $y$, 30 km and over & 0.42 & 6.44 & 1.82 & 1.45 & 2.43 & 63.90 \\
+Share of sectors with $y=0$ & 0.04 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+Sectors & 381 & 381 & 381 & 381 & 381 & 381 \\
+District clusters & 27 & 27 & 27 & 27 & 27 & 27 \\
+Catchment fixed effects & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} $y^k_s$ = workers in group $k$ per 100 adults aged 16 and over in sector $s$, Census 2012; one regression per column. 381 sectors outside Kigali City. Sectors per band: 0--5 km 38, 5--10 km 36, 10--15 km 26, 15--20 km 26, 20--25 km 32, 25--30 km 30. Industry of main work, adults 16+, Census-weighted. Tourism industries: accommodation and food (ISIC I) plus arts and recreation (R). Other services: all other services (G--U), whoever buys them. Trade (wholesale and retail) is part of other services. Other industry: mining, utilities, construction. Each sector belongs to the catchment of the national park nearest its centroid among the parks open at the time; bands are distance from the centroid to that park's boundary, 30 km and over omitted. OLS. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. 
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{FG1. Workers per 100 adults by distance to the nearest park, Census 2022}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{$y^k_s = a_{p(s)} + \sum_b d^k_b\,\mathbf{1}[\mathrm{km}_s \in b] + l_1 \ln \mathrm{area}_s + l_2 \ln \mathrm{adults}_s + e_s$} \\
+\midrule
+ & Tourism industries & Other services & Trade & Manufacturing & Other industry & Farm \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+0--5 km & 0.084 & 0.799 & 0.731 & 0.407 & -0.618* & 2.081 \\
+ & (0.075) & (1.252) & (0.429) & (0.237) & (0.340) & (2.146) \\
+ & [0.285] & [0.539] & [0.115] & [0.106] & [0.092] & [0.346] \\
+5--10 km & 0.037 & -0.273 & 0.378 & -0.104 & -0.486 & 0.879 \\
+ & (0.096) & (1.115) & (0.345) & (0.195) & (0.373) & (2.434) \\
+ & [0.723] & [0.818] & [0.303] & [0.613] & [0.205] & [0.734] \\
+10--15 km & -0.052 & -0.862 & 0.148 & -0.129 & -1.012*** & -1.679 \\
+ & (0.054) & (0.817) & (0.320) & (0.220) & (0.344) & (2.046) \\
+ & [0.351] & [0.303] & [0.709] & [0.584] & [0.005] & [0.426] \\
+15--20 km & -0.040 & -0.412 & 0.223 & -0.235 & -0.835** & -3.646* \\
+ & (0.069) & (1.149) & (0.383) & (0.186) & (0.306) & (1.924) \\
+ & [0.572] & [0.731] & [0.610] & [0.229] & [0.012] & [0.081] \\
+20--25 km & 0.004 & 0.257 & 0.091 & -0.326* & -0.738* & -0.672 \\
+ & (0.068) & (1.137) & (0.367) & (0.163) & (0.369) & (2.105) \\
+ & [0.955] & [0.832] & [0.814] & [0.064] & [0.068] & [0.764] \\
+25--30 km & -0.001 & -0.059 & -0.133 & -0.094 & -0.619 & -0.659 \\
+ & (0.055) & (0.663) & (0.202) & (0.142) & (0.339) & (2.117) \\
+ & [0.987] & [0.935] & [0.518] & [0.525] & [0.114] & [0.764] \\
+Log area & -0.404*** & -5.735*** & -2.069*** & -0.444*** & -0.738*** & 5.749*** \\
+ & (0.067) & (1.108) & (0.379) & (0.126) & (0.298) & (1.330) \\
+ & [0.000] & [0.000] & [0.000] & [0.001] & [0.008] & [0.002] \\
+Log adults 16+ & 0.658*** & 10.503*** & 3.514*** & 0.547** & 1.242*** & -4.910** \\
+ & (0.080) & (1.222) & (0.454) & (0.214) & (0.309) & (1.800) \\
+ & [0.000] & [0.000] & [0.000] & [0.018] & [0.001] & [0.015] \\
+\midrule
+Mean of $y$ & 0.39 & 9.38 & 2.69 & 1.59 & 3.26 & 28.02 \\
+Mean of $y$, 30 km and over & 0.40 & 9.54 & 2.63 & 1.58 & 3.66 & 28.89 \\
+Share of sectors with $y=0$ & 0.03 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+Sectors & 381 & 381 & 381 & 381 & 381 & 381 \\
+District clusters & 27 & 27 & 27 & 27 & 27 & 27 \\
+Catchment fixed effects & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} $y^k_s$ = workers in group $k$ per 100 adults aged 16 and over in sector $s$, Census 2022; one regression per column. 381 sectors outside Kigali City. Sectors per band: 0--5 km 46, 5--10 km 48, 10--15 km 42, 15--20 km 29, 20--25 km 31, 25--30 km 30. Industry of main work, adults 16+, Census-weighted. Tourism industries: accommodation and food (ISIC I) plus arts and recreation (R). Other services: all other services (G--U), whoever buys them. Trade (wholesale and retail) is part of other services. Other industry: mining, utilities, construction. Each sector belongs to the catchment of the national park nearest its centroid among the parks open at the time; bands are distance from the centroid to that park's boundary, 30 km and over omitted. In 2022 farming counts as work only if mainly for the market. OLS. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. 
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{FG1R. Coefficient on the 0--5 km band, dropping one park catchment at a time, Census 2002}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{lcccccccc}
+\toprule
+\multicolumn{9}{c}{$y^k_s = a_{p(s)} + \sum_b d^k_b\,\mathbf{1}[\mathrm{km}_s \in b] + l_1 \ln \mathrm{area}_s + l_2 \ln \mathrm{adults}_s + e_s$} \\
+\midrule
+Catchment dropped & Tourism industries & Other services & Trade & Manufacturing & Other industry & Farm & Sectors & Sectors at 0--5 km \\
+\midrule
+None (Table FG1) & 0.063*** & 1.397*** & 0.704*** & 0.714** & 0.085 & -9.523*** & 381 & 38 \\
+ & (0.019) & (0.481) & (0.170) & (0.279) & (0.079) & (1.932) & &  \\
+ & [0.002] & [0.003] & [0.000] & [0.022] & [0.272] & [0.001] & &  \\
+Akagera & 0.051** & 1.103* & 0.645** & 0.749** & 0.073 & -7.624*** & 283 & 33 \\
+ & (0.017) & (0.526) & (0.187) & (0.305) & (0.090) & (1.912) & &  \\
+ & [0.014] & [0.051] & [0.015] & [0.034] & [0.406] & [0.008] & &  \\
+Nyungwe & 0.046 & 1.187 & 0.590** & -0.029 & -0.080 & -9.616** & 232 & 16 \\
+ & (0.027) & (0.673) & (0.278) & (0.191) & (0.128) & (3.452) & &  \\
+ & [0.118] & [0.113] & [0.050] & [0.883] & [0.559] & [0.035] & &  \\
+Volcanoes & 0.103*** & 2.053*** & 0.836*** & 1.168*** & 0.186** & -13.023*** & 247 & 27 \\
+ & (0.028) & (0.684) & (0.164) & (0.299) & (0.086) & (2.430) & &  \\
+ & [0.002] & [0.000] & [0.000] & [0.009] & [0.025] & [0.000] & &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Each cell is $d^k_{0\text{--}5}$ from the regression of Table FG1 on the sample without the sectors of one park catchment. The other coefficients of these regressions are in \texttt{faber\_gaubert\_sector.csv} (table FG1R). Industry of main work, adults 16+, Census-weighted. Tourism industries: accommodation and food (ISIC I) plus arts and recreation (R). Other services: all other services (G--U), whoever buys them. Trade (wholesale and retail) is part of other services. Other industry: mining, utilities, construction. OLS. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. 
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{FG1R. Coefficient on the 0--5 km band, dropping one park catchment at a time, Census 2012}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{lcccccccc}
+\toprule
+\multicolumn{9}{c}{$y^k_s = a_{p(s)} + \sum_b d^k_b\,\mathbf{1}[\mathrm{km}_s \in b] + l_1 \ln \mathrm{area}_s + l_2 \ln \mathrm{adults}_s + e_s$} \\
+\midrule
+Catchment dropped & Tourism industries & Other services & Trade & Manufacturing & Other industry & Farm & Sectors & Sectors at 0--5 km \\
+\midrule
+None (Table FG1) & 0.172 & 2.241** & 1.313*** & 0.998** & -0.531* & -6.063* & 381 & 38 \\
+ & (0.097) & (0.895) & (0.341) & (0.408) & (0.269) & (3.523) & &  \\
+ & [0.104] & [0.026] & [0.006] & [0.041] & [0.065] & [0.083] & &  \\
+Akagera & 0.145 & 1.620 & 1.122** & 1.095** & -0.591* & -6.415* & 283 & 33 \\
+ & (0.100) & (0.927) & (0.349) & (0.429) & (0.271) & (3.796) & &  \\
+ & [0.189] & [0.120] & [0.025] & [0.041] & [0.051] & [0.087] & &  \\
+Nyungwe & 0.288* & 1.296 & 0.961 & -0.248 & -0.820 & -1.274 & 232 & 16 \\
+ & (0.134) & (1.440) & (0.598) & (0.289) & (0.439) & (3.481) & &  \\
+ & [0.093] & [0.422] & [0.180] & [0.416] & [0.101] & [0.726] & &  \\
+Volcanoes & 0.089 & 3.846*** & 1.703*** & 1.758*** & -0.358 & -7.047 & 247 & 27 \\
+ & (0.106) & (1.445) & (0.401) & (0.498) & (0.388) & (5.555) & &  \\
+ & [0.406] & [0.001] & [0.002] & [0.002] & [0.412] & [0.223] & &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Each cell is $d^k_{0\text{--}5}$ from the regression of Table FG1 on the sample without the sectors of one park catchment. The other coefficients of these regressions are in \texttt{faber\_gaubert\_sector.csv} (table FG1R). Industry of main work, adults 16+, Census-weighted. Tourism industries: accommodation and food (ISIC I) plus arts and recreation (R). Other services: all other services (G--U), whoever buys them. Trade (wholesale and retail) is part of other services. Other industry: mining, utilities, construction. OLS. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. 
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{FG1R. Coefficient on the 0--5 km band, dropping one park catchment at a time, Census 2022}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{lcccccccc}
+\toprule
+\multicolumn{9}{c}{$y^k_s = a_{p(s)} + \sum_b d^k_b\,\mathbf{1}[\mathrm{km}_s \in b] + l_1 \ln \mathrm{area}_s + l_2 \ln \mathrm{adults}_s + e_s$} \\
+\midrule
+Catchment dropped & Tourism industries & Other services & Trade & Manufacturing & Other industry & Farm & Sectors & Sectors at 0--5 km \\
+\midrule
+None (Table FG1) & 0.084 & 0.799 & 0.731 & 0.407 & -0.618* & 2.081 & 381 & 46 \\
+ & (0.075) & (1.252) & (0.429) & (0.237) & (0.340) & (2.146) & &  \\
+ & [0.285] & [0.539] & [0.115] & [0.106] & [0.092] & [0.346] & &  \\
+Akagera & 0.067 & 0.244 & 0.610 & 0.431 & -0.619 & 2.557 & 286 & 41 \\
+ & (0.083) & (1.353) & (0.440) & (0.260) & (0.350) & (2.157) & &  \\
+ & [0.439] & [0.865] & [0.203] & [0.126] & [0.107] & [0.264] & &  \\
+Gishwati--Mukura & 0.099 & 1.449 & 0.842** & 0.564* & -0.458 & 2.332 & 286 & 38 \\
+ & (0.088) & (1.311) & (0.361) & (0.263) & (0.403) & (2.865) & &  \\
+ & [0.314] & [0.331] & [0.032] & [0.061] & [0.285] & [0.435] & &  \\
+Nyungwe & 0.020 & -0.138 & 0.582 & -0.159 & -0.948* & 4.504 & 278 & 24 \\
+ & (0.083) & (1.429) & (0.584) & (0.199) & (0.425) & (2.594) & &  \\
+ & [0.816] & [0.927] & [0.348] & [0.423] & [0.059] & [0.125] & &  \\
+Volcanoes & 0.148 & 1.491 & 0.795 & 0.648** & -0.604 & -0.714 & 293 & 35 \\
+ & (0.085) & (1.611) & (0.552) & (0.287) & (0.437) & (2.310) & &  \\
+ & [0.100] & [0.386] & [0.192] & [0.040] & [0.210] & [0.766] & &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Each cell is $d^k_{0\text{--}5}$ from the regression of Table FG1 on the sample without the sectors of one park catchment. The other coefficients of these regressions are in \texttt{faber\_gaubert\_sector.csv} (table FG1R). Industry of main work, adults 16+, Census-weighted. Tourism industries: accommodation and food (ISIC I) plus arts and recreation (R). Other services: all other services (G--U), whoever buys them. Trade (wholesale and retail) is part of other services. Other industry: mining, utilities, construction. OLS. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. 
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{FG2. Co-movement of other sectors with tourism work, Census 2002}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccc}
+\toprule
+\multicolumn{11}{c}{$y^k_s = a_{d(s)} + m^k\,T_s + l_2 \ln \mathrm{adults}_s + X_s'g + e_s$} \\
+\midrule
+ & Other services & Other services & Trade & Trade & Manufacturing & Manufacturing & Other industry & Other industry & Farm & Farm \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
+\midrule
+Tourism-industry workers per 100 adults & 12.74*** & 12.50*** & 3.89*** & 3.79*** & 0.76 & 0.60 & 1.22*** & 1.24*** & -39.28*** & -37.58*** \\
+ & (2.37) & (2.36) & (0.85) & (0.91) & (0.53) & (0.56) & (0.46) & (0.46) & (5.44) & (5.37) \\
+ & [0.000] & [0.000] & [0.001] & [0.001] & [0.171] & [0.313] & [0.000] & [0.001] & [0.000] & [0.000] \\
+Log adults 16+ & 3.22*** & 2.78*** & 0.98*** & 0.89*** & 0.13 & 0.16 & 0.32*** & 0.26** & -14.82*** & -14.10*** \\
+ & (0.75) & (0.76) & (0.32) & (0.32) & (0.19) & (0.19) & (0.10) & (0.10) & (2.95) & (2.82) \\
+ & [0.000] & [0.000] & [0.002] & [0.003] & [0.497] & [0.405] & [0.003] & [0.013] & [0.000] & [0.000] \\
+Log area & -0.72*** & -0.63** & -0.24*** & -0.23** & -0.08 & -0.12** & -0.07 & -0.06 & 2.45 & 2.49 \\
+ & (0.23) & (0.24) & (0.08) & (0.09) & (0.06) & (0.06) & (0.05) & (0.06) & (1.53) & (1.52) \\
+ & [0.007] & [0.022] & [0.007] & [0.023] & [0.169] & [0.049] & [0.223] & [0.344] & [0.122] & [0.116] \\
+Log distance to road &  & -0.29** &  & -0.06 &  & 0.03 &  & -0.00 &  & 0.47 \\
+ &  & (0.13) &  & (0.04) &  & (0.04) &  & (0.02) &  & (0.52) \\
+ &  & [0.022] &  & [0.103] &  & [0.318] &  & [0.939] &  & [0.357] \\
+Log distance to Kigali &  & 0.21 &  & 0.12 &  & 0.20 &  & -0.08 &  & -3.89* \\
+ &  & (0.48) &  & (0.16) &  & (0.19) &  & (0.10) &  & (2.14) \\
+ &  & [0.680] &  & [0.474] &  & [0.383] &  & [0.507] &  & [0.073] \\
+Elevation &  & -0.15 &  & -0.02 &  & -0.10 &  & -0.04 &  & -1.56 \\
+ &  & (0.35) &  & (0.17) &  & (0.16) &  & (0.08) &  & (1.44) \\
+ &  & [0.710] &  & [0.924] &  & [0.556] &  & [0.625] &  & [0.288] \\
+Slope &  & -0.43 &  & -0.13 &  & -0.19** &  & -0.08 &  & 1.27 \\
+ &  & (0.27) &  & (0.11) &  & (0.09) &  & (0.05) &  & (1.12) \\
+ &  & [0.136] &  & [0.260] &  & [0.046] &  & [0.145] &  & [0.267] \\
+Rainfall &  & -0.09 &  & 0.03 &  & 0.39 &  & -0.02 &  & 2.68 \\
+ &  & (0.54) &  & (0.19) &  & (0.30) &  & (0.08) &  & (2.33) \\
+ &  & [0.863] &  & [0.873] &  & [0.215] &  & [0.763] &  & [0.297] \\
+\midrule
+Mean of $y$ & 3.56 & 3.56 & 0.97 & 0.97 & 0.82 & 0.82 & 0.58 & 0.58 & 72.42 & 72.42 \\
+Sectors & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 \\
+District clusters & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 \\
+District fixed effects & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} $y^k_s$ = workers in group $k$ per 100 adults; $T_s$ = tourism workers per 100 adults (mean 0.05, s.d.\ 0.13); Census 2002; 381 sectors outside Kigali City. Odd columns: $X$ = log area. Even columns add log distance to the nearest trunk or primary road, log distance to Kigali, mean elevation, mean slope and mean rainfall. All $X$ are standardised. $m^k$ is a within-district correlation, not a causal multiplier. Industry of main work, adults 16+, Census-weighted. Tourism industries: accommodation and food (ISIC I) plus arts and recreation (R). Other services: all other services (G--U), whoever buys them. Trade (wholesale and retail) is part of other services. Other industry: mining, utilities, construction. OLS. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. 
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{FG2. Co-movement of other sectors with tourism work, Census 2012}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccc}
+\toprule
+\multicolumn{11}{c}{$y^k_s = a_{d(s)} + m^k\,T_s + l_2 \ln \mathrm{adults}_s + X_s'g + e_s$} \\
+\midrule
+ & Other services & Other services & Trade & Trade & Manufacturing & Manufacturing & Other industry & Other industry & Farm & Farm \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
+\midrule
+Tourism-industry workers per 100 adults & 7.31*** & 7.08*** & 2.22*** & 2.14*** & 0.52*** & 0.50*** & 1.07*** & 1.11*** & -13.31*** & -12.84*** \\
+ & (1.30) & (1.18) & (0.49) & (0.44) & (0.15) & (0.15) & (0.30) & (0.27) & (1.77) & (1.73) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.001] & [0.003] & [0.001] & [0.000] & [0.000] & [0.000] \\
+Log adults 16+ & 6.67*** & 6.21*** & 2.10*** & 2.02*** & 0.60** & 0.80*** & 1.16*** & 0.91*** & -13.82*** & -11.99*** \\
+ & (1.09) & (1.01) & (0.35) & (0.31) & (0.28) & (0.29) & (0.34) & (0.30) & (2.90) & (3.15) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.034] & [0.009] & [0.000] & [0.002] & [0.000] & [0.001] \\
+Log area & -1.68*** & -1.74*** & -0.52*** & -0.60*** & -0.07 & -0.15** & -0.10 & -0.05 & 2.30** & 2.20** \\
+ & (0.38) & (0.39) & (0.11) & (0.14) & (0.09) & (0.07) & (0.15) & (0.12) & (0.92) & (0.97) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.460] & [0.043] & [0.478] & [0.641] & [0.013] & [0.034] \\
+Log distance to road &  & -0.23 &  & -0.00 &  & 0.05 &  & -0.00 &  & 0.60 \\
+ &  & (0.18) &  & (0.06) &  & (0.05) &  & (0.06) &  & (0.47) \\
+ &  & [0.195] &  & [0.966] &  & [0.283] &  & [0.964] &  & [0.185] \\
+Log distance to Kigali &  & 0.15 &  & 0.01 &  & 0.22 &  & -1.03* &  & -0.80 \\
+ &  & (0.60) &  & (0.17) &  & (0.13) &  & (0.50) &  & (2.07) \\
+ &  & [0.816] &  & [0.971] &  & [0.145] &  & [0.062] &  & [0.725] \\
+Elevation &  & 0.77 &  & 0.37** &  & -0.10 &  & -0.12 &  & -2.99*** \\
+ &  & (0.49) &  & (0.15) &  & (0.19) &  & (0.21) &  & (0.99) \\
+ &  & [0.131] &  & [0.025] &  & [0.622] &  & [0.547] &  & [0.004] \\
+Slope &  & -0.62 &  & -0.30** &  & -0.02 &  & -0.26* &  & 1.43 \\
+ &  & (0.43) &  & (0.12) &  & (0.17) &  & (0.13) &  & (1.00) \\
+ &  & [0.154] &  & [0.012] &  & [0.907] &  & [0.060] &  & [0.140] \\
+Rainfall &  & -0.36 &  & -0.02 &  & 0.56 &  & 0.17 &  & 4.43 \\
+ &  & (1.01) &  & (0.37) &  & (0.32) &  & (0.26) &  & (3.46) \\
+ &  & [0.725] &  & [0.965] &  & [0.158] &  & [0.507] &  & [0.233] \\
+\midrule
+Mean of $y$ & 6.84 & 6.84 & 2.11 & 2.11 & 1.59 & 1.59 & 2.21 & 2.21 & 61.14 & 61.14 \\
+Sectors & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 \\
+District clusters & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 \\
+District fixed effects & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} $y^k_s$ = workers in group $k$ per 100 adults; $T_s$ = tourism workers per 100 adults (mean 0.45, s.d.\ 0.38); Census 2012; 381 sectors outside Kigali City. Odd columns: $X$ = log area. Even columns add log distance to the nearest trunk or primary road, log distance to Kigali, mean elevation, mean slope and mean rainfall. All $X$ are standardised. $m^k$ is a within-district correlation, not a causal multiplier. Industry of main work, adults 16+, Census-weighted. Tourism industries: accommodation and food (ISIC I) plus arts and recreation (R). Other services: all other services (G--U), whoever buys them. Trade (wholesale and retail) is part of other services. Other industry: mining, utilities, construction. OLS. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. 
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
+\caption{FG2. Co-movement of other sectors with tourism work, Census 2022}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccc}
+\toprule
+\multicolumn{11}{c}{$y^k_s = a_{d(s)} + m^k\,T_s + l_2 \ln \mathrm{adults}_s + X_s'g + e_s$} \\
+\midrule
+ & Other services & Other services & Trade & Trade & Manufacturing & Manufacturing & Other industry & Other industry & Farm & Farm \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
+\midrule
+Tourism-industry workers per 100 adults & 6.59*** & 6.39*** & 1.74*** & 1.67** & 0.56*** & 0.53*** & 0.86** & 0.86** & -4.98*** & -5.69*** \\
+ & (1.70) & (1.80) & (0.36) & (0.40) & (0.22) & (0.23) & (0.33) & (0.33) & (1.51) & (1.68) \\
+ & [0.008] & [0.006] & [0.009] & [0.010] & [0.003] & [0.001] & [0.018] & [0.023] & [0.009] & [0.004] \\
+Log adults 16+ & 6.52*** & 6.28*** & 2.17*** & 2.14*** & 0.30 & 0.44* & 1.16*** & 1.21** & -4.44* & -4.99* \\
+ & (0.98) & (1.24) & (0.33) & (0.41) & (0.22) & (0.23) & (0.40) & (0.43) & (2.23) & (2.57) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.190] & [0.085] & [0.009] & [0.010] & [0.059] & [0.067] \\
+Log area & -1.38*** & -1.40*** & -0.45*** & -0.49*** & -0.07 & -0.14** & -0.14 & -0.14 & 2.38** & 1.70** \\
+ & (0.21) & (0.30) & (0.09) & (0.13) & (0.07) & (0.05) & (0.17) & (0.20) & (0.94) & (0.79) \\
+ & [0.000] & [0.000] & [0.000] & [0.001] & [0.345] & [0.021] & [0.399] & [0.467] & [0.014] & [0.047] \\
+Log distance to road &  & -0.38** &  & -0.06 &  & 0.08** &  & 0.02 &  & -0.04 \\
+ &  & (0.15) &  & (0.04) &  & (0.04) &  & (0.11) &  & (0.47) \\
+ &  & [0.020] &  & [0.167] &  & [0.028] &  & [0.843] &  & [0.929] \\
+Log distance to Kigali &  & -0.82 &  & -0.23 &  & -0.00 &  & -1.08* &  & -1.36 \\
+ &  & (0.59) &  & (0.20) &  & (0.11) &  & (0.48) &  & (1.52) \\
+ &  & [0.202] &  & [0.273] &  & [0.976] &  & [0.080] &  & [0.390] \\
+Elevation &  & 0.48 &  & 0.22 &  & -0.01 &  & 0.26 &  & 2.66 \\
+ &  & (0.45) &  & (0.20) &  & (0.16) &  & (0.30) &  & (1.94) \\
+ &  & [0.308] &  & [0.313] &  & [0.966] &  & [0.436] &  & [0.198] \\
+Slope &  & -0.16 &  & -0.13 &  & -0.08 &  & 0.14 &  & -2.60** \\
+ &  & (0.37) &  & (0.14) &  & (0.12) &  & (0.24) &  & (0.98) \\
+ &  & [0.661] &  & [0.392] &  & [0.519] &  & [0.588] &  & [0.028] \\
+Rainfall &  & 0.21 &  & 0.10 &  & 0.35 &  & -0.29 &  & 1.11 \\
+ &  & (0.78) &  & (0.22) &  & (0.26) &  & (0.43) &  & (2.15) \\
+ &  & [0.795] &  & [0.655] &  & [0.222] &  & [0.504] &  & [0.608] \\
+\midrule
+Mean of $y$ & 9.38 & 9.38 & 2.69 & 2.69 & 1.59 & 1.59 & 3.26 & 3.26 & 28.02 & 28.02 \\
+Sectors & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 \\
+District clusters & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 \\
+District fixed effects & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} $y^k_s$ = workers in group $k$ per 100 adults; $T_s$ = tourism workers per 100 adults (mean 0.39, s.d.\ 0.43); Census 2022; 381 sectors outside Kigali City. Odd columns: $X$ = log area. Even columns add log distance to the nearest trunk or primary road, log distance to Kigali, mean elevation, mean slope and mean rainfall. All $X$ are standardised. $m^k$ is a within-district correlation, not a causal multiplier. Industry of main work, adults 16+, Census-weighted. Tourism industries: accommodation and food (ISIC I) plus arts and recreation (R). Other services: all other services (G--U), whoever buys them. Trade (wholesale and retail) is part of other services. Other industry: mining, utilities, construction. OLS. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. 
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+\clearpage
+\end{document}

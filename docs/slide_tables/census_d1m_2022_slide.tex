@@ -1,0 +1,42 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{booktabs,threeparttable,amsmath,amssymb}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{$Y_s=\alpha_{p(s)}+\sum_{b}\delta_b\,\mathbf{1}[\text{km}_s\in b]+\lambda_1\ln\text{area}_s+\lambda_2\ln\text{adults}_s+\varepsilon_s$} \\
+\midrule
+ & \multicolumn{4}{c}{Services workers per 100 adults} & & \\
+\cmidrule(lr){2-5}
+ & All & Natives & Lifetime & Recent & \shortstack{Recent in-migrants\\(any activity)} & \shortstack{Native services\\share (pp)} \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+0--5 km & 0.88 & 1.24** & 0.03 & -0.38 & -1.69 & 1.07 \\
+ & (1.32) & (0.58) & (0.37) & (0.54) & (1.52) & (2.99) \\
+ & [0.522] & [0.045] & [0.943] & [0.489] & [0.298] & [0.728] \\
+5--10 km & -0.24 & 0.95** & -0.34 & -0.85 & -2.05 & 1.15 \\
+ & (1.19) & (0.41) & (0.42) & (0.57) & (1.49) & (2.96) \\
+ & [0.850] & [0.036] & [0.470] & [0.158] & [0.190] & [0.712] \\
+10--15 km & -0.91 & -0.06 & -0.03 & -0.82* & -2.10* & 1.25 \\
+ & (0.85) & (0.37) & (0.31) & (0.41) & (1.18) & (2.28) \\
+ & [0.296] & [0.881] & [0.913] & [0.059] & [0.088] & [0.588] \\
+$\ln$ area & -6.14 & -2.81 & -1.42 & -1.90 & -2.05 & -11.95 \\
+ & (1.15) & (0.27) & (0.52) & (0.54) & (1.34) & (2.30) \\
+$\ln$ adults 16+ & 11.16 & 2.76 & 3.88 & 4.52 & 11.98 & 17.05 \\
+ & (1.28) & (0.39) & (0.52) & (0.71) & (1.49) & (2.63) \\
+\midrule
+15--30 km bands (three) & Yes & Yes & Yes & Yes & Yes & Yes \\
+Mean $Y$ & 9.78 & 6.56 & 1.60 & 1.62 & 6.43 & 24.51 \\
+Sectors within 0--5 km & 46 & 46 & 46 & 46 & 46 & 46 \\
+Sectors (observations) & 381 & 381 & 381 & 381 & 381 & 381 \\
+Districts (clusters) & 27 & 27 & 27 & 27 & 27 & 27 \\
+Catchment FE & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Outcomes are Census-weighted counts per 100 adults aged 16+ in the sector: services workers (ISIC G--U) in total and by migrant status, all recent in-migrants (column 5), and the services share of native farm plus services workers (column 6). Migrant status (2012 and 2022; adults 16+): recent = moved in from another district or from abroad within the last five years (moves within a district are missed); lifetime = not recent, born in another district or abroad; native = not recent, born in the current district. Bands 15--20, 20--25 and 25--30 km are in the regression and not shown: none differs from zero at the 10\% level.
+\end{tablenotes}
+\end{threeparttable}
+\end{document}

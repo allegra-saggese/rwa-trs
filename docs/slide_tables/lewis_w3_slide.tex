@@ -1,0 +1,31 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{booktabs,threeparttable,amsmath,amssymb}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{$\ln w_j=\alpha_{g(j)}+\beta_I\,\text{IND}_j+\beta_S\,\text{SERV}_j+X_i'\kappa+\varepsilon_j$} \\
+\midrule
+ & Daily & Daily & Daily & Hourly & Daily + in-kind & Daily \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+Industry and construction & 0.650*** & 0.536*** & 0.484*** & 0.356*** & 0.529*** & 0.475*** \\
+ & (0.011) & (0.011) & (0.011) & (0.019) & (0.011) & (0.012) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Services & 0.417*** & 0.224*** & 0.070*** & 0.082*** & 0.422*** & 0.113*** \\
+ & (0.019) & (0.015) & (0.017) & (0.024) & (0.015) & (0.021) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+\midrule
+Person controls $X_i$ & No & Yes & Yes & Yes & Yes & No \\
+Fixed effects & District & District & Household & District & District & Person \\
+Wage jobs & 20,074 & 20,072 & 16,394 & 10,417 & 20,072 & 6,173 \\
+Clusters & 1,080 & 1,080 & 1,079 & 1,079 & 1,080 & 956 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} EICV5 (2016/17), wage jobs of persons aged 16--64 outside Kigali City. Log points against agricultural wage jobs. $X_i$: female, age bands, years of schooling, urban. Column (6): persons with wage jobs in at least two sectors, so the gap is within the same person. Standard errors clustered by village in parentheses; wild cluster bootstrap p-values in brackets; *** $p<0.01$, ** $p<0.05$, * $p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{booktabs,threeparttable,amsmath,amssymb}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccc}
+\toprule
+\multicolumn{11}{c}{$y^k_s = a_{d(s)} + m^k\,T_s + l_2 \ln \mathrm{adults}_s + X_s'g + e_s$} \\
+\midrule
+ & \multicolumn{2}{c}{Other services} & \multicolumn{2}{c}{Trade} & \multicolumn{2}{c}{Manufacturing} & \multicolumn{2}{c}{Other industry} & \multicolumn{2}{c}{Farm} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
+\midrule
+Tourism-industry workers per 100 adults ($T_s$) & 7.31*** & 7.08*** & 2.22*** & 2.14*** & 0.52*** & 0.50*** & 1.07*** & 1.11*** & -13.31*** & -12.84*** \\
+ & (1.30) & (1.18) & (0.49) & (0.44) & (0.15) & (0.15) & (0.30) & (0.27) & (1.77) & (1.73) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.001] & [0.003] & [0.001] & [0.000] & [0.000] & [0.000] \\
+Log adults 16+ & 6.67*** & 6.21*** & 2.10*** & 2.02*** & 0.60** & 0.80*** & 1.16*** & 0.91*** & -13.82*** & -11.99*** \\
+ & (1.09) & (1.01) & (0.35) & (0.31) & (0.28) & (0.29) & (0.34) & (0.30) & (2.90) & (3.15) \\
+\midrule
+Log area & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+Geography controls & No & Yes & No & Yes & No & Yes & No & Yes & No & Yes \\
+District fixed effects & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+Mean of $y$ & 6.84 & 6.84 & 2.11 & 2.11 & 1.59 & 1.59 & 2.21 & 2.21 & 61.14 & 61.14 \\
+Sectors & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 \\
+District clusters & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Census 2012. $y^k_s$: workers in group $k$ per 100 adults. $T_s$: workers in accommodation and food (ISIC I) or arts and recreation (R) per 100 adults (mean 0.45, s.d.\ 0.38). Other services: all other services (G--U), whoever buys them. Trade is part of other services. Geography controls: log distance to road and to Kigali, elevation, slope, rainfall.
+\end{tablenotes}
+\end{threeparttable}
+\end{document}

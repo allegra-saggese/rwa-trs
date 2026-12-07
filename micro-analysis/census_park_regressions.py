@@ -10,6 +10,9 @@ DEFAULT SECTIONS (python micro-analysis/census_park_regressions.py [--drop-ring]
   distance   within-catchment distance to the park (linear and 5 km bands), per wave and pooled; main results without the
              Gishwati-Mukura catchment -> census_park_distance.csv, docs/sector_distance_main.tex, docs/sector_distance_tables.tex
   gishwati   event study of the 2015 Gishwati-Mukura opening, its catchment only, 2012 base -> census_park_gishwati_event.csv
+  migrants   recent in-migrants (moved from another district or abroad in the last 5 years), Census 2012 and 2022: M1 sector
+             rate on catchment x distance; M2 person-level services work of in-migrants vs others by catchment x band, sector
+             FE; M3 Gishwati-Mukura 2012 vs 2022 -> census_park_migrants.csv, docs/sector_migration_tables.tex
   landvalue  what predicts land-value proxies across sectors in 2022 (renter share, housing, built-up): OLS and random forest
              with districts held out -> census_park_landvalue.csv, docs/sector_landvalue_tables.tex
   questions  Q1-Q4, one OLS per Census wave (land: per land-cover year), no sector fixed effects and no base year:
@@ -1173,7 +1176,8 @@ def sector_features() -> pd.DataFrame:
     return d[keep]
 
 
-def distance_run(d, y, label, design, sample, fes, area="log_area", sset="all"):
+def distance_run(d, y, label, design, sample, fes, area="log_area", sset="all", rows=None):
+    rows = DIST_ROWS if rows is None else rows
     parks = sorted(d.cat.unique())
     if design == "linear":
         terms = [f"km_{p}" for p in parks]
@@ -1186,7 +1190,7 @@ def distance_run(d, y, label, design, sample, fes, area="log_area", sset="all"):
         park = next((p for p in parks if t.endswith(p)), "")
         band = t[1:].rsplit("_" + park, 1)[0].replace("_", "-") if t.startswith("b") else ("per km" if t.startswith("km_") else t)
         n_cell = int(d[t].gt(0).sum()) if t.startswith(("b", "km_")) else np.nan
-        DIST_ROWS.append({"set": sset, "design": design, "sample": sample, "outcome": y, "label": label, "park": park, "term": band,
+        rows.append({"set": sset, "design": design, "sample": sample, "outcome": y, "label": label, "park": park, "term": band,
                           "coef": e.coef, "se": e.se, "p_wcb": e.p_wcb,
                           "pct": 100 * (np.exp(e.coef) - 1) if y.startswith("ln_") else np.nan, "n_sectors_cell": n_cell,
                           "obs": n, "sectors": d.sid.nunique(), "clusters": g, "fixed_effects": "+".join(fes), "area": area,
@@ -1279,6 +1283,228 @@ def section_gishwati():
     pd.DataFrame(ES_ROWS).to_csv(out, index=False)
     _log(f"-> {out}")
     tex_distance_main()
+
+
+# ---------------------------------------------------------------------------- recent in-migration (Census 2012, 2022)
+MIG_WAVES = (2012, 2022)       # 2002 records previous residence in the pre-2006 districts: not comparable
+RECENT_YEARS = 5               # a recent in-migrant arrived within this many years of the Census
+MIG_COLS = ["census_year", "census_sector", "census_district", "census_age", "census_sex", "census_weight",
+            "census_isic_section_2012", "census_isic_section_2022", "census_school_attendance_2012",
+            "census_education_level_2012", "census_school_attendance_2022", "census_education_level_2022",
+            "census_previous_residence_2012", "census_previous_in_rwanda_2022", "census_previous_district_2022",
+            "census_residence_duration_2012", "census_residence_duration_2022"]
+MIG_ROWS = []
+MIG_SECTOR = P.HARM_PANELS / "sector_recent_inmigrants.csv"
+
+
+def recent_mover(d: pd.DataFrame) -> pd.Series:
+    """1 if the person moved in from another district or from abroad (mover) and has lived in the current locality for
+    RECENT_YEARS years or less. Duration of residence is in completed years; 2012: 999 = never moved; 2022: 0 = under a
+    year, 888 = since birth, 999 = not stated (counted as not recent). Moves within a district are missed (lower bound)."""
+    dur = pd.Series(np.where(d.census_year == 2012, d.census_residence_duration_2012, d.census_residence_duration_2022),
+                    index=d.index, dtype=float)
+    return (mover(d).eq(1) & dur.le(RECENT_YEARS)).astype(float)
+
+
+def migrant_person_data() -> pd.DataFrame:
+    """Residents aged 16+ outside Kigali, Census 2012 and 2022: services (main work in ISIC G-U), recent in-migrant flag,
+    education group, sex, age."""
+    parts = []
+    for chunk, _ in pyreadstat.read_file_in_chunks(pyreadstat.read_dta, str(CENSUS), chunksize=500_000, usecols=MIG_COLS):
+        parts.append(chunk[chunk.census_year.isin(MIG_WAVES) & (chunk.census_age >= 16) & ~chunk.census_district.isin(KIGALI)])
+    d = pd.concat(parts, ignore_index=True)
+    for c in ("census_industry_isic3_2002", "census_education_grouped_2002", "census_ever_attended_school_2002"):
+        d[c] = np.nan                                         # 2002-only columns read by classify / education_group
+    d["sid"], d["wave"] = d.census_sector.astype(int), d.census_year.astype(int)
+    d["services"] = classify(d).services.astype(float)
+    d["recent"] = recent_mover(d)
+    d["edu"] = education_group(d)
+    return d
+
+
+def section_migrants():
+    """Recent in-migration and distance to the park, Census 2012 and 2022. Recent in-migrant = adult (16+) who moved in
+    from another district or from abroad within the last 5 years (recent_mover). Catchments, bands and distance as in
+    section_distance (pre-2015 catchments in 2012); the Gishwati-Mukura catchment is dropped from M1 and M2.
+      M1 sector level   M_s(t) = [g_t] + sum_p a_p C_ps + sum_p f(km_s) x C_ps + b1 ln area_s + b2 ln adults_s + e_s
+                        M = recent in-migrants per 100 adults; per wave and pooled (wave FE); 286 sectors.
+      M2 person level   S_is = d_s + sum_p th_p R_i C_ps + sum_p sum_b l_pb R_i C_ps 1[km_s in b] + X_i k + e_is
+                        S = 100 x 1[main work in services], R = recent in-migrant, X = age bands, female, education; sector
+                        FE (pooled: sector x wave FE, X x wave). th_p = mover minus non-mover services rate in the 30 km+
+                        sectors of park p; l_pb = how much larger that gap is in band b. Weighted by Census weights.
+      M3 Gishwati-Mukura  M_st = a_s + g_t + sum_b d_b B_bs 1[t = 2022] + lam ln adults_st + e_st, its 95 sectors, distance to
+                        the 2015 park in both waves. 2022 recent in-migrants arrived 2017-2022 (after the 2015 opening),
+                        2012 ones 2007-2012 (before). Linear version: km x 1[2022].
+    Standard errors clustered by district, wild cluster restricted bootstrap p-values.
+    -> census_park_migrants.csv, docs/sector_migration_tables.tex"""
+    d = migrant_person_data()
+    s = (d.assign(wr=d.recent * d.census_weight).groupby(["sid", "wave"])
+         .agg(rec=("wr", "sum"), ad=("census_weight", "sum")).reset_index())
+    s["mig_recent"] = 100 * s.rec / s.ad
+    s[["sid", "wave", "mig_recent"]].to_csv(MIG_SECTOR, index=False)
+    _log(f"-> {MIG_SECTOR}")
+    p = distance_panel().merge(s[["sid", "wave", "mig_recent"]], on=["sid", "wave"], validate="1:1")
+    for w in MIG_WAVES:
+        _log(f"[migrants] {w}: recent in-migrants per 100 adults, sector mean {p[p.wave == w].mig_recent.mean():.2f}; "
+             f"adults {int((d.wave == w).sum()):,} (sample records), recent movers {int(d[d.wave == w].recent.sum()):,}")
+
+    # ---- M1: sector rate on catchment x distance
+    m = p[p.park != GM]
+    for design in ("bands", "linear"):
+        for w in MIG_WAVES:
+            distance_run(m[m.wave == w], "mig_recent", "Recent in-migrants per 100 adults", design, str(w), ["cat"],
+                         "log_area", "M1", rows=MIG_ROWS)
+        distance_run(m, "mig_recent", "Recent in-migrants per 100 adults", design, "pooled", ["cat", "wave"], "log_area",
+                     "M1", rows=MIG_ROWS)
+
+    # ---- M3: Gishwati-Mukura catchment, 2012 vs 2022
+    g = p[p.park == GM].copy()
+    g["km_x2022"] = g.km_park * (g.wave == 2022)
+    tb = []
+    for lo, hi in DIST_BANDS:
+        g[f"b{lo}_{hi}_x2022"] = ((g.km_park >= lo) & (g.km_park < hi) & (g.wave == 2022)).astype(int)
+        tb.append(f"b{lo}_{hi}_x2022")
+    for design, terms in (("bands", tb), ("linear", ["km_x2022"])):
+        est, n, G = fe_ols(g, "mig_recent", terms + ["log_adults"], ["sid", "wave"], "district_id", test=terms)
+        for t in terms + ["log_adults"]:
+            e = est.loc[t]
+            band = t[1:].split("_x")[0].replace("_", "-") if t.startswith("b") else ("per km" if t.startswith("km_") else t)
+            MIG_ROWS.append({"set": "M3", "design": design, "sample": "2012-2022", "outcome": "mig_recent", "park": GM,
+                             "term": band, "coef": e.coef, "se": e.se, "p_wcb": e.p_wcb, "obs": n, "sectors": g.sid.nunique(),
+                             "clusters": G, "fixed_effects": "sector+wave", "controls": "log adults 16+"})
+        _log(f"[migrants] M3 {design}: " + ", ".join(f"{t} {est.loc[t, 'coef']:+.2f} [{est.loc[t, 'p_wcb']:.3f}]" for t in terms))
+
+    # ---- M2: person level, services work of recent in-migrants vs others, by catchment x band
+    q = d.merge(p[["sid", "wave", "cat", "km", "park", "district_id"]], on=["sid", "wave"], validate="m:1")
+    q = q[q.park != GM].reset_index(drop=True)
+    parks = sorted(q.cat.unique())
+    age = pd.cut(q.census_age, [15, 19, 24, 29, 34, 39, 44, 49, 54, 59, 64, 200], labels=False)
+    base = {"female": (q.census_sex == 2).astype(float)}
+    base.update({f"age{b}": (age == b).astype(float) for b in range(11) if b != 3})
+    base.update({f"edu_{k}": (q.edu == k).astype(float) for k in ("none", "secondary", "tertiary", "not stated")})
+    focal = {}
+    for pk in parks:
+        cp = (q.cat == pk).astype(float)
+        focal[f"R_{pk}"] = q.recent * cp
+        for lo, hi in DIST_BANDS:
+            focal[f"R_b{lo}_{hi}_{pk}"] = q.recent * cp * ((q.km >= lo) & (q.km < hi)).astype(float)
+    F = pd.DataFrame(focal)
+    F = F.loc[:, F.sum() > 0]
+    for sample in [str(w) for w in MIG_WAVES] + ["pooled"]:
+        keep = (q.wave == int(sample)).to_numpy() if sample != "pooled" else np.ones(len(q), bool)
+        qq = q[keep].reset_index(drop=True)
+        if sample == "pooled":
+            X = pd.DataFrame({f"{k}_x{w}": v[keep].to_numpy() * (qq.wave == w).to_numpy() for k, v in base.items() for w in MIG_WAVES})
+            grp = [pd.factorize(qq.sid.astype(str) + "_" + qq.wave.astype(str))[0]]
+        else:
+            X = pd.DataFrame({k: v[keep].to_numpy() for k, v in base.items()})
+            grp = [pd.factorize(qq.sid)[0]]
+        Fs = F[keep].reset_index(drop=True)
+        Fs = Fs.loc[:, Fs.sum() > 0]
+        X = X.loc[:, X.std() > 0]
+        w8 = qq.census_weight.to_numpy(float)
+        r = np.sqrt(w8 / w8.mean())
+        A = _demean(np.column_stack([100 * qq.services.to_numpy(float), Fs.to_numpy(float), X.to_numpy(float)]), grp, w8) * r[:, None]
+        cols = list(Fs.columns) + list(X.columns)
+        df = pd.DataFrame(A[:, 1:], columns=cols)
+        df["y"], df["district_id"] = A[:, 0], qq.district_id.to_numpy()
+        est, n, G = fe_ols(df, "y", cols, [], "district_id", test=list(Fs.columns))
+        for t in Fs.columns:
+            e = est.loc[t]
+            pk = next(x for x in parks if t.endswith(x))
+            band = "mover 30+" if t == f"R_{pk}" else t[3:].rsplit("_" + pk, 1)[0].replace("_", "-")
+            MIG_ROWS.append({"set": "M2", "design": "bands", "sample": sample, "outcome": "services_person", "park": pk,
+                             "term": band, "coef": e.coef, "se": e.se, "p_wcb": e.p_wcb, "n_movers_cell": int(Fs[t].gt(0).sum()),
+                             "obs": n, "sectors": qq.sid.nunique(), "clusters": G,
+                             "fixed_effects": "sector x wave" if sample == "pooled" else "sector",
+                             "controls": "age bands, female, education" + (" (x wave)" if sample == "pooled" else ""),
+                             "mean_y_movers": float(np.average(100 * qq.services[qq.recent == 1], weights=qq.census_weight[qq.recent == 1])),
+                             "mean_y_others": float(np.average(100 * qq.services[qq.recent == 0], weights=qq.census_weight[qq.recent == 0]))})
+        _log(f"[migrants] M2 {sample}: n {n:,}; " + ", ".join(f"{t} {est.loc[t, 'coef']:+.2f} [{est.loc[t, 'p_wcb']:.3f}]"
+                                                         for t in Fs.columns if t.startswith("R_") and "_b" not in t[:4]))
+    out = P.TABLES_REG / "census_park_migrants.csv"
+    pd.DataFrame(MIG_ROWS).to_csv(out, index=False)
+    _log(f"-> {out}")
+    tex_migrants()
+
+
+def tex_migrants():
+    """docs/sector_migration_tables.tex: M1 (bands, linear), M2 (person level), M3 (Gishwati-Mukura), from
+    census_park_migrants.csv and sector_recent_inmigrants.csv."""
+    p = distance_panel().merge(pd.read_csv(MIG_SECTOR), on=["sid", "wave"], validate="1:1")
+    r = pd.read_csv(P.TABLES_REG / "census_park_migrants.csv", keep_default_na=False, na_values=[""])
+    r["park"] = r.park.fillna("")
+    mean = {w: p[(p.wave == w) & (p.park != GM)].mig_recent.mean() for w in MIG_WAVES}
+    cols = [("2012", "log_area"), ("2022", "log_area"), ("pooled", "log_area")]
+    m1 = r[r["set"] == "M1"]
+    mean_note = (r" Mean recent in-migrants per 100 adults across these sectors: "
+                 + ", ".join(f"{mean[w]:.2f} in {w}" for w in MIG_WAVES) + ".")
+    body = []
+    for design, what in (("bands", "Distance Bands"), ("linear", "Linear Distance")):
+        t = _dist_table(m1, "mig_recent", design, f"Recent In-Migrants and Distance to the Park: {what}", f"tab:mig_{design}", cols,
+                        robust=False)
+        body += [t.replace(r"\end{minipage}", mean_note + r"\end{minipage}"), r"\clearpage"]
+
+    # M2
+    m2 = r[r["set"] == "M2"]
+    samples = [str(w) for w in MIG_WAVES] + ["pooled"]
+    lines = []
+    for pk in PARK_LABEL:
+        if not (m2.park == pk).any():
+            continue
+        lines.append(rf"\multicolumn{{4}}{{l}}{{\textit{{Catchment: {PARK_LABEL[pk]}}}}} \\")
+        for t, name in [("mover 30+", r"Recent in-migrant, 30 km+ sectors ($\theta_p$)")] + \
+                       [(f"{lo}-{hi}", rf"\quad $\times$ {lo}--{hi} km ($\lambda_{{pb}}$)") for lo, hi in DIST_BANDS]:
+            c = [_dist_cell(tex_pick(m2, park=pk, term=t, sample=s), 2) for s in samples]
+            lines += [rf"\quad {name} & " + " & ".join(x[0] for x in c) + r" \\", " & " + " & ".join(x[1] for x in c) + r" \\"]
+        lines.append(r"\addlinespace")
+    any_ = [tex_pick(m2, sample=s) for s in samples]
+    foot = [r"Sector FE & Yes & Yes & -- \\", r"Sector $\times$ wave FE & -- & -- & Yes \\",
+            r"Controls (age bands, female, education) & Yes & Yes & $\times$ wave \\",
+            "Mean outcome, recent in-migrants & " + " & ".join(f"{x.mean_y_movers:.1f}" for x in any_) + r" \\",
+            "Mean outcome, everyone else & " + " & ".join(f"{x.mean_y_others:.1f}" for x in any_) + r" \\",
+            "Adults (records) & " + " & ".join(f"{int(x.obs):,}" for x in any_) + r" \\",
+            "Sectors & " + " & ".join(f"{int(x.sectors)}" for x in any_) + r" \\",
+            "District clusters & " + " & ".join(f"{int(x.clusters)}" for x in any_) + r" \\"]
+    note2 = (r"Weighted OLS (Census person weights), one observation per resident aged 16+. Outcome: 100 if the person's main "
+             r"work is in services (ISIC Rev.~4 sections G--U), 0 otherwise (non-workers included). Recent in-migrant: moved "
+             rf"in from another district or from abroad within the last {RECENT_YEARS} years (moves within a district are "
+             r"missed). Sample: sectors outside Kigali City whose nearest park is Akagera, Nyungwe or Volcanoes (2012: the "
+             r"nearest of the three; Gishwati--Mukura catchment dropped). $\theta_p$: services rate of recent in-migrants "
+             r"minus everyone else in the same sector, averaged over the sectors 30 km or more from park $p$. $\lambda_{pb}$: "
+             r"how much larger that in-migrant gap is in band $b$ than in the 30 km+ sectors of the same park. Sector fixed "
+             r"effects absorb every sector-level difference, including the band itself. Percentage points. Standard errors "
+             r"clustered by district in parentheses; stars follow wild cluster restricted bootstrap p-values (Webb weights, "
+             r"9,999 draws): " + STAR_NOTE + ".")
+    body += [_tex_wrap("Services Work of Recent In-Migrants by Distance to the Park (Person Level)", "tab:mig_person", 3,
+                       [r" & 2012 & 2022 & Pooled \\", r" & (1) & (2) & (3) \\"], lines, foot, note2), r"\clearpage"]
+
+    # M3
+    m3 = r[r["set"] == "M3"]
+    lines = [r"\multicolumn{3}{l}{\textit{Change 2012 to 2022, relative to sectors 30 km+ from the park}} \\"]
+    for t in [f"{lo}-{hi}" for lo, hi in DIST_BANDS] + ["per km"]:
+        c = [_dist_cell(tex_pick(m3, design=dz, term=t), 3) for dz in ("bands", "linear")]
+        name = "Distance to park (km)" if t == "per km" else f"{t.replace('-', '--')} km"
+        lines += [rf"\quad {name} & " + " & ".join(x[0] for x in c) + r" \\", " & " + " & ".join(x[1] for x in c) + r" \\"]
+    adl = [_dist_cell(tex_pick(m3, design=dz, term="log_adults"), 3) for dz in ("bands", "linear")]
+    lines += [r"\addlinespace", r"\multicolumn{3}{l}{\textit{Controls}} \\",
+              r"\quad Log adults 16+ & " + " & ".join(x[0] for x in adl) + r" \\", " & " + " & ".join(x[1] for x in adl) + r" \\"]
+    x = tex_pick(m3, design="bands")
+    gm = {w: p[(p.wave == w) & (p.park == GM)].mig_recent.mean() for w in MIG_WAVES}
+    foot = [r"Sector FE & Yes & Yes \\", r"Wave FE & Yes & Yes \\", f"Sectors & {int(x.sectors)} & {int(x.sectors)} \\\\",
+            f"Observations & {int(x.obs)} & {int(x.obs)} \\\\", f"District clusters & {int(x.clusters)} & {int(x.clusters)} \\\\"]
+    note3 = (r"OLS with sector and wave fixed effects on the 95 sectors whose nearest park is Gishwati--Mukura (created 2015), "
+             r"Censuses 2012 and 2022. Outcome: recent in-migrants per 100 adults (moved in from another district or abroad "
+             rf"within the last {RECENT_YEARS} years): in 2022 they arrived in 2017--2022, after the opening; in 2012, in "
+             r"2007--2012, before it. Column 1: change in the outcome in each distance band relative to sectors 30 km or more "
+             r"from the park; column 2: change per km. Distance is from the sector centroid to the boundary of the park as "
+             r"created in 2015, in both waves. Mean outcome across these sectors: "
+             + ", ".join(f"{gm[w]:.2f} in {w}" for w in MIG_WAVES) + r". With two waves there is no pre-period test. "
+             r"Standard errors clustered by district in parentheses; stars follow wild cluster restricted bootstrap p-values "
+             r"(Webb weights, 9,999 draws): " + STAR_NOTE + ".")
+    body += [_tex_wrap("Opening of Gishwati--Mukura National Park and Recent In-Migration", "tab:mig_gm", 2,
+                       [r" & Bands & Linear \\", r" & (1) & (2) \\"], lines, foot, note3)]
+    _tex_doc(body, "sector_migration_tables.tex")
 
 
 # ---------------------------------------------------------------------------- land-value proxies by sector (2022 cross-section)
@@ -1420,7 +1646,9 @@ def tex_landvalue(d):
 PARK_LABEL = {"akagera": "Akagera", "gishwati_mukura": "Gishwati--Mukura", "nyungwe": "Nyungwe", "volcanoes": "Volcanoes"}
 OUT_TEX = {"ln_services": "ln(services workers)", "ln_farm": "ln(farm workers)",
            "ln_farm_sub": "ln(farm workers incl. estimated subsistence farmers in 2022)",
-           "gap": r"farm share minus services share of workers, percentage points; workers = everyone with a stated industry"}
+           "gap": r"farm share minus services share of workers, percentage points; workers = everyone with a stated industry",
+           "mig_recent": r"recent in-migrants per 100 adults aged 16+ (moved in from another district or from abroad within the "
+                         r"last 5 years; moves within a district are missed)"}
 # robustness document: total area, columns 1-4; usable (non-park) area, columns 5-8
 DIST_COLS = [("2002", "log_area"), ("2012", "log_area"), ("2022", "log_area"), ("pooled", "log_area"),
              ("2002", "log_usable"), ("2012", "log_usable"), ("2022", "log_usable"), ("pooled", "log_usable")]
@@ -1447,7 +1675,7 @@ def _dist_table(r, y, design, caption, label, cols, robust=True):
     controls with standard errors and fixed-effect rows)."""
     r = r[(r.outcome == y) & (r.design == design)]
     pick = lambda **kw: tex_pick(r, **kw)
-    dp = 2 if y == "gap" else (4 if design == "linear" else 3)
+    dp = 2 if y == "gap" else (3 if not y.startswith("ln_") else (4 if design == "linear" else 3))
     lines = []
     for p in PARK_LABEL:
         if not (r.park == p).any():
@@ -1485,10 +1713,10 @@ def _dist_table(r, y, design, caption, label, cols, robust=True):
             if g:
                 cm.append(rf"\cmidrule(lr){{{k}-{k + len(g) - 1}}}"); k += len(g)
         header = [" & " + " & ".join(rf"\multicolumn{{{len(g)}}}{{c}}{{{n}}}" for n, g in groups if g) + r" \\", " ".join(cm)] + header
-    unit = "percentage-point" if y == "gap" else "log-point"
+    unit = "log-point" if y.startswith("ln_") else "percentage-point"
     band_note = (f"Each coefficient is the {unit} difference between sectors in that distance band and sectors 30 km or more "
                  "from the same park (the omitted band), holding area and adults fixed"
-                 + ("; $100(e^{b}-1)$ is the percent difference. " if y != "gap" else ". ")
+                 + ("; $100(e^{b}-1)$ is the percent difference. " if y.startswith("ln_") else ". ")
                  if design == "bands" else f"Each coefficient is the {unit} change in the outcome per extra km from the park, within the park's catchment. ")
     sample = (r"Sample: the 286 sectors outside Kigali City whose nearest park is Akagera, Nyungwe or Volcanoes (the 95 sectors "
               r"nearest Gishwati--Mukura are dropped). " if not robust else
@@ -1496,7 +1724,8 @@ def _dist_table(r, y, design, caption, label, cols, robust=True):
               r"are assigned to the nearest of the other three parks. Usable area = total area minus park land (floored at 0.5 km$^2$). ")
     notes = (rf"OLS. Outcome: {OUT_TEX[y]}. " + sample +
              r"Each sector is assigned to the park nearest its centroid (catchment); distance is from the centroid to that park's boundary. "
-             + band_note + r"Per-wave columns are separate cross-sections; the pooled column stacks the three waves with wave fixed effects. "
+             + band_note + r"Per-wave columns are separate cross-sections; the pooled column stacks the "
+             + {2: "two", 3: "three"}.get(len({s for s, _ in cols if s != "pooled"}), "") + r" waves with wave fixed effects. "
              r"Standard errors clustered by district in parentheses; stars follow wild cluster restricted bootstrap p-values "
              r"(Webb weights, 9,999 draws): " + STAR_NOTE + ".")
     return _tex_wrap(caption, label, len(cols), header, lines, foot, notes)
@@ -1827,7 +2056,8 @@ def section_logs():
 
 
 SECTIONS = {"outcomes": section_outcomes, "catchments": section_catchments, "distance": section_distance,
-            "gishwati": section_gishwati, "landvalue": section_landvalue, "questions": section_questions}
+            "gishwati": section_gishwati, "migrants": section_migrants, "landvalue": section_landvalue,
+            "questions": section_questions}
 LEGACY = {"gap": section_gap, "person": section_person, "migration": section_migration, "levels": section_levels,
           "eicv_check": section_eicv_check, "status": section_status, "logs": section_logs, "land": section_land,
           "shift": section_shift, "opening": section_opening}

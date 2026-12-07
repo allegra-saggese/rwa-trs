@@ -85,7 +85,6 @@ $\tilde l_h=\ln\text{Land}_h-\overline{\ln\text{Land}}$ & 0.331*** & 0.411*** & 
  & [0.000] & [0.000] & [0.000] & [0.000] \\
 $\tfrac12\tilde l_h^2$ & -0.002 & -0.016 & -0.092* & -0.012 \\
  & (0.036) & (0.015) & (0.054) & (0.037) \\
- & [0.946] & [0.295] & [0.087] & [0.755] \\
 Head female & -0.021 & -0.040 & -0.005 & -0.053 \\
  & (0.126) & (0.029) & (0.080) & (0.026) \\
 Head age & 0.004 & 0.028 & 0.001 & 0.016 \\
@@ -113,13 +112,26 @@ Cobb-Douglas test $\beta_{DD}=\beta_{DL}=0$: $\chi^2_2$ [p] & 0.28 [0.868] & 11.
 First-stage F: $\tilde d$, $\tfrac12\tilde d^2$, $\tilde d\tilde l$ & 34, 3, 13 & 268, 61, 90 & 53, 12, 25 & 330, 67, 68 \\
 Median household elasticity $\hat e_h$ & 0.471 & 0.468 & 0.491 & 0.473 \\
 Households with $\hat e_h\le 0$ (\%) & 0.0 & 10.0 & 0.0 & 5.9 \\
-Median MPL (RWF per day) & 322 & 203 & 367 & 237 \\
-Median farm wage (RWF per day) & 700 & 700 & 650 & 650 \\
+Median MPL / median farm wage (RWF per day) & 322 / 700 & 203 / 700 & 367 / 650 & 237 / 650 \\
 Households (observations) & 1,172 & 11,168 & 1,224 & 11,707 \\
 Clusters & 679 & 1,077 & 680 & 1,077 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Households outside Kigali City; family labour in days. Logs centred at sample means, so $\beta_D$ is the labour elasticity at the mean. 2SLS: $\tilde d$, $\tfrac12\tilde d^2$ and $\tilde d\tilde l$ instrumented by $\tilde n$, $\tfrac12\tilde n^2$ and $\tilde n\tilde l$, with $\tilde n$ the centred $\ln N^{16\text{--}64}_h$. District and interview-month fixed effects; standard errors clustered by village; conventional cluster-robust p-values in brackets for the production terms. First-stage F: cluster-robust Wald test of the three excluded instruments in each first stage, divided by 3. Household MPL $=\hat e_h\,Q_h/D^{fam}_h$. Elasticity and MPL by labour intensity: next table. Samples as in Table W1. Head education omitted category: no schooling. 
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Translog: Elasticity and MPL by Labour Intensity (W1T, continued)}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+\multicolumn{5}{c}{$\hat e=\beta_D+\beta_{DD}\tilde d+\beta_{DL}\tilde l$ at each quintile's medians} \\
 \midrule
-\multicolumn{5}{l}{\textit{Panel B. Elasticity and MPL by labour intensity}} \\
- & Median days/are & $\hat e$ at median (s.e.) & Median MPL & \% MPL $<$ farm wage \\
+ & Median days/are & $\hat e$ at median (s.e.) & Median MPL (RWF/day) & \% MPL $<$ farm wage \\
+\midrule
 \multicolumn{5}{l}{\textit{EICV5 (2016/17), own farm only: by quintile of family days per are}} \\
 \quad Q1 & 2.1 & 0.510 (0.335) & 840 & 43 \\
 \quad Q2 & 4.8 & 0.468 (0.134) & 423 & 69 \\
@@ -147,7 +159,7 @@ Clusters & 679 & 1,077 & 680 & 1,077 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\scriptsize
-\item \textit{Notes:} Households outside Kigali City; family labour in days. Logs centred at sample means, so $\beta_D$ is the labour elasticity at the mean. 2SLS: $\tilde d$, $\tfrac12\tilde d^2$ and $\tilde d\tilde l$ instrumented by $\tilde n$, $\tfrac12\tilde n^2$ and $\tilde n\tilde l$, with $\tilde n$ the centred $\ln N^{16\text{--}64}_h$. District and interview-month fixed effects; standard errors clustered by village; conventional cluster-robust p-values in brackets for the production terms. First-stage F: cluster-robust Wald test of the three excluded instruments in each first stage, divided by 3. Household MPL $=\hat e_h\,Q_h/D^{fam}_h$. Panel B: $\hat e$ evaluated at the quintile's median $\tilde d$ and $\tilde l$ (delta-method s.e.); farm wage = round median daily farm wage. Samples. All farm: every farm household. Farm work only: no member has a non-farm job (members may work for wages on other farms). Own farm only: no member has any job off the household's own farm. Own farm, $<$25\% sold: own-farm-only households selling less than a quarter of their harvest value. Head education omitted category: no schooling. 
+\item \textit{Notes:} Estimates from the translog table (same samples and specification). Households grouped by quintile of family farm days per are cultivated. $\hat e$ evaluated at the quintile's median $\tilde d$ and $\tilde l$ (delta-method s.e.); median household MPL $=\hat e_h Q_h/D^{fam}_h$ within the quintile; farm wage = round median daily farm wage. In the own-farm-only sample the curvature terms are weakly identified (first-stage F for $\tfrac12\tilde d^2$ of 3--12) and Cobb-Douglas is not rejected, so the fall in MPL across quintiles there comes from the average product, not from a falling elasticity.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -289,7 +301,7 @@ Clusters & 1,077 & 1,077 & 1,077 & 638 & 925 & 609 & 536 & 580 & 194 & 753 \\
 \end{table}
 \clearpage
 \begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
-\caption{Farm Marginal Product and Wages by Sector, in RWF (W2)}
+\caption{Farm Marginal Product and Wages by Sector, in Constant 2017 RWF (W2)}
 \begin{threeparttable}
 \begin{tabular}{lcccc}
 \toprule
@@ -299,23 +311,26 @@ Clusters & 1,077 & 1,077 & 1,077 & 638 & 925 & 609 & 536 & 580 & 194 & 753 \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
  & Median [p25, p75] & N & Median [p25, p75] & N \\
 \midrule
-\multicolumn{5}{l}{\textit{RWF per day}} \\
-\quad Farm average product, own farm only & 695 [354, 1,358] & 1,172 & 768 [399, 1,351] & 1,224 \\
-\quad Farm MPL, own farm only & 334 [170, 651] & 1,172 & 369 [192, 650] & 1,224 \\
-\quad Farm average product, all farm & 570 [288, 1,098] & 11,168 & 609 [321, 1,128] & 11,707 \\
-\quad Farm MPL, all farm & 228 [115, 438] & 11,168 & 249 [131, 461] & 11,707 \\
-\quad Wage, agriculture & 700 [600, 800] & 11,937 & 650 [500, 800] & 10,648 \\
-\quad Wage, industry and construction & 1,200 [1,000, 1,978] & 4,382 & 1,200 [1,000, 2,000] & 4,575 \\
-\quad Wage, services & 1,000 [500, 2,000] & 3,755 & 1,000 [500, 1,923] & 4,201 \\
+\multicolumn{5}{l}{\textit{2017 RWF per day}} \\
+\quad Farm average product, own farm only & 695 [354, 1,358] & 1,172 & 913 [474, 1,607] & 1,224 \\
+\quad Farm MPL, own farm only & 334 [170, 651] & 1,172 & 439 [228, 773] & 1,224 \\
+\quad Farm average product, all farm & 570 [288, 1,098] & 11,168 & 724 [381, 1,342] & 11,707 \\
+\quad Farm MPL, all farm & 228 [115, 438] & 11,168 & 296 [156, 549] & 11,707 \\
+\quad Wage, agriculture & 700 [600, 800] & 11,937 & 773 [595, 952] & 10,648 \\
+\quad Wage, industry and construction & 1,200 [1,000, 1,978] & 4,382 & 1,428 [1,190, 2,380] & 4,575 \\
+\quad Wage, services & 1,000 [500, 2,000] & 3,755 & 1,190 [595, 2,288] & 4,201 \\
 \midrule
-\multicolumn{5}{l}{\textit{RWF per hour}} \\
-\quad Farm average product, own farm only & 141 [70, 284] & 1,172 & 147 [76, 277] & 1,224 \\
-\quad Farm MPL, own farm only & 61 [30, 123] & 1,172 & 72 [37, 136] & 1,224 \\
-\quad Farm average product, all farm & 120 [60, 239] & 11,168 & 122 [63, 230] & 11,707 \\
-\quad Farm MPL, all farm & 46 [23, 93] & 11,168 & 47 [25, 89] & 11,707 \\
-\quad Wage, agriculture & 117 [100, 133] & 6,014 & 100 [83, 128] & 5,168 \\
-\quad Wage, industry and construction & 167 [125, 273] & 1,965 & 175 [120, 286] & 2,076 \\
-\quad Wage, services & 167 [75, 333] & 2,439 & 154 [70, 300] & 2,679 \\
+\multicolumn{5}{l}{\textit{2017 RWF per hour}} \\
+\quad Farm average product, own farm only & 141 [70, 284] & 1,172 & 175 [91, 330] & 1,224 \\
+\quad Farm MPL, own farm only & 61 [30, 123] & 1,172 & 86 [44, 161] & 1,224 \\
+\quad Farm average product, all farm & 120 [60, 239] & 11,168 & 145 [75, 274] & 11,707 \\
+\quad Farm MPL, all farm & 46 [23, 93] & 11,168 & 56 [29, 106] & 11,707 \\
+\quad Wage, agriculture & 117 [100, 133] & 6,014 & 119 [99, 152] & 5,168 \\
+\quad Wage, industry and construction & 167 [125, 273] & 1,965 & 208 [143, 340] & 2,076 \\
+\quad Wage, services & 167 [75, 333] & 2,439 & 183 [84, 357] & 2,679 \\
+\midrule
+\multicolumn{5}{l}{\textit{Price level}} \\
+\quad Nominal RWF multiplied by (CPI 2017 / CPI survey year) & 1.000 &  & 1.190 &  \\
 \midrule
 \multicolumn{5}{l}{\textit{Ratios of medians (per day)}} \\
 \quad Farm MPL / farm wage, own farm only & 0.48 &  & 0.57 &  \\
@@ -334,7 +349,107 @@ Clusters & 1,077 & 1,077 & 1,077 & 638 & 925 & 609 & 536 & 580 & 194 & 753 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\scriptsize
-\item \textit{Notes:} Households and wage jobs outside Kigali City; nominal RWF of each survey. Farm average product: harvest value $Q_h$ over family farm days (hours). Farm MPL: $\hat\alpha_X\times Q_h/X_h$, with $\hat\alpha_X$ the 2SLS elasticity of Table W1 for the same sample and unit. Wages: net cash wage of wage jobs (wage farm or wage non-farm status) of persons aged 16--64, converted to a daily rate by pay unit and days worked per week, trimmed at the 1st and 99th percentiles within round; hourly wages for jobs worked in the last 7 days. Sector by ISIC section of the job: agriculture (A), industry and construction (B--F), services (G--U, including domestic workers). Village test: households in EICV clusters with at least three farm wage jobs; village farm wage = median daily wage of those jobs. N: households (farm rows), jobs (wage rows), households in the village test.
+\item \textit{Notes:} Households and wage jobs outside Kigali City. Levels in constant 2017 RWF: EICV4 (dated 2014, the year its fieldwork ended) multiplied by the ratio of the Rwandan consumer price index in 2017 to 2014 (World Bank WDI, FP.CPI.TOTL; 146.63 / 123.24 = 1.190); EICV5 (2017) unchanged. Ratios and the village test compare values within a round and do not depend on the deflator. Farm average product: harvest value $Q_h$ over family farm days (hours). Farm MPL: $\hat\alpha_X\times Q_h/X_h$, with $\hat\alpha_X$ the 2SLS elasticity of Table W1 for the same sample and unit. Wages: net cash wage of wage jobs (wage farm or wage non-farm status) of persons aged 16--64, converted to a daily rate by pay unit and days worked per week, trimmed at the 1st and 99th percentiles within round; hourly wages for jobs worked in the last 7 days. Sector by ISIC section of the job: agriculture (A), industry and construction (B--F), services (G--U, including domestic workers). Village test: households in EICV clusters with at least three farm wage jobs; village farm wage = median daily wage of those jobs. N: households (farm rows), jobs (wage rows), households in the village test.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Why Output per Family Farm Day Is Lower in EICV5 than in EICV4: Household Decomposition (W2D)}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+\multicolumn{5}{c}{$Y_h=\alpha+\delta\,\text{EICV5}_h+\varepsilon_h$ \ (1),(3);\quad $Y_h=\alpha_{d(h)}+\alpha_{m(h)}+\delta\,\text{EICV5}_h+Z_h'\gamma+\varepsilon_h$ \ (2),(4)} \\
+\midrule
+ & \multicolumn{2}{c}{Own farm only} & \multicolumn{2}{c}{All farm} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & No controls & Controls & No controls & Controls \\
+ & (1) & (2) & (3) & (4) \\
+\midrule
+\multicolumn{5}{l}{\textit{A. Components of output per family farm day (households in Table W2)}} \\
+\quad $\ln(Q_h/D_h)$: output per family farm day & -0.245*** & -0.249*** & -0.245*** & -0.264*** \\
+ & (0.046) & (0.043) & (0.021) & (0.018) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] \\
+\quad\quad $\ln Q_h$: harvest value & -0.348*** & -0.343*** & -0.376*** & -0.415*** \\
+ & (0.046) & (0.041) & (0.023) & (0.019) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] \\
+\quad\quad\quad $\ln\text{Land}_h$: area cultivated & -0.294*** & -0.289*** & -0.290*** & -0.324*** \\
+ & (0.047) & (0.042) & (0.024) & (0.019) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] \\
+\quad\quad\quad\quad $\ln P_h$: parcels cultivated & -0.220*** & -0.220*** & -0.190*** & -0.201*** \\
+ & (0.029) & (0.025) & (0.014) & (0.010) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] \\
+\quad\quad\quad\quad $\ln(\text{Land}_h/P_h)$: mean parcel size & -0.074 & -0.069* & -0.100*** & -0.123*** \\
+ & (0.048) & (0.040) & (0.024) & (0.017) \\
+ & [0.137] & [0.085] & [0.000] & [0.000] \\
+\quad\quad\quad $\ln(Q_h/\text{Land}_h)$: harvest value per are & -0.054 & -0.054 & -0.086*** & -0.091*** \\
+ & (0.046) & (0.043) & (0.022) & (0.018) \\
+ & [0.257] & [0.224] & [0.000] & [0.000] \\
+\quad\quad $\ln D_h$: family farm days & -0.103*** & -0.094*** & -0.131*** & -0.151*** \\
+ & (0.033) & (0.029) & (0.017) & (0.014) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] \\
+\quad\quad\quad $\ln L_h$: family person-months & -0.094*** & -0.089*** & -0.137*** & -0.154*** \\
+ & (0.024) & (0.021) & (0.014) & (0.012) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] \\
+\quad\quad\quad $\ln(D_h/4.33L_h)$: days per week & -0.010 & -0.005 & 0.006 & 0.003 \\
+ & (0.018) & (0.017) & (0.007) & (0.006) \\
+ & [0.580] & [0.780] & [0.375] & [0.626] \\
+Households, EICV5 / EICV4 & 1,172 / 1,224 & 1,172 / 1,224 & 11,168 / 11,707 & 11,168 / 11,707 \\
+Clusters & 1,359 & 1,359 & 2,154 & 2,154 \\
+\midrule
+\multicolumn{5}{l}{\textit{B. Price or quantity? Households that harvested large crops}} \\
+\quad $\ln Q_h$: harvest value (same households) & -0.330*** & -0.326*** & -0.362*** & -0.401*** \\
+ & (0.045) & (0.040) & (0.022) & (0.018) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] \\
+\quad $\ln Q^{large}_h$: large crops, kg $\times$ own-round district price & -0.174*** & -0.152*** & -0.248*** & -0.284*** \\
+ & (0.056) & (0.048) & (0.029) & (0.024) \\
+ & [0.002] & [0.001] & [0.000] & [0.000] \\
+\quad $\ln Q^{fixed}_h$: large crops, kg $\times$ EICV5 national price & -0.153** & -0.122** & -0.234*** & -0.269*** \\
+ & (0.059) & (0.048) & (0.031) & (0.025) \\
+ & [0.012] & [0.012] & [0.000] & [0.000] \\
+Households, EICV5 / EICV4 & 1,153 / 1,212 & 1,153 / 1,212 & 10,753 / 11,389 & 10,753 / 11,389 \\
+Clusters & 1,349 & 1,349 & 2,153 & 2,153 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Each cell: $\hat\delta$ from a separate regression on the two rounds pooled. Standard errors clustered by village in parentheses; wild cluster bootstrap p-values (999 draws) in brackets; *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Controls: district ($d$) and interview-month ($m$) fixed effects and $Z_h$ as in Table W1 (coefficients in the results file). Constant 2017 RWF (EICV4 $\times$ 1.190, Rwandan CPI). Identities, exact on one sample: $\ln(Q/D)=\ln Q-\ln D$; $\ln Q=\ln\text{Land}+\ln(Q/\text{Land})$; $\ln\text{Land}=\ln P+\ln(\text{Land}/P)$; $\ln D=\ln L+\ln(D/4.33L)+\ln 4.33$; indented rows sum to the row above. $Q$: harvest value, all crops; $D$: family farm days; $L$: family person-months; $P$: parcels cultivated. Panel B: crops coded identically in both rounds (cereals, potato, pulses, sunflower, coffee; not banana, cassava, sweet potato). $Q^{large}$: kg at each round's district median sale price, deflated; $Q^{fixed}$: kg at the EICV5 national median price, so it moves only with quantities.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Why Output per Family Farm Day Is Lower in EICV5: Ratio-of-Means Decomposition (W2A)}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{$\Delta\ln(\bar Q/\bar D)=\Delta\ln\overline{\text{Land}}+\Delta\ln(\bar Q/\overline{\text{Land}})-\Delta\ln\bar L-\Delta\ln(\bar D/4.33\bar L)$} \\
+\midrule
+ & \multicolumn{3}{c}{Own farm only} & \multicolumn{3}{c}{All farm} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & EICV4 & EICV5 & $\Delta\ln$ & EICV4 & EICV5 & $\Delta\ln$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Means, and ratios of means}} \\
+\quad Harvest value $\bar Q$ (2017 RWF) & 467,280 & 347,063 & -0.297 & 341,818 & 240,560 & -0.351 \\
+\quad\quad Area cultivated $\overline{\text{Land}}$ (ares) & 77.02 & 83.30 & 0.078 & 56.02 & 54.93 & -0.020 \\
+\quad\quad\quad Parcels $\bar P$ & 4.67 & 3.77 & -0.214 & 4.15 & 3.42 & -0.195 \\
+\quad\quad\quad Area per parcel $\overline{\text{Land}}/\bar P$ & 16.50 & 22.11 & 0.292 & 13.50 & 16.08 & 0.175 \\
+\quad\quad Harvest value per are $\bar Q/\overline{\text{Land}}$ & 6,067 & 4,166 & -0.376 & 6,101 & 4,380 & -0.332 \\
+\quad Family farm days $\bar D$ & 423 & 395 & -0.069 & 345 & 322 & -0.070 \\
+\quad\quad Family person-months $\bar L$ & 21.80 & 20.33 & -0.070 & 20.68 & 18.83 & -0.094 \\
+\quad\quad Days per week $\bar D/4.33\bar L$ & 4.48 & 4.48 & 0.000 & 3.85 & 3.94 & 0.024 \\
+\quad Output per family farm day $\bar Q/\bar D$ & 1,105 & 880 & -0.228 & 991 & 748 & -0.281 \\
+\midrule
+\multicolumn{7}{l}{\textit{Medians}} \\
+\quad Harvest value & 316,594 & 231,325 & -0.314 & 211,051 & 143,575 & -0.385 \\
+\quad Area cultivated & 55.35 & 40.34 & -0.316 & 33.86 & 25.36 & -0.289 \\
+\quad Family farm days & 377 & 362 & -0.041 & 312 & 269 & -0.150 \\
+\quad Output per family farm day, $Q_h/D_h$ & 913 & 695 & -0.273 & 724 & 570 & -0.239 \\
+\midrule
+Households & 1,224 & 1,172 &  & 11,707 & 11,168 &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Same households as Table W2D, panel A. Means over households in each round; $\Delta\ln$ = $\ln(\text{EICV5}/\text{EICV4})$. Ratios of means weight households by their output, land or days, where Table W2D weights them equally; within each panel the $\Delta\ln$ of the indented rows sum to the row above, and $\Delta\ln(\bar Q/\bar D)=\Delta\ln\bar Q-\Delta\ln\bar D$. Values in constant 2017 RWF (EICV4 $\times$ 1.190, Rwandan CPI). Medians do not decompose.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -384,6 +499,338 @@ Clusters & 1,080 & 1,080 & 1,079 & 1,079 & 1,080 & 956 & 1,080 & 1,080 & 1,076 &
 \end{tabular}
 \begin{tablenotes}\scriptsize
 \item \textit{Notes:} OLS, unweighted. Standard errors clustered by EICV sampling cluster (village) in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 999 draws) in brackets for the focal terms; stars use those p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Wage jobs of persons aged 16--64 in households outside Kigali City; agricultural wage jobs are the omitted sector. $w_j$: net cash wage per day (per hour; per day including in-kind payments). $\alpha_{g(j)}$: district, household or person fixed effects. Household and person fixed effects are removed by within-demeaning (singletons dropped); in (6) and (12) the sample is persons holding wage jobs in at least two sectors, so the gap compares the same person's wages across sectors. $X_i$: female, age bands (25--29 omitted), years of schooling, urban. 
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Annual Earnings Gap by Sector: Rate, Days and Months (Logs, District Fixed Effects) (W4)}
+\begin{threeparttable}
+\begin{tabular}{lcccccccc}
+\toprule
+\multicolumn{9}{c}{$Y_j=\alpha_{g(j)}+\beta_I\,\text{IND}_j+\beta_S\,\text{SERV}_j+X_i'\kappa+\varepsilon_j,\quad \ln E_j=\ln w_j+\ln d_j+\ln m_j+\ln 4.33$} \\
+\midrule
+ & \multicolumn{4}{c}{EICV5 (2016/17)} & \multicolumn{4}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & $\ln E_j$ & $\ln w_j$ & $\ln d_j$ & $\ln m_j$ & $\ln E_j$ & $\ln w_j$ & $\ln d_j$ & $\ln m_j$ \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+\midrule
+Industry and construction & 0.236*** & 0.536*** & 0.220*** & -0.520*** & 0.300*** & 0.522*** & 0.226*** & -0.448*** \\
+ & (0.026) & (0.011) & (0.009) & (0.021) & (0.027) & (0.013) & (0.009) & (0.022) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Services & 0.792*** & 0.224*** & 0.498*** & 0.069*** & 0.617*** & 0.194*** & 0.501*** & -0.079*** \\
+ & (0.027) & (0.015) & (0.011) & (0.022) & (0.027) & (0.016) & (0.011) & (0.023) \\
+ & [0.000] & [0.000] & [0.000] & [0.001] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Female & -0.291 & -0.142 & -0.061 & -0.088 & -0.285 & -0.164 & -0.063 & -0.057 \\
+ & (0.016) & (0.008) & (0.007) & (0.013) & (0.017) & (0.009) & (0.007) & (0.014) \\
+Age 16-19 & -0.628 & -0.414 & 0.051 & -0.265 & -0.778 & -0.481 & 0.023 & -0.320 \\
+ & (0.037) & (0.020) & (0.014) & (0.028) & (0.037) & (0.021) & (0.014) & (0.027) \\
+Age 20-24 & -0.205 & -0.164 & 0.051 & -0.093 & -0.265 & -0.161 & 0.030 & -0.134 \\
+ & (0.030) & (0.013) & (0.011) & (0.022) & (0.028) & (0.015) & (0.011) & (0.021) \\
+Age 30-39 & 0.164 & 0.087 & 0.009 & 0.068 & 0.124 & 0.056 & 0.006 & 0.062 \\
+ & (0.026) & (0.011) & (0.010) & (0.019) & (0.025) & (0.012) & (0.010) & (0.019) \\
+Age 40-49 & 0.136 & 0.074 & 0.016 & 0.046 & 0.112 & 0.052 & 0.001 & 0.060 \\
+ & (0.028) & (0.012) & (0.011) & (0.021) & (0.029) & (0.014) & (0.012) & (0.023) \\
+Age 50-64 & 0.127 & 0.108 & 0.024 & -0.005 & 0.095 & 0.093 & 0.002 & 0.000 \\
+ & (0.030) & (0.013) & (0.012) & (0.024) & (0.030) & (0.015) & (0.013) & (0.023) \\
+Years of schooling & 0.068 & 0.062 & 0.005 & 0.001 & 0.071 & 0.067 & 0.005 & -0.001 \\
+ & (0.003) & (0.002) & (0.001) & (0.002) & (0.004) & (0.002) & (0.001) & (0.002) \\
+Urban & 0.418 & 0.141 & 0.051 & 0.226 & 0.385 & 0.132 & 0.062 & 0.191 \\
+ & (0.049) & (0.022) & (0.015) & (0.038) & (0.041) & (0.023) & (0.014) & (0.028) \\
+\midrule
+Mean of $Y$, agricultural wage jobs & 10.70 & 6.54 & 1.06 & 1.63 & 10.71 & 6.49 & 1.03 & 1.72 \\
+Wage jobs (observations) & 20,072 & 20,072 & 20,072 & 20,072 & 19,424 & 19,424 & 19,424 & 19,424 \\
+Clusters & 1,080 & 1,080 & 1,080 & 1,080 & 1,080 & 1,080 & 1,080 & 1,080 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} OLS, unweighted. Standard errors clustered by EICV sampling cluster (village) in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 999 draws) in brackets for the focal terms; stars use those p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Wage jobs of persons aged 16--64 in households outside Kigali City; agricultural wage jobs omitted. Annual earnings of the job $E_j=w_j\times d_j\times4.33\times m_j$: $w_j$ net cash wage per day, $d_j$ days worked per week (last 7 days, or the round $\times$ sector median if the job was not worked that week), $m_j$ months worked in the last 12 (0 months set to 0.5). In logs the identity is exact, so within a panel the sector coefficients in the $w$, $d$ and $m$ columns sum to the $E$ column. $X_i$: female, age bands (25--29 omitted), years of schooling, urban.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Annual Earnings Gap by Sector: Rate, Days and Months (Levels, District Fixed Effects) (W4)}
+\begin{threeparttable}
+\begin{tabular}{lcccccccc}
+\toprule
+\multicolumn{9}{c}{$Y_j=\alpha_{g(j)}+\beta_I\,\text{IND}_j+\beta_S\,\text{SERV}_j+X_i'\kappa+\varepsilon_j,\quad E_j=4.33\,w_jd_jm_j$} \\
+\midrule
+ & \multicolumn{4}{c}{EICV5 (2016/17)} & \multicolumn{4}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & $E_j$ ('000 RWF) & $w_j$ (RWF) & $d_j$ (days) & $m_j$ (months) & $E_j$ ('000 RWF) & $w_j$ (RWF) & $d_j$ (days) & $m_j$ (months) \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+\midrule
+Industry and construction & 30.76*** & 627.98*** & 0.73*** & -2.30*** & 42.14*** & 609.13*** & 0.75*** & -2.03*** \\
+ & (4.13) & (17.55) & (0.03) & (0.09) & (4.28) & (21.57) & (0.03) & (0.10) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Services & 161.05*** & 529.79*** & 2.13*** & 0.56*** & 123.70*** & 431.50*** & 2.12*** & -0.15 \\
+ & (6.05) & (23.57) & (0.04) & (0.10) & (5.35) & (21.80) & (0.04) & (0.11) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.187] \\
+Female & -36.07 & -181.83 & -0.22 & -0.36 & -40.28 & -213.80 & -0.23 & -0.24 \\
+ & (3.11) & (12.62) & (0.02) & (0.06) & (3.29) & (14.18) & (0.02) & (0.07) \\
+Age 16-19 & -83.60 & -425.19 & 0.23 & -1.21 & -102.30 & -520.27 & 0.15 & -1.45 \\
+ & (5.75) & (24.86) & (0.04) & (0.12) & (5.83) & (27.45) & (0.04) & (0.13) \\
+Age 20-24 & -54.41 & -251.95 & 0.20 & -0.50 & -60.74 & -258.17 & 0.11 & -0.65 \\
+ & (5.72) & (23.21) & (0.03) & (0.10) & (5.50) & (24.72) & (0.03) & (0.10) \\
+Age 30-39 & 52.28 & 176.22 & 0.02 & 0.40 & 30.29 & 93.79 & 0.01 & 0.40 \\
+ & (6.04) & (22.45) & (0.03) & (0.09) & (5.61) & (22.66) & (0.03) & (0.10) \\
+Age 40-49 & 39.48 & 132.31 & 0.05 & 0.30 & 23.74 & 73.20 & 0.00 & 0.39 \\
+ & (6.38) & (23.26) & (0.03) & (0.10) & (6.41) & (26.45) & (0.03) & (0.11) \\
+Age 50-64 & 51.58 & 231.95 & 0.03 & 0.07 & 33.59 & 165.65 & -0.01 & 0.13 \\
+ & (6.84) & (25.66) & (0.03) & (0.11) & (6.21) & (26.26) & (0.04) & (0.11) \\
+Years of schooling & 25.70 & 116.13 & 0.01 & 0.02 & 24.92 & 122.53 & 0.01 & -0.00 \\
+ & (1.28) & (4.74) & (0.00) & (0.01) & (1.38) & (5.39) & (0.00) & (0.01) \\
+Urban & 115.33 & 354.99 & 0.22 & 1.04 & 115.36 & 352.81 & 0.25 & 1.04 \\
+ & (13.42) & (47.95) & (0.05) & (0.17) & (12.23) & (45.45) & (0.05) & (0.14) \\
+\midrule
+Mean of $Y$, agricultural wage jobs & 69.45 & 737.47 & 3.12 & 6.74 & 69.46 & 725.93 & 3.06 & 7.21 \\
+Wage jobs (observations) & 20,072 & 20,072 & 20,072 & 20,072 & 19,424 & 19,424 & 19,424 & 19,424 \\
+Clusters & 1,080 & 1,080 & 1,080 & 1,080 & 1,080 & 1,080 & 1,080 & 1,080 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} OLS, unweighted. Standard errors clustered by EICV sampling cluster (village) in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 999 draws) in brackets for the focal terms; stars use those p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Wage jobs of persons aged 16--64 in households outside Kigali City; agricultural wage jobs omitted. Annual earnings of the job $E_j=w_j\times d_j\times4.33\times m_j$: $w_j$ net cash wage per day, $d_j$ days worked per week (last 7 days, or the round $\times$ sector median if the job was not worked that week), $m_j$ months worked in the last 12 (0 months set to 0.5). In logs the identity is exact, so within a panel the sector coefficients in the $w$, $d$ and $m$ columns sum to the $E$ column. $X_i$: female, age bands (25--29 omitted), years of schooling, urban. Levels: $E_j$ in thousands of RWF per year.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Annual Earnings Gap by Sector: Rate, Days and Months (Logs, Household Fixed Effects) (W4)}
+\begin{threeparttable}
+\begin{tabular}{lcccccccc}
+\toprule
+\multicolumn{9}{c}{$Y_j=\alpha_{g(j)}+\beta_I\,\text{IND}_j+\beta_S\,\text{SERV}_j+X_i'\kappa+\varepsilon_j,\quad \ln E_j=\ln w_j+\ln d_j+\ln m_j+\ln 4.33$} \\
+\midrule
+ & \multicolumn{4}{c}{EICV5 (2016/17)} & \multicolumn{4}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & $\ln E_j$ & $\ln w_j$ & $\ln d_j$ & $\ln m_j$ & $\ln E_j$ & $\ln w_j$ & $\ln d_j$ & $\ln m_j$ \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+\midrule
+Industry and construction & 0.169*** & 0.484*** & 0.211*** & -0.526*** & 0.196*** & 0.455*** & 0.209*** & -0.468*** \\
+ & (0.028) & (0.011) & (0.010) & (0.024) & (0.030) & (0.014) & (0.011) & (0.024) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Services & 0.458*** & 0.070*** & 0.447*** & -0.059* & 0.297*** & 0.088*** & 0.424*** & -0.215*** \\
+ & (0.035) & (0.017) & (0.016) & (0.029) & (0.035) & (0.019) & (0.016) & (0.031) \\
+ & [0.000] & [0.000] & [0.000] & [0.051] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Female & -0.386 & -0.154 & -0.081 & -0.151 & -0.364 & -0.162 & -0.084 & -0.118 \\
+ & (0.018) & (0.008) & (0.008) & (0.014) & (0.019) & (0.010) & (0.009) & (0.015) \\
+Age 16-19 & -0.707 & -0.420 & 0.018 & -0.304 & -0.895 & -0.551 & 0.016 & -0.359 \\
+ & (0.050) & (0.027) & (0.020) & (0.035) & (0.053) & (0.032) & (0.021) & (0.035) \\
+Age 20-24 & -0.247 & -0.180 & 0.051 & -0.118 & -0.360 & -0.265 & 0.051 & -0.146 \\
+ & (0.041) & (0.021) & (0.016) & (0.030) & (0.042) & (0.025) & (0.017) & (0.030) \\
+Age 30-39 & 0.141 & 0.107 & 0.003 & 0.031 & 0.167 & 0.091 & -0.010 & 0.086 \\
+ & (0.038) & (0.018) & (0.015) & (0.028) & (0.038) & (0.022) & (0.017) & (0.029) \\
+Age 40-49 & 0.059 & 0.061 & -0.014 & 0.012 & 0.024 & 0.013 & -0.024 & 0.035 \\
+ & (0.045) & (0.020) & (0.019) & (0.033) & (0.046) & (0.025) & (0.020) & (0.034) \\
+Age 50-64 & -0.003 & 0.093 & -0.024 & -0.071 & 0.017 & 0.029 & 0.018 & -0.030 \\
+ & (0.047) & (0.021) & (0.018) & (0.035) & (0.048) & (0.025) & (0.020) & (0.035) \\
+Years of schooling & 0.046 & 0.051 & -0.004 & -0.001 & 0.057 & 0.066 & -0.005 & -0.003 \\
+ & (0.005) & (0.003) & (0.002) & (0.003) & (0.007) & (0.004) & (0.002) & (0.004) \\
+\midrule
+Households (FE groups) & 6,052 & 6,052 & 6,052 & 6,052 & 5,656 & 5,656 & 5,656 & 5,656 \\
+Wage jobs (observations) & 16,394 & 16,394 & 16,394 & 16,394 & 15,480 & 15,480 & 15,480 & 15,480 \\
+Clusters & 1,079 & 1,079 & 1,079 & 1,079 & 1,076 & 1,076 & 1,076 & 1,076 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} OLS, unweighted. Standard errors clustered by EICV sampling cluster (village) in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 999 draws) in brackets for the focal terms; stars use those p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Wage jobs of persons aged 16--64 in households outside Kigali City; agricultural wage jobs omitted. Annual earnings of the job $E_j=w_j\times d_j\times4.33\times m_j$: $w_j$ net cash wage per day, $d_j$ days worked per week (last 7 days, or the round $\times$ sector median if the job was not worked that week), $m_j$ months worked in the last 12 (0 months set to 0.5). In logs the identity is exact, so within a panel the sector coefficients in the $w$, $d$ and $m$ columns sum to the $E$ column. Household fixed effects removed by within-demeaning (singletons dropped); urban is absorbed. $X_i$: female, age bands (25--29 omitted), years of schooling.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Annual Earnings Gap by Sector: Rate, Days and Months (Levels, Household Fixed Effects) (W4)}
+\begin{threeparttable}
+\begin{tabular}{lcccccccc}
+\toprule
+\multicolumn{9}{c}{$Y_j=\alpha_{g(j)}+\beta_I\,\text{IND}_j+\beta_S\,\text{SERV}_j+X_i'\kappa+\varepsilon_j,\quad E_j=4.33\,w_jd_jm_j$} \\
+\midrule
+ & \multicolumn{4}{c}{EICV5 (2016/17)} & \multicolumn{4}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & $E_j$ ('000 RWF) & $w_j$ (RWF) & $d_j$ (days) & $m_j$ (months) & $E_j$ ('000 RWF) & $w_j$ (RWF) & $d_j$ (days) & $m_j$ (months) \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+\midrule
+Industry and construction & 19.63*** & 545.14*** & 0.71*** & -2.25*** & 29.04*** & 505.96*** & 0.72*** & -2.15*** \\
+ & (3.22) & (15.69) & (0.03) & (0.10) & (3.98) & (20.99) & (0.03) & (0.11) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Services & 53.99*** & 160.76*** & 1.94*** & -0.19 & 36.03*** & 123.13*** & 1.87*** & -0.91*** \\
+ & (5.46) & (22.88) & (0.05) & (0.13) & (5.30) & (25.24) & (0.05) & (0.14) \\
+ & [0.000] & [0.000] & [0.000] & [0.165] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Female & -51.11 & -208.01 & -0.28 & -0.70 & -50.17 & -217.23 & -0.30 & -0.57 \\
+ & (3.63) & (13.41) & (0.02) & (0.06) & (3.63) & (16.18) & (0.03) & (0.07) \\
+Age 16-19 & -113.80 & -490.83 & 0.11 & -1.57 & -138.51 & -662.49 & 0.11 & -1.77 \\
+ & (11.31) & (42.58) & (0.06) & (0.16) & (12.00) & (51.85) & (0.06) & (0.17) \\
+Age 20-24 & -63.40 & -279.58 & 0.19 & -0.69 & -88.89 & -396.88 & 0.18 & -0.77 \\
+ & (9.30) & (37.01) & (0.05) & (0.14) & (10.48) & (45.74) & (0.05) & (0.15) \\
+Age 30-39 & 52.96 & 191.31 & -0.03 & 0.24 & 54.79 & 175.72 & -0.03 & 0.53 \\
+ & (9.61) & (33.31) & (0.05) & (0.13) & (9.34) & (40.35) & (0.05) & (0.14) \\
+Age 40-49 & 23.44 & 89.54 & -0.05 & 0.09 & 14.06 & 40.60 & -0.06 & 0.24 \\
+ & (10.30) & (35.40) & (0.06) & (0.15) & (10.27) & (43.59) & (0.06) & (0.17) \\
+Age 50-64 & 25.27 & 164.07 & -0.13 & -0.34 & 17.65 & 93.86 & 0.03 & -0.11 \\
+ & (10.45) & (37.56) & (0.05) & (0.16) & (9.99) & (42.91) & (0.06) & (0.17) \\
+Years of schooling & 20.24 & 88.86 & -0.02 & 0.01 & 23.62 & 110.58 & -0.03 & -0.01 \\
+ & (1.79) & (6.86) & (0.01) & (0.02) & (2.27) & (8.63) & (0.01) & (0.02) \\
+\midrule
+Households (FE groups) & 6,052 & 6,052 & 6,052 & 6,052 & 5,656 & 5,656 & 5,656 & 5,656 \\
+Wage jobs (observations) & 16,394 & 16,394 & 16,394 & 16,394 & 15,480 & 15,480 & 15,480 & 15,480 \\
+Clusters & 1,079 & 1,079 & 1,079 & 1,079 & 1,076 & 1,076 & 1,076 & 1,076 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} OLS, unweighted. Standard errors clustered by EICV sampling cluster (village) in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 999 draws) in brackets for the focal terms; stars use those p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Wage jobs of persons aged 16--64 in households outside Kigali City; agricultural wage jobs omitted. Annual earnings of the job $E_j=w_j\times d_j\times4.33\times m_j$: $w_j$ net cash wage per day, $d_j$ days worked per week (last 7 days, or the round $\times$ sector median if the job was not worked that week), $m_j$ months worked in the last 12 (0 months set to 0.5). In logs the identity is exact, so within a panel the sector coefficients in the $w$, $d$ and $m$ columns sum to the $E$ column. Household fixed effects removed by within-demeaning (singletons dropped); urban is absorbed. $X_i$: female, age bands (25--29 omitted), years of schooling. Levels: $E_j$ in thousands of RWF per year.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Annual Earnings in Levels: Medians and Decomposition (W4)}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{Medians by sector; Shapley split} \\
+\midrule
+ & \multicolumn{3}{c}{EICV5 (2016/17)} & \multicolumn{3}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Agriculture & Industry & Services & Agriculture & Industry & Services \\
+\midrule
+Daily wage $w$ (RWF) & 700 & 1,200 & 1,000 & 650 & 1,200 & 1,000 \\
+Days per week $d$ & 3 & 4 & 6 & 3 & 4 & 6 \\
+Months per year $m$ & 6.0 & 3.0 & 8.0 & 7.0 & 4.0 & 7.0 \\
+$4.33\,w\,d\,m$ at the medians (RWF/yr) & 54,600 & 62,400 & 208,000 & 59,150 & 83,200 & 182,000 \\
+Median annual earnings (RWF/yr) & 52,000 & 65,000 & 120,000 & 52,000 & 69,333 & 104,000 \\
+Mean annual earnings (RWF/yr) & 69,454 & 143,516 & 319,671 & 69,463 & 159,723 & 281,198 \\
+Wage jobs & 11,937 & 4,382 & 3,753 & 10,648 & 4,575 & 4,201 \\
+\midrule
+\multicolumn{7}{l}{\textit{Gap to agriculture in $4.33\,w\,d\,m$ (RWF/yr), Shapley split}} \\
+\quad Daily wage &  & 33,583 & 41,600 &  & 45,283 & 47,775 \\
+\quad Days per week &  & 17,983 & 78,000 &  & 21,450 & 75,075 \\
+\quad Months per year &  & -43,767 & 33,800 &  & -42,683 & 0 \\
+\quad Total &  & 7,800 & 153,400 &  & 24,050 & 122,850 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Wage jobs as in the W4 regressions (sample with non-missing person controls). Medians of each component by sector; annual earnings $E=4.33\,w\,d\,m$ per job. The product of the component medians is not the median of the product; the Shapley rows split the gap in that product between a sector and agriculture into the part due to each component, averaging over the six orders in which the components can be switched from the agricultural to the sector median. Means exceed medians because permanent, full-year jobs sit in the upper tail.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Contract Type by Sector (W5)}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccccc}
+\toprule
+\multicolumn{13}{c}{Shares and medians} \\
+\midrule
+ & \multicolumn{6}{c}{EICV5 (2016/17)} & \multicolumn{6}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+ & \% of sector & N & $w$ & $d$ & $m$ & $E$ & \% of sector & N & $w$ & $d$ & $m$ & $E$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Agriculture}} \\
+\quad Daily worker & 97.5 & 11,640 & 700 & 3 & 6 & 52,000 & 95.8 & 10,194 & 615 & 3 & 7 & 52,000 \\
+\quad Temporary, casual or seasonal & 1.2 & 142 & 1,000 & 3 & 4 & 50,000 & 2.8 & 293 & 900 & 3 & 4 & 52,000 \\
+\quad Permanent & 1.3 & 155 & 659 & 6 & 10 & 120,000 & 1.5 & 159 & 495 & 6 & 10 & 75,000 \\
+\multicolumn{13}{l}{\textit{Industry and construction}} \\
+\quad Daily worker & 90.8 & 3,979 & 1,200 & 4 & 3 & 62,400 & 92.2 & 4,219 & 1,200 & 4 & 3 & 69,333 \\
+\quad Temporary, casual or seasonal & 5.1 & 222 & 1,200 & 4 & 3 & 60,333 & 4.7 & 216 & 1,500 & 4 & 4 & 114,600 \\
+\quad Permanent & 4.1 & 181 & 1,415 & 6 & 11 & 240,000 & 3.1 & 140 & 1,721 & 5 & 12 & 312,000 \\
+\multicolumn{13}{l}{\textit{Services}} \\
+\quad Daily worker & 37.9 & 1,425 & 1,000 & 6 & 5 & 83,200 & 47.8 & 2,009 & 1,000 & 6 & 4 & 69,333 \\
+\quad Temporary, casual or seasonal & 10.9 & 410 & 1,200 & 6 & 5 & 96,000 & 10.1 & 423 & 1,154 & 6 & 6 & 120,000 \\
+\quad Permanent & 51.1 & 1,920 & 989 & 6 & 11 & 200,000 & 42.1 & 1,769 & 989 & 6 & 11 & 204,000 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Wage jobs as in Table W3. Contract type from the wage module: daily worker; temporary, casual, seasonal or other; permanent. $w$: median daily wage (RWF); $d$: days per week; $m$: months per year; $E$: median annual earnings (RWF). Permanent jobs are paid mostly by the month, so their daily rate is monthly pay over about 26 days. Share of permanent jobs with tax deducted from pay (EICV4 only): agriculture 8\%; industry and construction 31\%; services 38\%.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Wages by Contract Type and Sector (W5)}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccccc}
+\toprule
+\multicolumn{13}{c}{$Y_j=\alpha_{g(j)}+\delta_F\text{FIXED}_j+\delta_P\text{PERM}_j+\beta_I\text{IND}_j+\beta_S\text{SERV}_j+X_i'\kappa+\varepsilon_j$} \\
+\midrule
+ & \multicolumn{6}{c}{EICV5 (2016/17)} & \multicolumn{6}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+ & $\ln w$ & $\ln w$ & $\ln w$ & $\ln E$ & $E$ & $\ln w$ & $\ln w$ & $\ln w$ & $\ln w$ & $\ln E$ & $E$ & $\ln w$ \\
+ & & & Daily only & & ('000) & & & & Daily only & & ('000) & \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) & (11) & (12) \\
+\midrule
+Temporary, casual or seasonal & 0.149*** & 0.048 &  & 0.125** & 38.475*** & -0.099*** & 0.138*** & 0.110*** &  & 0.237*** & 40.839*** & 0.010 \\
+ & (0.034) & (0.034) &  & (0.053) & (12.769) & (0.038) & (0.030) & (0.029) &  & (0.046) & (10.566) & (0.039) \\
+ & [0.000] & [0.156] &  & [0.011] & [0.001] & [0.006] & [0.000] & [0.001] &  & [0.000] & [0.000] & [0.787] \\
+Permanent & -0.066*** & -0.146*** &  & 0.774*** & 202.296*** & -0.440*** & -0.161*** & -0.178*** &  & 0.698*** & 183.073*** & -0.446*** \\
+ & (0.020) & (0.023) &  & (0.038) & (11.038) & (0.029) & (0.023) & (0.025) &  & (0.038) & (10.139) & (0.033) \\
+ & [0.002] & [0.000] &  & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] &  & [0.000] & [0.000] & [0.000] \\
+Industry and construction &  & 0.536*** & 0.570*** & 0.223*** & 27.149*** & 0.488*** &  & 0.519*** & 0.550*** & 0.307*** & 44.209*** & 0.447*** \\
+ &  & (0.011) & (0.011) & (0.026) & (4.008) & (0.011) &  & (0.013) & (0.013) & (0.027) & (4.168) & (0.014) \\
+ &  & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] &  & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Services &  & 0.285*** & 0.342*** & 0.438*** & 67.964*** & 0.213*** &  & 0.249*** & 0.309*** & 0.366*** & 59.245*** & 0.176*** \\
+ &  & (0.017) & (0.018) & (0.032) & (6.913) & (0.018) &  & (0.017) & (0.018) & (0.030) & (5.799) & (0.019) \\
+ &  & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] &  & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Female & -0.275 & -0.142 & -0.142 & -0.290 & -35.628 & -0.158 & -0.305 & -0.164 & -0.167 & -0.274 & -37.774 & -0.167 \\
+ & (0.008) & (0.008) & (0.006) & (0.016) & (3.082) & (0.008) & (0.009) & (0.009) & (0.008) & (0.017) & (3.207) & (0.010) \\
+Age 16-19 & -0.400 & -0.406 & -0.171 & -0.667 & -93.660 & -0.404 & -0.479 & -0.472 & -0.259 & -0.800 & -108.516 & -0.537 \\
+ & (0.020) & (0.019) & (0.015) & (0.037) & (6.045) & (0.026) & (0.020) & (0.020) & (0.017) & (0.038) & (6.133) & (0.031) \\
+Age 20-24 & -0.158 & -0.164 & -0.055 & -0.204 & -53.910 & -0.172 & -0.153 & -0.162 & -0.050 & -0.258 & -59.101 & -0.263 \\
+ & (0.014) & (0.013) & (0.010) & (0.029) & (5.600) & (0.020) & (0.015) & (0.015) & (0.013) & (0.028) & (5.472) & (0.025) \\
+Age 30-39 & 0.084 & 0.088 & 0.030 & 0.156 & 50.231 & 0.103 & 0.051 & 0.056 & 0.031 & 0.123 & 29.919 & 0.093 \\
+ & (0.012) & (0.011) & (0.009) & (0.025) & (5.773) & (0.018) & (0.013) & (0.012) & (0.011) & (0.024) & (5.447) & (0.021) \\
+Age 40-49 & 0.066 & 0.075 & 0.035 & 0.131 & 38.104 & 0.055 & 0.033 & 0.053 & 0.032 & 0.110 & 23.116 & 0.010 \\
+ & (0.013) & (0.012) & (0.010) & (0.027) & (6.181) & (0.020) & (0.015) & (0.014) & (0.013) & (0.028) & (6.177) & (0.024) \\
+Age 50-64 & 0.086 & 0.109 & 0.038 & 0.119 & 49.517 & 0.083 & 0.068 & 0.096 & 0.053 & 0.084 & 30.694 & 0.026 \\
+ & (0.014) & (0.013) & (0.011) & (0.029) & (6.484) & (0.021) & (0.016) & (0.015) & (0.013) & (0.029) & (5.963) & (0.024) \\
+Years of schooling & 0.070 & 0.063 & 0.024 & 0.057 & 22.672 & 0.051 & 0.078 & 0.070 & 0.029 & 0.058 & 21.776 & 0.066 \\
+ & (0.002) & (0.002) & (0.001) & (0.003) & (1.166) & (0.003) & (0.002) & (0.002) & (0.002) & (0.004) & (1.281) & (0.004) \\
+Urban & 0.204 & 0.150 & 0.131 & 0.365 & 101.311 &  & 0.212 & 0.152 & 0.158 & 0.301 & 93.716 &  \\
+ & (0.024) & (0.022) & (0.022) & (0.047) & (12.293) &  & (0.023) & (0.023) & (0.029) & (0.040) & (11.408) &  \\
+\midrule
+Fixed effects & District & District & District & District & District & Household & District & District & District & District & District & Household \\
+Households (FE groups) &  &  &  &  &  & 6,052 &  &  &  &  &  & 5,655 \\
+Wage jobs (observations) & 20,072 & 20,072 & 17,044 & 20,072 & 20,072 & 16,394 & 19,422 & 19,422 & 16,422 & 19,422 & 19,422 & 15,478 \\
+Clusters & 1,080 & 1,080 & 1,078 & 1,080 & 1,080 & 1,079 & 1,080 & 1,080 & 1,076 & 1,080 & 1,080 & 1,076 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} OLS, unweighted. Standard errors clustered by EICV sampling cluster (village) in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 999 draws) in brackets for the focal terms; stars use those p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Wage jobs as in Table W3. Omitted: daily workers in agriculture. (3) and (9): daily workers only, so the sector gaps are among casual day labour. $E$: annual earnings of the job, $4.33\,w\,d\,m$ (levels in thousands of RWF). Household fixed effects removed by within-demeaning. $X_i$: female, age bands (25--29 omitted), years of schooling, urban (absorbed with household FE).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Rationing within the Household: Farm-Wage Workers and Their Own Farm's MPL (W6)}
+\begin{threeparttable}
+\begin{tabular}{lcc}
+\toprule
+\multicolumn{3}{c}{Medians and shares} \\
+\midrule
+ & EICV5 (2016/17) & EICV4 (2013/14) \\
+\midrule
+Farm households with a member in farm wage work & 6,773 & 6,389 \\
+Members in farm wage work & 10,890 & 9,949 \\
+Member's farm daily wage, median (RWF) & 700 & 612 \\
+Household farm MPL per day, median (RWF) & 190 & 202 \\
+Farm MPL per day, households with no farm-wage member (RWF) & 299 & 323 \\
+Households with MPL below the member's wage, per day (\%) & 90.8 & 90.2 \\
+Median MPL / member's wage, per day & 0.27 & 0.30 \\
+Households with average product below the member's wage (\%) & 65.3 & 62.5 \\
+Members with MPL below their own wage, per hour (\%) & 86.5 & 87.5 \\
+Median MPL / own wage, per hour & 0.33 & 0.33 \\
+Members with an hourly wage (worked last 7 days) & 5,520 & 4,900 \\
+Farm wage days per week, median & 3 & 3 \\
+Farm wage months per year, median & 6.0 & 8.0 \\
+Farm wage days per year, median & 78 & 78 \\
+Members who also work on the own farm (\%) & 95.7 & 95.8 \\
+Own-farm days per year, median (if any) & 104 & 139 \\
+Wage + own-farm days per year, median & 212 & 234 \\
+Own-farm days $\times$ (wage $-$ MPL), median (RWF/yr) & 51,374 & 51,118 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} All-farm households (cultivating, positive harvest value, outside Kigali) with at least one member aged 16--64 holding an agricultural wage job. MPL per day (hour): $\hat\alpha_X Q_h/X_h$ from Table W1 (all farm, district and interview-month fixed effects). Member's wage: median daily (hourly) wage over the member's agricultural wage jobs; household comparison uses the median across its farm-wage members. Hourly comparison: members who worked for wages in the last 7 days. Farm wage days per year: $d\times4.33\times m$ summed over the member's agricultural wage jobs. Last row: the wage the member would earn on the days spent on the own farm, minus what those days add to output at the household's MPL; members with own-farm days only. If more wage days were available at the going wage, moving own-farm days to wage work would raise income; members do not, which is consistent with wage work being rationed (or with costs of wage work not observed here).
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

@@ -1,0 +1,14 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,caption,helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{empty}
+\begin{document}
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{F9_output_level_vs_lndays_plot.pdf}
+\caption{Output (RWF) and family labour, own-farm-only households (level-log OLS, no controls; y-axis cut at the 99th percentile)}
+\begin{minipage}{\textwidth}\footnotesize\textit{Notes:} Farm households outside Kigali City that cultivated land and report a positive harvest value. Own farm only: no member works off the household's own farm. Farm + farm wage: some member does farm wage work, none has a non-farm job. Any non-farm job: some member has a non-farm job. Data: EICV, NISR. Script: micro-analysis/lewis\_subsistence\_figures.py (F9\_output\_level\_vs\_lndays).\end{minipage}
+\end{figure}
+\end{document}

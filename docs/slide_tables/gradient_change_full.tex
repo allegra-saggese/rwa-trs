@@ -1,0 +1,32 @@
+\documentclass[border=6pt,varwidth]{standalone}
+\usepackage{booktabs,threeparttable,amsmath,amssymb,adjustbox}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\scriptsize\setlength{\tabcolsep}{4pt}\setlength{\parindent}{0pt}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\label{tab:mt_gradient_linear}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.8\textheight}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Services workers} & \multicolumn{2}{c}{Farm workers incl. subsistence} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & 2002 & Change to 2022 & 2002 & Change to 2022 \\
+ & (1) & (2) & (3) & (4) \\
+\midrule
+Distance to Akagera (km) & $-$0.0143$^{**}$ & 0.0148$^{***}$ & 0.0055$^{*}$ & $-$0.0067$^{*}$ \\
+ & (0.0064) & (0.0044) & (0.0032) & (0.0028) \\
+Distance to Nyungwe (km) & $-$0.0052 & 0.0000 & 0.0036$^{*}$ & 0.0012 \\
+ & (0.0057) & (0.0019) & (0.0014) & (0.0014) \\
+Distance to Volcanoes (km) & 0.0027 & $-$0.0011 & $-$0.0007 & 0.0003 \\
+ & (0.0044) & (0.0029) & (0.0015) & (0.0012) \\
+\midrule
+Catchment $\times$ period FE & Yes & Yes & Yes & Yes \\
+Sectors & 286 & 286 & 286 & 286 \\
+Observations & 858 & 858 & 858 & 858 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{0.97\textwidth}\scriptsize
+\textit{Notes:} OLS, the 3 periods stacked (2002, 2012, 2022). For each outcome one regression gives both columns: the slope in 2002 and the change in the slope from 2002 to 2022 (the interaction of distance with the 2022 dummy). Outcomes are in logs, so a coefficient is a log-point difference; controls are log area and log adults aged 16 and over. Farm workers include the estimated subsistence farmers of 2022, when the Census counts farming as work only if it is mainly for the market. Sample: the 286 sectors outside Kigali City whose nearest park is Akagera, Nyungwe or Volcanoes. Each sector is assigned to the park nearest its centroid; distance is from the centroid to that park's boundary. Controls and catchment effects are interacted with period. Standard errors clustered by district in parentheses; stars follow wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws): *** $p<0.01$, ** $p<0.05$, * $p<0.1$.
+\end{minipage}
+\end{document}

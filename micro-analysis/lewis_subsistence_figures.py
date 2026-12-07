@@ -23,7 +23,7 @@ Inputs: extracts written by lewis_surplus_labour.py (households) and lewis_wage_
 wage jobs). Run those first.
   F6b one file per round, one panel per main crop: ln harvest value vs ln family days, own farm only; that crop's
       households in colour over all own-farm-only households in grey, with the crop's own OLS slope (no controls)
-  P0  profile table by group and round -> docs/lewis_subsistence_profile.tex and output/tables/lewis_subsistence_profile.csv
+  P0  profile table by group and round -> docs/lewis_subsistence_profile.tex and docs/lewis_subsistence_profile.csv
   F9  harvest value in RWF (levels) vs ln family farm days, own farm only (scatter with a level-log OLS fit, no
       controls; slope = RWF per log point of days; y-axis shown up to the 99th percentile, all points in the fit)
   F8  harvest value (RWF) vs cultivated land (ares), all farm households, female vs male head (log-log scatter with
@@ -38,7 +38,7 @@ wage jobs). Run those first.
       log-log, 45-degree line, OLS fit per group (no controls)
 
 AER layout: each figure is also written as its own LaTeX page, figure on top and caption and notes below
-(output/figures/lewis/aer/<name>.tex and .pdf). The plot carries no title; the caption holds it.
+(docs/figures/lewis_subsistence/<name>.tex and .pdf). The plot carries no title; the caption holds it.
 P0 is reported as means with standard deviations in parentheses (AER layout).
 """
 import sys
@@ -58,7 +58,8 @@ import lewis_surplus_labour as S  # noqa: E402
 import lewis_wage_gap as W  # noqa: E402
 
 RND = "EICV5"
-OUT = P.FIGS / "lewis"
+OUT = P.FIGS / "lewis"                              # PNG/PDF for coauthors (Dropbox)
+AER = P.REPO / "docs" / "figures" / "lewis_subsistence"  # AER pages, versioned in the repo
 GROUPS = ["Own farm only", "Farm + farm wage", "Any non-farm job"]
 COL = {"Own farm only": "#1b4f72", "Farm + farm wage": "#7fb3d5", "Any non-farm job": "#bfbfbf"}
 plt.rcParams.update({"font.family": "sans-serif", "font.size": 10, "axes.spines.top": False,
@@ -82,9 +83,9 @@ AER_STEMS = []
 
 
 def save(fig, name, suffix=None, caption=None):
-    """Save PNG/PDF without a plot title, plus an AER page (figure, caption below, notes) in OUT/aer/."""
+    """Save PNG/PDF without a plot title, plus an AER page (figure, caption below, notes) in docs/figures/lewis_subsistence/."""
     suffix = f"_{RND}" if suffix is None else suffix
-    OUT.mkdir(parents=True, exist_ok=True); (OUT / "aer").mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True); AER.mkdir(parents=True, exist_ok=True)
     cap = caption or (fig._suptitle.get_text() if fig._suptitle else "")
     if fig._suptitle:
         fig._suptitle.set_text("")
@@ -94,7 +95,7 @@ def save(fig, name, suffix=None, caption=None):
     stem = f"{name}{suffix}"
     for ext in ("png", "pdf"):
         fig.savefig(OUT / f"{stem}.{ext}", dpi=200)
-    fig.savefig(OUT / "aer" / f"{stem}_plot.pdf")
+    fig.savefig(AER / f"{stem}_plot.pdf")
     plt.close(fig)
     esc = lambda t: t.replace("%", r"\%").replace("&", r"\&").replace("_", r"\_")
     tex = [r"\documentclass[11pt]{article}", r"\usepackage[margin=0.8in]{geometry}",
@@ -105,7 +106,7 @@ def save(fig, name, suffix=None, caption=None):
            r"\begin{minipage}{\textwidth}\footnotesize\textit{Notes:} " + esc(NOTES.get(name, GROUP_NOTE)) +
            rf" Data: EICV, NISR. Script: micro-analysis/lewis\_subsistence\_figures.py ({esc(stem)}).\end{{minipage}}",
            r"\end{figure}", r"\end{document}"]
-    (OUT / "aer" / f"{stem}.tex").write_text("\n".join(tex) + "\n")
+    (AER / f"{stem}.tex").write_text("\n".join(tex) + "\n")
     AER_STEMS.append(stem)
     print(f"-> {OUT / stem}.png")
 
@@ -113,11 +114,11 @@ def save(fig, name, suffix=None, caption=None):
 def compile_aer():
     import subprocess
     for st in AER_STEMS:
-        subprocess.run(["pdflatex", "-interaction=nonstopmode", f"{st}.tex"], cwd=OUT / "aer",
+        subprocess.run(["pdflatex", "-interaction=nonstopmode", f"{st}.tex"], cwd=AER,
                        stdout=subprocess.DEVNULL, check=False)
         for ext in ("aux", "log"):
-            (OUT / "aer" / f"{st}.{ext}").unlink(missing_ok=True)
-    print(f"-> {OUT / 'aer'} ({len(AER_STEMS)} AER pages)")
+            (AER / f"{st}.{ext}").unlink(missing_ok=True)
+    print(f"-> {AER} ({len(AER_STEMS)} AER pages)")
 
 
 def f1(d):
@@ -265,7 +266,7 @@ def profile(d):
             r.update({f"main_{c}": 100 * (x.main_crop == c).mean() for c in CROP_ORDER})
             rows.append(r)
     t = pd.DataFrame(rows)
-    out = P.TABLES_REG.parent / "lewis_subsistence_profile.csv"
+    out = P.REPO / "docs" / "lewis_subsistence_profile.csv"
     t.to_csv(out, index=False); print(f"-> {out}")
     cols = [(rn, g) for rn in ["EICV5", "EICV4"] for g in GROUPS + ["All farm households"]]
     cell = lambda rn, g, c, k: f"{t[(t['round'] == rn) & (t.group == g)][c].iloc[0]:,.{k}f}"

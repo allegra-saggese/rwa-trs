@@ -1,0 +1,51 @@
+\documentclass[border=6pt,varwidth]{standalone}
+\usepackage{booktabs,threeparttable,amsmath,amssymb,adjustbox}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\scriptsize\setlength{\tabcolsep}{4pt}\setlength{\parindent}{0pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccc}
+\toprule
+\multicolumn{11}{c}{$y^k_s = a_{d(s)} + m^k\,T_s + l_2 \ln \mathrm{adults}_s + X_s'g + e_s$} \\
+\midrule
+ & Other services & Other services & Trade & Trade & Manufacturing & Manufacturing & Other industry & Other industry & Farm & Farm \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
+\midrule
+Tourism-industry workers per 100 adults & 7.31*** & 7.08*** & 2.22*** & 2.14*** & 0.52*** & 0.50*** & 1.07*** & 1.11*** & -13.31*** & -12.84*** \\
+ & (1.30) & (1.18) & (0.49) & (0.44) & (0.15) & (0.15) & (0.30) & (0.27) & (1.77) & (1.73) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.001] & [0.003] & [0.001] & [0.000] & [0.000] & [0.000] \\
+Log adults 16+ & 6.67*** & 6.21*** & 2.10*** & 2.02*** & 0.60** & 0.80*** & 1.16*** & 0.91*** & -13.82*** & -11.99*** \\
+ & (1.09) & (1.01) & (0.35) & (0.31) & (0.28) & (0.29) & (0.34) & (0.30) & (2.90) & (3.15) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.034] & [0.009] & [0.000] & [0.002] & [0.000] & [0.001] \\
+Log area & -1.68*** & -1.74*** & -0.52*** & -0.60*** & -0.07 & -0.15** & -0.10 & -0.05 & 2.30** & 2.20** \\
+ & (0.38) & (0.39) & (0.11) & (0.14) & (0.09) & (0.07) & (0.15) & (0.12) & (0.92) & (0.97) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.460] & [0.043] & [0.478] & [0.641] & [0.013] & [0.034] \\
+Log distance to road &  & -0.23 &  & -0.00 &  & 0.05 &  & -0.00 &  & 0.60 \\
+ &  & (0.18) &  & (0.06) &  & (0.05) &  & (0.06) &  & (0.47) \\
+ &  & [0.195] &  & [0.966] &  & [0.283] &  & [0.964] &  & [0.185] \\
+Log distance to Kigali &  & 0.15 &  & 0.01 &  & 0.22 &  & -1.03* &  & -0.80 \\
+ &  & (0.60) &  & (0.17) &  & (0.13) &  & (0.50) &  & (2.07) \\
+ &  & [0.816] &  & [0.971] &  & [0.145] &  & [0.062] &  & [0.725] \\
+Elevation &  & 0.77 &  & 0.37** &  & -0.10 &  & -0.12 &  & -2.99*** \\
+ &  & (0.49) &  & (0.15) &  & (0.19) &  & (0.21) &  & (0.99) \\
+ &  & [0.131] &  & [0.025] &  & [0.622] &  & [0.547] &  & [0.004] \\
+Slope &  & -0.62 &  & -0.30** &  & -0.02 &  & -0.26* &  & 1.43 \\
+ &  & (0.43) &  & (0.12) &  & (0.17) &  & (0.13) &  & (1.00) \\
+ &  & [0.154] &  & [0.012] &  & [0.907] &  & [0.060] &  & [0.140] \\
+Rainfall &  & -0.36 &  & -0.02 &  & 0.56 &  & 0.17 &  & 4.43 \\
+ &  & (1.01) &  & (0.37) &  & (0.32) &  & (0.26) &  & (3.46) \\
+ &  & [0.725] &  & [0.965] &  & [0.158] &  & [0.507] &  & [0.233] \\
+\midrule
+Mean of $y$ & 6.84 & 6.84 & 2.11 & 2.11 & 1.59 & 1.59 & 2.21 & 2.21 & 61.14 & 61.14 \\
+Sectors & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 & 381 \\
+District clusters & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 & 27 \\
+District fixed effects & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} $y^k_s$ = workers in group $k$ per 100 adults; $T_s$ = tourism workers per 100 adults (mean 0.45, s.d.\ 0.38); Census 2012; 381 sectors outside Kigali City. Odd columns: $X$ = log area. Even columns add log distance to the nearest trunk or primary road, log distance to Kigali, mean elevation, mean slope and mean rainfall. All $X$ are standardised. $m^k$ is a within-district correlation, not a causal multiplier. Industry of main work, adults 16+, Census-weighted. Tourism industries: accommodation and food (ISIC I) plus arts and recreation (R). Other services: all other services (G--U), whoever buys them. Trade (wholesale and retail) is part of other services. Other industry: mining, utilities, construction. OLS. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. 
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{document}

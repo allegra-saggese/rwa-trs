@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{booktabs,float,amsmath,graphicx,adjustbox}
+\usepackage[font=small,labelfont=bf]{caption}
+\begin{document}
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Recent In-Migrants and Distance to the Park: Distance Bands}
+\label{tab:mig_bands}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.8\textheight}
+\begin{tabular}{lccc}
+\toprule
+ & 2012 & 2022 & Pooled \\
+ & (1) & (2) & (3) \\
+\midrule
+\multicolumn{4}{l}{\textit{Catchment: Akagera}} \\
+\quad 0--5 km & 21.151$^{***}$ & 13.968$^{**}$ & 17.580$^{***}$ \\
+ & (3.092) & (3.437) & (2.769) \\
+\quad 5--10 km & 5.815 & 5.242 & 5.582 \\
+ & (2.544) & (2.149) & (2.069) \\
+\quad 10--15 km & 8.213$^{*}$ & 0.745 & 4.523 \\
+ & (5.710) & (2.401) & (3.828) \\
+\quad 15--20 km & 5.766 & 3.788 & 4.897 \\
+ & (2.383) & (2.580) & (2.331) \\
+\quad 20--25 km & 6.631 & 2.758 & 4.789 \\
+ & (2.853) & (2.247) & (2.489) \\
+\quad 25--30 km & 8.646$^{**}$ & 3.396$^{**}$ & 6.080$^{**}$ \\
+ & (4.004) & (1.197) & (2.376) \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Catchment: Nyungwe}} \\
+\quad 0--5 km & $-$4.285 & $-$1.130 & $-$2.925 \\
+ & (2.423) & (2.418) & (2.307) \\
+\quad 5--10 km & $-$3.967 & $-$2.770 & $-$3.450 \\
+ & (2.881) & (2.402) & (2.596) \\
+\quad 10--15 km & $-$3.100 & $-$2.011 & $-$2.662 \\
+ & (2.726) & (2.548) & (2.536) \\
+\quad 15--20 km & $-$2.327 & $-$1.878 & $-$2.206 \\
+ & (2.764) & (2.686) & (2.570) \\
+\quad 20--25 km & $-$2.982 & $-$0.920 & $-$2.164 \\
+ & (2.539) & (2.228) & (2.317) \\
+\quad 25--30 km & $-$2.471 & $-$0.877 & $-$1.822 \\
+ & (2.453) & (2.061) & (2.219) \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Catchment: Volcanoes}} \\
+\quad 0--5 km & $-$2.852 & $-$3.328$^{***}$ & $-$2.893$^{**}$ \\
+ & (1.327) & (1.092) & (1.008) \\
+\quad 5--10 km & $-$0.322 & $-$0.079 & 0.067 \\
+ & (1.113) & (1.857) & (1.409) \\
+\quad 10--15 km & $-$0.831 & $-$0.753 & $-$0.755 \\
+ & (0.967) & (0.734) & (0.795) \\
+\quad 15--20 km & $-$1.547$^{**}$ & $-$1.145$^{*}$ & $-$1.312$^{**}$ \\
+ & (0.533) & (0.477) & (0.436) \\
+\quad 20--25 km & $-$1.863$^{*}$ & $-$1.582 & $-$1.724$^{*}$ \\
+ & (0.358) & (0.453) & (0.309) \\
+\quad 25--30 km & $-$1.111 & $-$1.011 & $-$1.121$^{**}$ \\
+ & (0.236) & (0.334) & (0.176) \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Controls}} \\
+\quad Log area (km$^2$) & $-$0.655 & $-$3.551 & $-$1.978 \\
+ & (1.499) & (1.733) & (1.459) \\
+\quad Log adults 16+ & 7.975 & 10.119 & 8.519 \\
+ & (1.570) & (1.944) & (1.466) \\
+\midrule
+Catchment FE & Yes & Yes & Yes \\
+Wave FE & -- & -- & Yes \\
+Sectors & 286 & 286 & 286 \\
+Observations & 286 & 286 & 572 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{0.97\textwidth}\scriptsize
+\textit{Notes:} OLS. Outcome: recent in-migrants per 100 adults aged 16+ (moved in from another district or from abroad within the last 5 years; moves within a district are missed). Sample: the 286 sectors outside Kigali City whose nearest park is Akagera, Nyungwe or Volcanoes (the 95 sectors nearest Gishwati--Mukura are dropped). Each sector is assigned to the park nearest its centroid (catchment); distance is from the centroid to that park's boundary. Each coefficient is the percentage-point difference between sectors in that distance band and sectors 30 km or more from the same park (the omitted band), holding area and adults fixed. Per-wave columns are separate cross-sections; the pooled column stacks the two waves with wave fixed effects. Standard errors clustered by district in parentheses; stars follow wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws): *** $p<0.01$, ** $p<0.05$, * $p<0.1$.
+ Mean recent in-migrants per 100 adults across these sectors: 6.65 in 2012, 6.26 in 2022.\end{minipage}
+\end{table}
+\clearpage
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Recent In-Migrants and Distance to the Park: Linear Distance}
+\label{tab:mig_linear}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.8\textheight}
+\begin{tabular}{lccc}
+\toprule
+ & 2012 & 2022 & Pooled \\
+ & (1) & (2) & (3) \\
+\midrule
+\multicolumn{4}{l}{\textit{Catchment: Akagera}} \\
+\quad Distance to park (km) & $-$0.286$^{**}$ & $-$0.082 & $-$0.186$^{*}$ \\
+ & (0.097) & (0.092) & (0.090) \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Catchment: Nyungwe}} \\
+\quad Distance to park (km) & 0.095 & 0.037 & 0.070 \\
+ & (0.062) & (0.054) & (0.057) \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Catchment: Volcanoes}} \\
+\quad Distance to park (km) & 0.036$^{*}$ & 0.052 & 0.040$^{*}$ \\
+ & (0.015) & (0.024) & (0.016) \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Controls}} \\
+\quad Log area (km$^2$) & 0.633 & $-$2.106 & $-$0.652 \\
+ & (1.410) & (1.398) & (1.315) \\
+\quad Log adults 16+ & 7.241 & 10.179 & 8.329 \\
+ & (1.609) & (1.873) & (1.587) \\
+\midrule
+Catchment FE & Yes & Yes & Yes \\
+Wave FE & -- & -- & Yes \\
+Sectors & 286 & 286 & 286 \\
+Observations & 286 & 286 & 572 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{0.97\textwidth}\scriptsize
+\textit{Notes:} OLS. Outcome: recent in-migrants per 100 adults aged 16+ (moved in from another district or from abroad within the last 5 years; moves within a district are missed). Sample: the 286 sectors outside Kigali City whose nearest park is Akagera, Nyungwe or Volcanoes (the 95 sectors nearest Gishwati--Mukura are dropped). Each sector is assigned to the park nearest its centroid (catchment); distance is from the centroid to that park's boundary. Each coefficient is the percentage-point change in the outcome per extra km from the park, within the park's catchment. Per-wave columns are separate cross-sections; the pooled column stacks the two waves with wave fixed effects. Standard errors clustered by district in parentheses; stars follow wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws): *** $p<0.01$, ** $p<0.05$, * $p<0.1$.
+ Mean recent in-migrants per 100 adults across these sectors: 6.65 in 2012, 6.26 in 2022.\end{minipage}
+\end{table}
+\clearpage
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Services Work of Recent In-Migrants by Distance to the Park (Person Level)}
+\label{tab:mig_person}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.8\textheight}
+\begin{tabular}{lccc}
+\toprule
+ & 2012 & 2022 & Pooled \\
+ & (1) & (2) & (3) \\
+\midrule
+\multicolumn{4}{l}{\textit{Catchment: Akagera}} \\
+\quad Recent in-migrant, 30 km+ sectors ($\theta_p$) & 3.75$^{***}$ & 6.87$^{**}$ & 5.56$^{**}$ \\
+ & (0.75) & (1.64) & (1.29) \\
+\quad \quad $\times$ 0--5 km ($\lambda_{pb}$) & $-$3.41$^{**}$ & $-$5.28$^{*}$ & $-$4.52$^{*}$ \\
+ & (0.75) & (2.10) & (1.45) \\
+\quad \quad $\times$ 5--10 km ($\lambda_{pb}$) & $-$2.36 & $-$5.18 & $-$4.00 \\
+ & (0.77) & (1.64) & (1.30) \\
+\quad \quad $\times$ 10--15 km ($\lambda_{pb}$) & $-$2.38$^{**}$ & $-$4.94 & $-$3.92 \\
+ & (0.75) & (1.64) & (1.28) \\
+\quad \quad $\times$ 15--20 km ($\lambda_{pb}$) & 5.80 & 1.60 & 3.41 \\
+ & (2.13) & (1.71) & (1.73) \\
+\quad \quad $\times$ 20--25 km ($\lambda_{pb}$) & 0.87 & $-$2.40 & $-$1.02 \\
+ & (0.90) & (1.54) & (0.85) \\
+\quad \quad $\times$ 25--30 km ($\lambda_{pb}$) & $-$0.76 & 1.30$^{**}$ & 0.16 \\
+ & (0.90) & (0.50) & (0.64) \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Catchment: Nyungwe}} \\
+\quad Recent in-migrant, 30 km+ sectors ($\theta_p$) & 12.10 & 12.17 & 12.13 \\
+ & (2.15) & (2.78) & (2.48) \\
+\quad \quad $\times$ 0--5 km ($\lambda_{pb}$) & $-$2.35 & $-$2.33 & $-$2.33 \\
+ & (3.59) & (3.29) & (2.72) \\
+\quad \quad $\times$ 5--10 km ($\lambda_{pb}$) & 1.86 & 2.01 & 1.95 \\
+ & (2.21) & (3.34) & (2.68) \\
+\quad \quad $\times$ 10--15 km ($\lambda_{pb}$) & 4.06 & 2.55 & 3.11 \\
+ & (2.28) & (4.08) & (2.93) \\
+\quad \quad $\times$ 15--20 km ($\lambda_{pb}$) & 11.21 & $-$1.17 & 3.38 \\
+ & (8.79) & (4.04) & (5.42) \\
+\quad \quad $\times$ 20--25 km ($\lambda_{pb}$) & $-$3.62 & $-$2.71 & $-$3.07 \\
+ & (1.72) & (2.62) & (2.02) \\
+\quad \quad $\times$ 25--30 km ($\lambda_{pb}$) & 0.61 & 1.36 & 1.04 \\
+ & (1.95) & (2.45) & (1.37) \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Catchment: Volcanoes}} \\
+\quad Recent in-migrant, 30 km+ sectors ($\theta_p$) & 18.83 & 13.61$^{***}$ & 15.53$^{**}$ \\
+ & (4.01) & (0.75) & (1.61) \\
+\quad \quad $\times$ 0--5 km ($\lambda_{pb}$) & 2.24 & 0.00 & 0.79 \\
+ & (4.36) & (1.28) & (1.67) \\
+\quad \quad $\times$ 5--10 km ($\lambda_{pb}$) & $-$2.89 & $-$0.98 & $-$1.85 \\
+ & (4.27) & (1.05) & (1.83) \\
+\quad \quad $\times$ 10--15 km ($\lambda_{pb}$) & $-$10.71 & $-$0.24 & $-$3.99 \\
+ & (4.48) & (1.54) & (1.73) \\
+\quad \quad $\times$ 15--20 km ($\lambda_{pb}$) & $-$7.25 & $-$5.63$^{**}$ & $-$6.54$^{**}$ \\
+ & (6.17) & (0.89) & (2.12) \\
+\quad \quad $\times$ 20--25 km ($\lambda_{pb}$) & $-$11.44 & 2.11 & $-$2.26 \\
+ & (3.85) & (1.69) & (2.01) \\
+\quad \quad $\times$ 25--30 km ($\lambda_{pb}$) & 0.49 & $-$6.33 & $-$4.34 \\
+ & (4.03) & (3.41) & (3.20) \\
+\addlinespace
+\midrule
+Sector FE & Yes & Yes & -- \\
+Sector $\times$ wave FE & -- & -- & Yes \\
+Controls (age bands, female, education) & Yes & Yes & $\times$ wave \\
+Mean outcome, recent in-migrants & 17.0 & 23.4 & 20.7 \\
+Mean outcome, everyone else & 6.9 & 9.2 & 8.2 \\
+Adults (records) & 369,298 & 484,000 & 853,298 \\
+Sectors & 286 & 286 & 286 \\
+District clusters & 22 & 22 & 22 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{0.97\textwidth}\scriptsize
+\textit{Notes:} Weighted OLS (Census person weights), one observation per resident aged 16+. Outcome: 100 if the person's main work is in services (ISIC Rev.~4 sections G--U), 0 otherwise (non-workers included). Recent in-migrant: moved in from another district or from abroad within the last 5 years (moves within a district are missed). Sample: sectors outside Kigali City whose nearest park is Akagera, Nyungwe or Volcanoes (2012: the nearest of the three; Gishwati--Mukura catchment dropped). $\theta_p$: services rate of recent in-migrants minus everyone else in the same sector, averaged over the sectors 30 km or more from park $p$. $\lambda_{pb}$: how much larger that in-migrant gap is in band $b$ than in the 30 km+ sectors of the same park. Sector fixed effects absorb every sector-level difference, including the band itself. Percentage points. Standard errors clustered by district in parentheses; stars follow wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws): *** $p<0.01$, ** $p<0.05$, * $p<0.1$.
+\end{minipage}
+\end{table}
+\clearpage
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Opening of Gishwati--Mukura National Park and Recent In-Migration}
+\label{tab:mig_gm}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.8\textheight}
+\begin{tabular}{lcc}
+\toprule
+ & Bands & Linear \\
+ & (1) & (2) \\
+\midrule
+\multicolumn{3}{l}{\textit{Change 2012 to 2022, relative to sectors 30 km+ from the park}} \\
+\quad 0--5 km & 0.147 &  \\
+ & (1.612) &  \\
+\quad 5--10 km & 0.007 &  \\
+ & (1.613) &  \\
+\quad 10--15 km & $-$0.404 &  \\
+ & (2.360) &  \\
+\quad 15--20 km & 0.330 &  \\
+ & (2.148) &  \\
+\quad 20--25 km & 1.204 &  \\
+ & (1.729) &  \\
+\quad 25--30 km & 1.675 &  \\
+ & (1.421) &  \\
+\quad Distance to park (km) &  & $-$0.008 \\
+ &  & (0.050) \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Controls}} \\
+\quad Log adults 16+ & 18.280 & 17.928 \\
+ & (6.488) & (6.879) \\
+\midrule
+Sector FE & Yes & Yes \\
+Wave FE & Yes & Yes \\
+Sectors & 95 & 95 \\
+Observations & 190 & 190 \\
+District clusters & 12 & 12 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{0.97\textwidth}\scriptsize
+\textit{Notes:} OLS with sector and wave fixed effects on the 95 sectors whose nearest park is Gishwati--Mukura (created 2015), Censuses 2012 and 2022. Outcome: recent in-migrants per 100 adults (moved in from another district or abroad within the last 5 years): in 2022 they arrived in 2017--2022, after the opening; in 2012, in 2007--2012, before it. Column 1: change in the outcome in each distance band relative to sectors 30 km or more from the park; column 2: change per km. Distance is from the sector centroid to the boundary of the park as created in 2015, in both waves. Mean outcome across these sectors: 5.52 in 2012, 6.91 in 2022. With two waves there is no pre-period test. Standard errors clustered by district in parentheses; stars follow wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws): *** $p<0.01$, ** $p<0.05$, * $p<0.1$.
+\end{minipage}
+\end{table}
+\end{document}

@@ -15,9 +15,10 @@ Sections (python micro-analysis/district_land_regressions.py --list)
   by_park        y_dt = a_d + g_t + sum_p b_p E_pd 1[2017],        same outcomes; one coefficient per park.
   parcels        parcel-level rent file: every rented parcel in EICV 2011, 2014, 2017 (rent > 0) with parcel, household,
                  crop-mix and district features -> data/harmonized/analysis-panels/eicv_rent_parcels.csv (see build_parcels)
-  rent_drivers   what predicts ln rent per ha across parcels: OLS in blocks, post-double-selection lasso for park exposure,
-                 gradient boosting with district-held-out cross-validation and grouped permutation importance
-                 -> district_rent_drivers.csv, docs/rent_drivers_tables.tex (see section_rent_drivers)
+  rent_drivers   what predicts ln rent per ha across parcels of the same district, EICV 2014 (nominal RWF): OLS with
+                 district FE in blocks (parcel, household, crop mix, market access) and gradient boosting on district-demeaned
+                 rent with grouped permutation importance -> district_rent_drivers.csv, docs/rent_drivers_tables.tex. EICV has
+                 no sub-district geography, so park proximity cannot enter this model (see section_rent_drivers)
 Only 14 districts have any exposure (Nyungwe 5, Volcanoes 4, Akagera 3, Gishwati-Mukura 4; Rubavu and Nyabihu border two
 parks), so per-park coefficients rest on 3-5 treated districts. Descriptive; not causal.
 
@@ -96,14 +97,15 @@ EICV_PERSON = P.NISR / "Household-Living-Conditions-EICV" / "4_Harmonized" / "H_
 CROPS = P.HARM_DISTRICT / "household-crop-value.csv"
 PARCELS = P.HARM_PANELS / "eicv_rent_parcels.csv"
 KIGALI = {11, 12, 13}
-# parcel module per round: file, rent paid over 12 months (RWF), surface area (ares), irrigated, erosion protection
+# parcel module per round: file, rent paid over 12 months (RWF), surface area (ares), irrigated, erosion protection,
+# how the parcel was obtained (6 share cropped, 7 leased)
 PARCEL_FILES = {
     2011: ("EICV_EICV3_s08c_parcels_clean.dta", "eicv_cost_renting_2011", "eicv_surface_area_2006_2011",
-           "eicv_irrigation_use_2011", "eicv_erosion_protection_11_2011"),
+           "eicv_irrigation_use_2011", "eicv_erosion_protection_11_2011", "eicv_land_acquired_2011"),
     2014: ("EICV_EICV4_CS_s7c_parcels_clean.dta", "eicv_cost_renting_months_2014", "eicv_surface_area",
-           "eicv_irrigated_growing_2014", "eicv_protected_erosion_2014"),
+           "eicv_irrigated_growing_2014", "eicv_protected_erosion_2014", "eicv_land_obtained_2014"),
     2017: ("EICV_EICV5_CS_s7c_parcels_clean.dta", "eicv_cost_renting_2017", "eicv_surface_area",
-           "eicv_irrigated_time_growing_2017", "eicv_erosion_protection_12_2017"),
+           "eicv_irrigated_time_growing_2017", "eicv_erosion_protection_12_2017", "eicv_land_acquired_2017"),
 }
 # to 2014 RWF: the round deflators of land-price-parcels.csv (per_ha_2014rwf / (amount / area), median by round)
 DEFLATOR = {2011: 1.195539, 2014: 1.0, 2017: 0.840462}
@@ -155,14 +157,16 @@ def build_parcels() -> pd.DataFrame:
       ln_rent_ha     log of annual rent per hectare in 2014 RWF; parcels outside the 1st-99th percentile of the round dropped
       ln_area        log parcel area (ha; the module records ares, divided by 100)
       irrigated, erosion   1 if irrigated in the last 12 months / protected from erosion
+      sharecrop      1 if the parcel is share cropped, 0 if leased or other (arrangement: the survey code for how it was obtained);
+                     rent is what the cultivating household reports paying over 12 months in either case
       crop shares    share of the household's harvest value (%) in bananas, export crops, horticulture, other; staples omitted
                      (household-crop-value.csv, all of the household's parcels)
       household      head's education, sex, age; household size; % of adults with secondary schooling
       district       Census features of the district interpolated to the survey year (district_features)"""
     parts = []
-    for y, (f, rent, area, irr, ero) in PARCEL_FILES.items():
+    for y, (f, rent, area, irr, ero, arr) in PARCEL_FILES.items():
         d, _ = pyreadstat.read_dta(str(EICV_INT / f), usecols=["eicv_district", "eicv_urban", "eicv_cluster", "eicv_household_id",
-                                                               "eicv_household_weight", rent, area, irr, ero])
+                                                               "eicv_household_weight", rent, area, irr, ero, arr])
         d[rent], d[area] = pd.to_numeric(d[rent], errors="coerce").astype(float), pd.to_numeric(d[area], errors="coerce").astype(float)
         d = d[(d[rent] > 0) & (d[area] > 0) & ~d.eicv_district.isin(KIGALI)].copy()
         d["area_ha"] = d[area] / 100
@@ -174,6 +178,7 @@ def build_parcels() -> pd.DataFrame:
                                    "household_id": d.eicv_household_id, "weight": d.eicv_household_weight,
                                    "urban_parcel": (d.eicv_urban == 1).astype(float), "area_ha": d.area_ha, "ln_area": np.log(d.area_ha.astype(float)),
                                    "irrigated": d[irr].map({1: 1.0, 2: 0.0}), "erosion": d[ero].map({1: 1.0, 2: 0.0}),
+                                   "arrangement": d[arr], "sharecrop": (d[arr] == 6).astype(float),
                                    "rent_2014": d.rent_2014, "ln_rent_ha": d.ln_rent_ha})
                      .merge(household_features(y), on="household_id", how="left"))
     d = pd.concat(parts, ignore_index=True)
@@ -194,130 +199,120 @@ def section_parcels():
     build_parcels()
 
 
+# ---- within-district drivers of parcel rent, EICV 2014 cross-section ----------------------------------------------------
+# EICV releases no geography below the district (sector, cell and village are withheld), so park proximity, density and
+# every other location feature are constant within a district and cannot be told apart from the district fixed effect.
+# The model therefore asks only what predicts rent across parcels of the same district. One round (2014), nominal RWF,
+# so no price deflator enters.
+RENT_YEAR = 2014
+EICV_ACCESS = EICV_INT / "EICV_EICV4_CS_s5e_access_to_services_clean.dta"
+ACCESS_SERVICES = {2: "food", 4: "transport", 5: "road"}   # eicv_id_basic_service codes, EICV4 section 5E
+
 # Features, by block. Units chosen so OLS coefficients read directly: x 100 = % change in rent per ha per unit.
 RENT_BLOCKS = {
-    "Park proximity": [("park_share10", "Residents in sectors touching a park (per 10 pp)"),
-                       ("ln_km_park", "Log distance to nearest park (district mean, km)")],
-    "Density and market access": [("ln_density", "Log residents per km$^2$"), ("ln_dist_road", "Log distance to trunk/primary road"),
-                                  ("ln_dist_kigali", "Log distance to Kigali"), ("urban10", "Urban residents (per 10 pp)")],
-    "Agro-climate": [("elev100", "Elevation (per 100 m)"), ("slope", "Slope (degrees)"), ("rain100", "Rainfall (per 100 mm)")],
-    "District labour and schooling": [("services10", "Services share of workers (per 10 pp)"),
-                                      ("secondary10", "Adults with secondary schooling (per 10 pp)")],
-    "Parcel": [("ln_area", "Log parcel area (ha)"), ("irrigated", "Irrigated"), ("erosion", "Protected from erosion"),
+    "Parcel": [("sharecrop", "Share cropped (base: leased)"), ("ln_area", "Log parcel area (ha)"), ("irrigated", "Irrigated"), ("erosion", "Protected from erosion"),
                ("urban_parcel", "Household in urban area")],
     "Household": [("head_primary", "Head: primary"), ("head_secondary", "Head: secondary"), ("head_tertiary", "Head: tertiary"),
                   ("head_female", "Head female"), ("head_age10", "Head age (per 10 years)"), ("hh_size", "Household size")],
     "Crop mix": [("crop_bananas10", "Bananas (per 10 pp of harvest value)"), ("crop_export10", "Export crops (per 10 pp)"),
                  ("crop_horticulture10", "Horticulture (per 10 pp)"), ("crop_other10", "Other crops (per 10 pp)")],
+    "Market access": [("ln_min_food", "Log minutes to nearest food market"),
+                      ("ln_min_transport", "Log minutes to nearest public transport stage"),
+                      ("ln_min_road", "Log minutes to nearest all-weather road")],
 }
 RENT_ROWS = []
 LAB = {v: lab for b in RENT_BLOCKS.values() for v, lab in b}
 
 
+def household_access() -> pd.DataFrame:
+    """Per household (EICV 2014): self-reported travel time (hours x 60 + minutes) to the nearest food market/shop, public
+    transport stage and all-weather road, as ln(1 + minutes). The market for selling farm produce is left out: answered by
+    only 40% of households."""
+    a, _ = pyreadstat.read_dta(str(EICV_ACCESS), apply_value_formats=False,
+                               usecols=["eicv_household_id", "eicv_id_basic_service", "eicv_time_arrive_hours",
+                                        "eicv_time_arrive_minutes"])
+    a = a[a.eicv_id_basic_service.isin(ACCESS_SERVICES)].copy()
+    h, m = (pd.to_numeric(a[c], errors="coerce") for c in ("eicv_time_arrive_hours", "eicv_time_arrive_minutes"))
+    a["minutes"] = (h.fillna(0) * 60 + m.fillna(0)).where(h.notna() | m.notna())
+    w = a.pivot_table(index="eicv_household_id", columns="eicv_id_basic_service", values="minutes", aggfunc="first")
+    w.columns = [f"min_{ACCESS_SERVICES[c]}" for c in w.columns]
+    for c in list(w.columns):
+        w[f"ln_{c}"] = np.log1p(w[c])
+    return w.reset_index().rename(columns={"eicv_household_id": "household_id"})
+
+
 def rent_frame() -> pd.DataFrame:
+    """Rented parcels of EICV 2014 with every feature of RENT_BLOCKS; rent in nominal 2014 RWF (deflator 1)."""
     d = pd.read_csv(PARCELS)
-    d["park_share10"] = d.park_share / 10
-    d["ln_km_park"] = np.log(d.km_park)
-    d["ln_density"], d["ln_dist_road"], d["ln_dist_kigali"] = np.log(d.density), np.log(d.dist_road), np.log(d.dist_kigali)
-    d["urban10"], d["services10"], d["secondary10"] = d.urban / 10, d.services_sh / 10, d.secondary / 10
-    d["elev100"], d["rain100"] = d.elev / 100, d.rain / 100
+    d = d[d["round"] == RENT_YEAR].merge(household_access(), on="household_id", how="left", validate="m:1")
     for k, v in (("head_primary", 1), ("head_secondary", 2), ("head_tertiary", 3)):
         d[k] = (d.head_educ == v).astype(float).where(d.head_educ.notna())
     d["head_age10"] = d.head_age / 10
     for k in ("bananas", "export", "horticulture", "other"):
         d[f"crop_{k}10"] = d[f"crop_{k}"] / 10
     feats = [v for b in RENT_BLOCKS.values() for v, _ in b]
-    d = d.dropna(subset=["ln_rent_ha"] + feats).reset_index(drop=True)
-    return d
+    return d.dropna(subset=["ln_rent_ha"] + feats).reset_index(drop=True)
 
 
-def rent_record(spec, est, n, g, label=""):
-    for t in est.index:
-        RENT_ROWS.append({"method": "OLS", "spec": spec, "term": t, "coef": est.loc[t, "coef"], "se": est.loc[t, "se"],
-                          "p": est.loc[t, "p_wcb"], "obs": n, "clusters": g, "note": label})
+def _within_r2(d, y, xs, fe):
+    """R^2 of y on xs after removing fe means from both (the share of within-fe variation the features explain)."""
+    Z = d[[y] + xs] - d.groupby(fe)[[y] + xs].transform("mean")
+    Y, X = Z[y].values, Z[xs].values
+    b = np.linalg.lstsq(X, Y, rcond=None)[0]
+    return 1 - ((Y - X @ b) ** 2).sum() / (Y ** 2).sum()
 
 
 def section_rent_drivers():
-    """ln rent per ha (2014 RWF) of rented parcels, EICV 2011, 2014, 2017, 27 districts outside Kigali.
-      OLS  (1) park proximity, density and market access, agro-climate; (2) + district labour and schooling; (3) + parcel,
-           household and crop mix; (4) parcel, household and crop mix with district FE (district features dropped: with
-           district FE they would move only through the interpolation between Censuses). Round FE in all; standard errors clustered by district (27), wild cluster
-           restricted bootstrap p-values for every term.
-      Double lasso  park_share10 and ln_km_park: lasso (5-fold CV) of the outcome and of each park term on every other feature
-           and round dummies; OLS on the park terms plus the union of selected features (Belloni, Chernozhukov, Hansen 2014).
-      Gradient boosting  HistGradientBoostingRegressor on all features + round, 5-fold cross-validation with districts held
-           out (GroupKFold, so district features must predict rent in districts the model has not seen) and, for comparison,
-           with parcels split at random. Importance of a block = drop in held-out R^2 when the block's columns are permuted
-           together (mean of 10 permutations)."""
+    """ln rent per ha (nominal RWF) of rented parcels, EICV 2014, 27 districts outside Kigali.
+      OLS  district FE in every column; (1) parcel; (2) + household; (3) + crop mix; (4) + market access. Standard errors
+           clustered by EICV cluster (enumeration area, the survey's primary sampling unit), wild cluster restricted
+           bootstrap p-values. Within-district R^2 = share of the variation around district means the features explain.
+      Gradient boosting  HistGradientBoostingRegressor on the district-demeaned outcome and every feature; 5-fold
+           cross-validation with whole enumeration areas held out (GroupKFold), so no village is in both train and test.
+           Importance of a block = drop in held-out R^2 when its columns are permuted together (mean of 10 permutations)."""
     from sklearn.ensemble import HistGradientBoostingRegressor
-    from sklearn.linear_model import LassoCV
-    from sklearn.model_selection import GroupKFold, KFold
-    from sklearn.preprocessing import StandardScaler
+    from sklearn.model_selection import GroupKFold
     d = rent_frame()
-    print(f"[rent] analysis sample: {len(d):,} parcels, {d.district_id.nunique()} districts, {d.household_id.nunique():,} households")
-    loc = [v for b in ("Park proximity", "Density and market access", "Agro-climate") for v, _ in RENT_BLOCKS[b]]
-    econ = [v for v, _ in RENT_BLOCKS["District labour and schooling"]]
-    micro = [v for b in ("Parcel", "Household", "Crop mix") for v, _ in RENT_BLOCKS[b]]
-    specs = {"(1)": (loc, ["round"]), "(2)": (loc + econ, ["round"]), "(3)": (loc + econ + micro, ["round"]),
-             "(4)": (micro, ["round", "district_id"])}
-    for spec, (xs, fes) in specs.items():
-        est, n, g = fe_ols(d, "ln_rent_ha", xs, fes, "district_id")
-        rent_record(spec, est, n, g, "+".join(fes))
-        print(f"[rent] OLS {spec}: park_share10 {est.loc['park_share10','coef'] if 'park_share10' in est.index else np.nan:+.3f}, "
-              f"ln_km_park {est.loc['ln_km_park','coef'] if 'ln_km_park' in est.index else np.nan:+.3f}")
-    # R2 of the OLS columns (within round FE): fit by numpy
-    for spec, (xs, fes) in specs.items():
-        X = pd.get_dummies(d[fes].astype(str), drop_first=True, dtype=float).join(d[xs]).assign(const=1.0)
-        b = np.linalg.lstsq(X.values, d.ln_rent_ha.values, rcond=None)[0]
-        r2 = 1 - ((d.ln_rent_ha - X.values @ b) ** 2).sum() / ((d.ln_rent_ha - d.ln_rent_ha.mean()) ** 2).sum()
-        RENT_ROWS.append({"method": "OLS", "spec": spec, "term": "r2", "coef": r2})
+    print(f"[rent] {RENT_YEAR} sample: {len(d):,} parcels, {d.household_id.nunique():,} households, "
+          f"{d.cluster.nunique()} enumeration areas, {d.district_id.nunique()} districts")
+    cols, specs = [], {}
+    for i, b in enumerate(RENT_BLOCKS, 1):
+        cols += [v for v, _ in RENT_BLOCKS[b]]
+        specs[f"({i})"] = list(cols)
+    for spec, xs in specs.items():
+        est, n, g = fe_ols(d, "ln_rent_ha", xs, ["district_id"], "cluster")
+        for t in est.index:
+            RENT_ROWS.append({"method": "OLS", "spec": spec, "term": t, "coef": est.loc[t, "coef"], "se": est.loc[t, "se"],
+                              "p": est.loc[t, "p_wcb"], "obs": n, "clusters": g})
+        RENT_ROWS.append({"method": "OLS", "spec": spec, "term": "r2_within",
+                          "coef": _within_r2(d, "ln_rent_ha", xs, "district_id")})
+        print(f"[rent] OLS {spec}: n {n:,}, clusters {g}, within R2 {RENT_ROWS[-1]['coef']:.3f}")
 
-    # ---- post-double-selection lasso for the park terms
-    feats = loc + econ + micro
-    R = pd.get_dummies(d["round"].astype(str), prefix="r", drop_first=True, dtype=float)
-    for focal in ("park_share10", "ln_km_park"):
-        others = [f for f in feats if f != focal]
-        Z = pd.concat([d[others], R], axis=1)
-        Zs = StandardScaler().fit_transform(Z)
-        sel = set()
-        for target in (d.ln_rent_ha, d[focal]):
-            las = LassoCV(cv=5, random_state=0, n_jobs=-1).fit(Zs, target)
-            sel |= {c for c, b in zip(Z.columns, las.coef_) if abs(b) > 1e-8}
-        ctrl = sorted(c for c in sel if c in others)
-        est, n, g = fe_ols(d, "ln_rent_ha", [focal] + ctrl, ["round"], "district_id", test=[focal])
-        RENT_ROWS.append({"method": "Double lasso", "spec": focal, "term": focal, "coef": est.loc[focal, "coef"],
-                          "se": est.loc[focal, "se"], "p": est.loc[focal, "p_wcb"], "obs": n, "clusters": g,
-                          "note": f"{len(ctrl)} controls selected: " + ", ".join(ctrl)})
-        print(f"[rent] double lasso {focal}: {est.loc[focal, 'coef']:+.3f} (se {est.loc[focal, 'se']:.3f}, p {est.loc[focal, 'p_wcb']:.3f}); "
-              f"{len(ctrl)} controls")
-
-    # ---- gradient boosting, held-out R2 and grouped permutation importance
-    X = pd.concat([d[feats], d["round"]], axis=1)
-    y = d.ln_rent_ha.values
-    blocks = {**{b: [v for v, _ in vs] for b, vs in RENT_BLOCKS.items()}, "Survey round": ["round"]}
+    # ---- gradient boosting on within-district rent
+    feats = [v for b in RENT_BLOCKS.values() for v, _ in b]
+    X = d[feats]
+    y = (d.ln_rent_ha - d.groupby("district_id").ln_rent_ha.transform("mean")).values
+    blocks = {b: [v for v, _ in vs] for b, vs in RENT_BLOCKS.items()}
     rng = np.random.default_rng(0)
-    for cv_name, splits in (("districts held out", list(GroupKFold(5).split(X, y, d.district_id))),
-                            ("random parcels", list(KFold(5, shuffle=True, random_state=0).split(X)))):
-        r2s, imp = [], {b: [] for b in blocks}
-        for tr, te in splits:
-            m = HistGradientBoostingRegressor(max_iter=400, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=40,
-                                              l2_regularization=1.0, random_state=0).fit(X.iloc[tr], y[tr])
-            yte = y[te]; base = 1 - ((yte - m.predict(X.iloc[te])) ** 2).sum() / ((yte - yte.mean()) ** 2).sum()
-            r2s.append(base)
-            for b, cols in blocks.items():
-                drops = []
-                for _ in range(10):
-                    Xp = X.iloc[te].copy()
-                    perm = rng.permutation(len(Xp))
-                    Xp[cols] = Xp[cols].values[perm]
-                    r2p = 1 - ((yte - m.predict(Xp)) ** 2).sum() / ((yte - yte.mean()) ** 2).sum()
-                    drops.append(base - r2p)
-                imp[b].append(np.mean(drops))
-        RENT_ROWS.append({"method": "Gradient boosting", "spec": cv_name, "term": "r2", "coef": np.mean(r2s), "se": np.std(r2s)})
-        for b in blocks:
-            RENT_ROWS.append({"method": "Gradient boosting", "spec": cv_name, "term": b, "coef": np.mean(imp[b]), "se": np.std(imp[b])})
-        print(f"[rent] boosting, {cv_name}: R2 {np.mean(r2s):.3f}; importance " +
-              ", ".join(f"{b} {np.mean(v):.3f}" for b, v in sorted(imp.items(), key=lambda kv: -np.mean(kv[1]))))
+    r2s, imp = [], {b: [] for b in blocks}
+    for tr, te in GroupKFold(5).split(X, y, d.cluster):
+        m = HistGradientBoostingRegressor(max_iter=400, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=40,
+                                          l2_regularization=1.0, random_state=0).fit(X.iloc[tr], y[tr])
+        yte = y[te]
+        r2 = lambda Z: 1 - ((yte - m.predict(Z)) ** 2).sum() / ((yte - yte.mean()) ** 2).sum()
+        base = r2(X.iloc[te]); r2s.append(base)
+        for b, bc in blocks.items():
+            drops = []
+            for _ in range(10):
+                Xp = X.iloc[te].copy()
+                Xp[bc] = Xp[bc].values[rng.permutation(len(Xp))]
+                drops.append(base - r2(Xp))
+            imp[b].append(np.mean(drops))
+    RENT_ROWS.append({"method": "Gradient boosting", "spec": "EAs held out", "term": "r2", "coef": np.mean(r2s), "se": np.std(r2s)})
+    for b in blocks:
+        RENT_ROWS.append({"method": "Gradient boosting", "spec": "EAs held out", "term": b, "coef": np.mean(imp[b]), "se": np.std(imp[b])})
+    print(f"[rent] boosting: held-out R2 {np.mean(r2s):.3f}; importance " +
+          ", ".join(f"{b} {np.mean(v):.3f}" for b, v in sorted(imp.items(), key=lambda kv: -np.mean(kv[1]))))
     out = P.TABLES_REG / "district_rent_drivers.csv"
     pd.DataFrame(RENT_ROWS).to_csv(out, index=False)
     print(f"[rent] -> {out}")
@@ -333,13 +328,14 @@ def _num(v, d=3):
 
 
 def tex_rent_drivers(d):
-    """docs/rent_drivers_tables.tex: OLS blocks (Table 1), double lasso (Table 2), gradient boosting (Table 3)."""
+    """docs/rent_drivers_tables.tex: OLS with district FE (Table 1), gradient-boosting importance (Table 2)."""
     r = pd.DataFrame(RENT_ROWS)
     o = r[r.method == "OLS"]
-    specs = ["(1)", "(2)", "(3)", "(4)"]
+    specs = sorted(o.spec.unique())
+    k = len(specs)
     lines = []
     for block, vs in RENT_BLOCKS.items():
-        lines.append(rf"\multicolumn{{5}}{{l}}{{\textit{{{block}}}}} \\")
+        lines.append(rf"\multicolumn{{{k + 1}}}{{l}}{{\textit{{{block}}}}} \\")
         for v, lab in vs:
             cells = []
             for sp in specs:
@@ -348,56 +344,42 @@ def tex_rent_drivers(d):
             lines += [rf"\quad {lab} & " + " & ".join(c[0] for c in cells) + r" \\", " & " + " & ".join(c[1] for c in cells) + r" \\"]
         lines.append(r"\addlinespace")
     n = [o[o.spec == sp].obs.dropna().iloc[0] for sp in specs]
-    r2 = [o[(o.spec == sp) & (o.term == "r2")].coef.iloc[0] for sp in specs]
-    foot = [r"Round FE & Yes & Yes & Yes & Yes \\", r"District FE & No & No & No & Yes \\",
-            "R$^2$ & " + " & ".join(f"{v:.3f}" for v in r2) + r" \\", "Parcels & " + " & ".join(f"{int(v):,}" for v in n) + r" \\",
-            r"District clusters & 27 & 27 & 27 & 27 \\"]
-    note = (r"OLS. Outcome: log annual rent per hectare of a rented parcel, 2014 RWF. Sample: every parcel with rent paid in EICV "
-            r"2011, 2014 and 2017 outside Kigali City (rent per hectare trimmed at the 1st and 99th percentile of each round). "
-            r"District features are Census sector values aggregated to the district (population-weighted) and interpolated to "
-            r"the survey year; park proximity uses the parks' actual boundaries (2011 and 2014 without Gishwati--Mukura). Crop "
-            r"shares are the household's harvest value across all its parcels (staples omitted); head's education: none omitted. "
-            r"A coefficient $\times 100$ is roughly the \% difference in rent per hectare. District features vary across 27 "
-            r"districts only. Standard errors clustered by district in parentheses; stars follow wild cluster restricted bootstrap "
-            r"p-values (Webb weights, 9,999 draws): *** $p<0.01$, ** $p<0.05$, * $p<0.1$.")
-    t1 = _wrap("What Predicts Land Rent per Hectare: OLS", "tab:rent_ols", 4,
-               [r" & (1) & (2) & (3) & (4) \\"], lines, foot, note)
-    dl = r[r.method == "Double lasso"]
-    l2 = []
-    for v, lab in (("park_share10", "Residents in sectors touching a park (per 10 pp)"), ("ln_km_park", "Log distance to nearest park")):
-        x = dl[dl.term == v].iloc[0]
-        l2 += [rf"{lab} & {_num(x.coef)}$^{{{_star(x.p)}}}$ & ({_num(x.se)}) & [{x.p:.3f}] & {int(x.note.split()[0])} \\"]
-    note2 = (r"Post-double-selection lasso (Belloni, Chernozhukov and Hansen 2014). For each park term, a lasso (5-fold "
-             r"cross-validated penalty, standardised features) of log rent per hectare and a lasso of the park term on every "
-             r"other feature of Table 1 and round dummies; then OLS of log rent on the park term, the union of selected features "
-             r"and round fixed effects. Standard errors clustered by district (27); p-value: wild cluster restricted bootstrap. "
-             r"Selected controls -- " + "; ".join(
-                 f"for {LAB[t]}: " + ", ".join(LAB.get(c, c) for c in dl[dl.term == t].note.iloc[0].split(': ', 1)[1].split(', '))
-                 for t in ("park_share10", "ln_km_park")) + ".")
-    t2 = _wrap("Park Proximity and Land Rent: Double-Lasso Estimates", "tab:rent_lasso", 4,
-               [r" & Coefficient & SE & p-value & Controls \\"], l2, [], note2)
+    g = [o[o.spec == sp].clusters.dropna().iloc[0] for sp in specs]
+    r2 = [o[(o.spec == sp) & (o.term == "r2_within")].coef.iloc[0] for sp in specs]
+    foot = [r"District FE & " + " & ".join(["Yes"] * k) + r" \\",
+            r"Within-district R$^2$ & " + " & ".join(f"{v:.3f}" for v in r2) + r" \\",
+            "Parcels & " + " & ".join(f"{int(v):,}" for v in n) + r" \\",
+            "Enumeration areas (clusters) & " + " & ".join(f"{int(v):,}" for v in g) + r" \\"]
+    note = (rf"OLS with district fixed effects. Outcome: log annual rent per hectare of a rented parcel, nominal RWF, EICV "
+            rf"{RENT_YEAR} (one survey round, so no price deflator). Sample: every parcel with rent paid, outside Kigali City, "
+            r"rent per hectare trimmed at the 1st and 99th percentiles; parcels with any feature missing dropped. Rent is what the "
+            r"cultivating household reports paying over 12 months, for leased and share-cropped parcels alike (every parcel "
+            r"with rent paid is one or the other). EICV releases "
+            r"no geography below the district, so park proximity and other location features are absorbed by the district "
+            r"fixed effect; coefficients compare parcels within the same district. Crop shares: the household's harvest value "
+            r"across all its parcels (staples omitted). Head's education: none omitted. Market access: the household's reported "
+            r"travel time, $\ln(1+\text{minutes})$. A coefficient $\times 100$ is roughly the \% difference in rent per hectare. "
+            r"Within-district R$^2$: share of the variation around district means explained by the features. Standard errors "
+            r"clustered by enumeration area (the survey's primary sampling unit) in parentheses; stars follow wild cluster "
+            r"restricted bootstrap p-values (Webb weights, 9,999 draws): *** $p<0.01$, ** $p<0.05$, * $p<0.1$.")
+    t1 = _wrap(rf"What Predicts Land Rent per Hectare within a District: OLS, EICV {RENT_YEAR}", "tab:rent_ols", k,
+               [" & " + " & ".join(specs) + r" \\"], lines, foot, note)
     gb = r[r.method == "Gradient boosting"]
-    blocks = [b for b in list(RENT_BLOCKS) + ["Survey round"]]
-    order = sorted(blocks, key=lambda b: -gb[(gb.spec == "districts held out") & (gb.term == b)].coef.iloc[0])
-    l3 = []
-    for b in order:
-        c = [gb[(gb.spec == sp) & (gb.term == b)].iloc[0] for sp in ("districts held out", "random parcels")]
-        l3.append(rf"{b} & {_num(c[0].coef)} & ({_num(c[0].se)}) & {_num(c[1].coef)} & ({_num(c[1].se)}) \\")
-    rr = [gb[(gb.spec == sp) & (gb.term == "r2")].iloc[0] for sp in ("districts held out", "random parcels")]
-    foot3 = [rf"Held-out R$^2$ & {_num(rr[0].coef)} & ({_num(rr[0].se)}) & {_num(rr[1].coef)} & ({_num(rr[1].se)}) \\",
-             rf"Parcels & \multicolumn{{2}}{{c}}{{{len(d):,}}} & \multicolumn{{2}}{{c}}{{{len(d):,}}} \\"]
-    note3 = (r"Gradient-boosted trees (scikit-learn HistGradientBoostingRegressor: 400 iterations, learning rate 0.05, 31 leaves, "
-             r"at least 40 parcels per leaf) on every feature of Table 1 and the survey round. Five-fold cross-validation: in "
-             r"columns 1--2 whole districts are held out, so district features must predict rent in districts the model has not "
-             r"seen; in columns 3--4 parcels are split at random. Importance of a block = fall in held-out R$^2$ when the block's "
-             r"columns are permuted together (mean over 10 permutations and 5 folds; standard deviation across folds in "
-             r"parentheses). Importance measures prediction, not causation: correlated blocks share credit.")
-    t3 = _wrap("What Predicts Land Rent per Hectare: Gradient Boosting", "tab:rent_gb", 4,
-               [r" & \multicolumn{2}{c}{Districts held out} & \multicolumn{2}{c}{Parcels at random} \\",
-                r"Block & $\Delta R^2$ & (SD) & $\Delta R^2$ & (SD) \\"], l3, foot3, note3)
+    order = sorted(RENT_BLOCKS, key=lambda b: -gb[gb.term == b].coef.iloc[0])
+    l2 = [rf"{b} & {_num(gb[gb.term == b].coef.iloc[0])} & ({_num(gb[gb.term == b].se.iloc[0])}) \\" for b in order]
+    rr = gb[gb.term == "r2"].iloc[0]
+    foot2 = [rf"Held-out R$^2$ & {_num(rr.coef)} & ({_num(rr.se)}) \\", rf"Parcels & \multicolumn{{2}}{{c}}{{{len(d):,}}} \\"]
+    note2 = (r"Gradient-boosted trees (scikit-learn HistGradientBoostingRegressor: 400 iterations, learning rate 0.05, 31 "
+             r"leaves, at least 40 parcels per leaf) of log rent per hectare minus its district mean on every feature of "
+             r"Table 1. Five-fold cross-validation with whole enumeration areas held out. Importance of a block = fall in "
+             r"held-out R$^2$ when the block's columns are permuted together (mean over 10 permutations and 5 folds; standard "
+             r"deviation across folds in parentheses). Importance measures prediction, not causation: correlated blocks share "
+             r"credit.")
+    t2 = _wrap(rf"What Predicts Land Rent per Hectare within a District: Gradient Boosting, EICV {RENT_YEAR}", "tab:rent_gb", 2,
+               [r"Block & $\Delta R^2$ & (SD) \\"], l2, foot2, note2)
     tex = "\n".join([r"\documentclass[11pt]{article}", r"\usepackage[margin=0.7in]{geometry}",
                      r"\usepackage{booktabs,float,amsmath,adjustbox}", r"\usepackage[font=small,labelfont=bf]{caption}",
-                     r"\begin{document}", t1, r"\clearpage", t2, t3, r"\end{document}"])
+                     r"\begin{document}", t1, r"\clearpage", t2, r"\end{document}"])
     path = ROOT / "docs" / "rent_drivers_tables.tex"
     path.write_text(tex)
     print(f"[rent] -> {path}")

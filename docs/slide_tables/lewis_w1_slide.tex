@@ -1,0 +1,36 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{booktabs,threeparttable,amsmath,amssymb}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+\multicolumn{5}{c}{$\ln Q_h=\alpha_{d(h)}+\alpha_X\ln X_h+\lambda\ln\text{Land}_h+Z_h'\gamma+\varepsilon_h,\quad X\in\{D^{fam},H^{fam}\}$} \\
+\midrule
+ & Own farm only & Own farm only & All farm & All farm \\
+ & Days & Hours & Days & Hours \\
+ & (1) & (2) & (3) & (4) \\
+\midrule
+$\ln D^{fam}_h$ (family farm days) & 0.480*** &  & 0.399*** &  \\
+ & (0.122) &  & (0.042) &  \\
+ & [0.000] &  & [0.000] &  \\
+$\ln H^{fam}_h$ (family farm hours) &  & 0.432*** &  & 0.388*** \\
+ &  & (0.111) &  & (0.041) \\
+ &  & [0.000] &  & [0.000] \\
+$\ln\text{Land}_h$ & 0.345*** & 0.335*** & 0.397*** & 0.383*** \\
+ & (0.035) & (0.036) & (0.015) & (0.016) \\
+\midrule
+Household controls $Z_h$ & Yes & Yes & Yes & Yes \\
+District and interview-month FE & Yes & Yes & Yes & Yes \\
+Median MPL / median farm wage & 0.48 & 0.52 & 0.33 & 0.40 \\
+First-stage F & 99 & 74 & 733 & 595 \\
+Households & 1,172 & 1,172 & 11,168 & 11,168 \\
+Clusters & 679 & 679 & 1,077 & 1,077 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} EICV5 (2016/17), farm households outside Kigali City. 2SLS: family labor is instrumented by the log number of members aged 16--64. Own farm only: no member has any job off the household's own farm. $Z_h$: head female, head age, head age$^2$/100, head: some primary (1--5 yrs), head: primary complete, head: post-primary, members aged 0--15, members aged 65+, mean schooling, members 16--64 (yrs), share female, members 16--64, urban. MPL $=\hat\alpha_X Q_h/X_h$. Standard errors clustered by village in parentheses; cluster-robust p-values in brackets; *** $p<0.01$, ** $p<0.05$, * $p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{document}

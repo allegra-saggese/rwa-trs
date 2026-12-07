@@ -1,0 +1,51 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{booktabs,threeparttable,amsmath,amssymb}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{lcccccccccccc}
+\toprule
+\multicolumn{13}{c}{$\ln w_j=\alpha_{g(j)}+\beta_I\,\text{IND}_j+\beta_S\,\text{SERV}_j+X_i'\kappa+\varepsilon_j$} \\
+\midrule
+ & \multicolumn{6}{c}{EICV5 (2016/17)} & \multicolumn{6}{c}{EICV4 (2013/14)} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+ & Daily & Daily & Daily & Hourly & Daily + & Daily & Daily & Daily & Daily & Hourly & Daily + & Daily \\
+ & & & & & in-kind & & & & & & in-kind & \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) & (11) & (12) \\
+\midrule
+Industry and construction & 0.650*** & 0.536*** & 0.484*** & 0.356*** & 0.529*** & 0.475*** & 0.660*** & 0.522*** & 0.455*** & 0.415*** & 0.493*** & 0.432*** \\
+ & (0.011) & (0.011) & (0.011) & (0.019) & (0.011) & (0.012) & (0.014) & (0.013) & (0.014) & (0.021) & (0.014) & (0.016) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Services & 0.417*** & 0.224*** & 0.070*** & 0.082*** & 0.422*** & 0.113*** & 0.408*** & 0.194*** & 0.088*** & 0.091*** & 0.367*** & 0.105*** \\
+ & (0.019) & (0.015) & (0.017) & (0.024) & (0.015) & (0.021) & (0.018) & (0.016) & (0.019) & (0.026) & (0.015) & (0.022) \\
+ & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] & [0.000] \\
+Female &  & -0.142 & -0.154 & -0.122 & -0.135 &  &  & -0.164 & -0.162 & -0.115 & -0.165 &  \\
+ &  & (0.008) & (0.008) & (0.013) & (0.007) &  &  & (0.009) & (0.010) & (0.015) & (0.009) &  \\
+Age 16-19 &  & -0.414 & -0.420 & -0.509 & -0.264 &  &  & -0.481 & -0.551 & -0.521 & -0.306 &  \\
+ &  & (0.020) & (0.027) & (0.034) & (0.016) &  &  & (0.021) & (0.032) & (0.035) & (0.018) &  \\
+Age 20-24 &  & -0.164 & -0.180 & -0.193 & -0.117 &  &  & -0.161 & -0.265 & -0.200 & -0.104 &  \\
+ &  & (0.013) & (0.021) & (0.023) & (0.012) &  &  & (0.015) & (0.025) & (0.024) & (0.014) &  \\
+Age 30-39 &  & 0.087 & 0.107 & 0.083 & 0.068 &  &  & 0.056 & 0.091 & 0.072 & 0.041 &  \\
+ &  & (0.011) & (0.018) & (0.018) & (0.011) &  &  & (0.012) & (0.022) & (0.020) & (0.012) &  \\
+Age 40-49 &  & 0.074 & 0.061 & 0.068 & 0.056 &  &  & 0.052 & 0.013 & 0.050 & 0.033 &  \\
+ &  & (0.012) & (0.020) & (0.021) & (0.012) &  &  & (0.014) & (0.025) & (0.021) & (0.014) &  \\
+Age 50-64 &  & 0.108 & 0.093 & 0.120 & 0.083 &  &  & 0.093 & 0.029 & 0.086 & 0.070 &  \\
+ &  & (0.013) & (0.021) & (0.022) & (0.013) &  &  & (0.015) & (0.025) & (0.022) & (0.014) &  \\
+Years of schooling &  & 0.062 & 0.051 & 0.064 & 0.054 &  &  & 0.067 & 0.066 & 0.070 & 0.058 &  \\
+ &  & (0.002) & (0.003) & (0.003) & (0.002) &  &  & (0.002) & (0.004) & (0.003) & (0.002) &  \\
+Urban &  & 0.141 &  & 0.086 & 0.186 &  &  & 0.132 &  & 0.026 & 0.205 &  \\
+ &  & (0.022) &  & (0.034) & (0.024) &  &  & (0.023) &  & (0.032) & (0.025) &  \\
+\midrule
+Fixed effects & District & District & Household & District & District & Person & District & District & Household & District & District & Person \\
+Median farm wage (RWF) & 700 & 700 & 700 & 117 & 700 & 700 & 650 & 650 & 650 & 100 & 700 & 700 \\
+Households / persons (FE groups) &  &  & 6,052 &  &  & 2,846 &  &  & 5,656 &  &  & 2,614 \\
+Wage jobs (observations) & 20,074 & 20,072 & 16,394 & 10,417 & 20,072 & 6,173 & 19,424 & 19,424 & 15,480 & 9,923 & 19,424 & 5,770 \\
+Clusters & 1,080 & 1,080 & 1,079 & 1,079 & 1,080 & 956 & 1,080 & 1,080 & 1,076 & 1,079 & 1,080 & 919 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} OLS, unweighted. Standard errors clustered by EICV sampling cluster (village) in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 999 draws) in brackets for the focal terms; stars use those p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Wage jobs of persons aged 16--64 in households outside Kigali City; agricultural wage jobs are the omitted sector. $w_j$: net cash wage per day (per hour; per day including in-kind payments). $\alpha_{g(j)}$: district, household or person fixed effects. Household and person fixed effects are removed by within-demeaning (singletons dropped); in (6) and (12) the sample is persons holding wage jobs in at least two sectors, so the gap compares the same person's wages across sectors. $X_i$: female, age bands (25--29 omitted), years of schooling, urban. 
+\end{tablenotes}
+\end{threeparttable}
+\end{document}

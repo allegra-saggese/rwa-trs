@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in,landscape]{geometry}
+\usepackage{booktabs,threeparttable}
+\begin{document}
+\begin{table}[ht]\centering\small
+\caption{Is Labour Supply to the Modern Sector Elastic? Employment and Wages on Park-Tourism Demand}
+\begin{threeparttable}
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{4}{c}{ln workers (district-year)} & \multicolumn{3}{c}{ln monthly cash wage (employees)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+ & Services & Tourism & Non-farm & Farm & Services & Tourism & Farm \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel A. Park-specific visits, 2017--2023}} \\
+$Z_{dt}=\sum_p E_{pd}\ln V_{pt}$ & 0.086 & 1.020 & -0.065 & -0.632*** & -0.365 & -0.499 & 0.114* \\
+ & (0.210) & (0.843) & (0.171) & (0.136) & (0.161) & (0.467) & (0.051) \\
+ & [0.647] & [0.280] & [0.687] & [0.001] & [0.132] & [0.293] & [0.058] \\
+Observations & 189 & 186 & 189 & 189 & 8,902 & 435 & 24,454 \\
+\multicolumn{8}{l}{Inverse supply elasticity, services: $\psi=b_w/b_N$ = 4.543, 90\% CI [-9.303, 10.554]} \\
+\addlinespace
+\multicolumn{8}{l}{\textit{Panel B. National park visits, 2017--2025}} \\
+$E_d \ln V_t$ & 0.232 & 1.081 & 0.100 & -0.572*** & -0.236 & -0.151 & 0.116 \\
+ & (0.222) & (0.723) & (0.194) & (0.143) & (0.220) & (0.390) & (0.113) \\
+ & [0.285] & [0.193] & [0.604] & [0.003] & [0.429] & [0.700] & [0.350] \\
+Observations & 243 & 240 & 243 & 243 & 17,951 & 924 & 43,942 \\
+\multicolumn{8}{l}{Inverse supply elasticity, services: $\psi=b_w/b_N$ = -2.240, 90\% CI [-7.524, 9.681]} \\
+\addlinespace
+\multicolumn{8}{l}{\textit{Panel C. As Panel A, without 2020 and 2021}} \\
+$Z_{dt}$ & -0.019 & -0.350 & 0.188 & -0.766 & -0.063 & -2.567** & 0.508** \\
+ & (0.815) & (2.209) & (0.522) & (0.741) & (0.245) & (1.343) & (0.182) \\
+ & [0.981] & [0.864] & [0.704] & [0.236] & [0.800] & [0.032] & [0.013] \\
+Observations & 135 & 132 & 135 & 135 & 7,486 & 362 & 20,266 \\
+\multicolumn{8}{l}{Inverse supply elasticity, services: $\psi=b_w/b_N$ = -0.333, 90\% CI [-2.132, 1.656]} \\
+\addlinespace
+\midrule
+District and year FE & \multicolumn{7}{c}{Yes} \\
+ln adults 16+ & \multicolumn{4}{c}{Yes} & \multicolumn{3}{c}{} \\
+Worker controls & \multicolumn{4}{c}{} & \multicolumn{3}{c}{Yes} \\
+Districts (clusters) & \multicolumn{7}{c}{27} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} Labour Force Survey 2017--2025, 27 districts outside Kigali City. $E_{pd}$ is the share of district $d$'s 2012 Census population living in sectors adjacent to park $p$ (Volcanoes, Akagera, Nyungwe); $V_{pt}$ is visitors to park $p$ in year $t$; $E_d=\sum_p E_{pd}$ and $V_t$ is total visits to the three parks. Columns (1)--(4): log LFS-weighted workers by industry of main job (services ISIC G--U; tourism I and R; non-farm B--U; farm A), controlling for log adults. Columns (5)--(7): person-level log monthly cash income of employees aged 16--64, trimmed at the 1st and 99th percentiles within year, controlling for sex, age band and education; wages are not recorded in 2019 and 2021. Across exposed districts $Z$ fell by 0.29 on average from 2019 to 2020. $\psi$ uses the wage years only; its 90\% interval is a pairs cluster bootstrap over districts (999 draws). Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Lewis predicts $b_N>0$ with $b_w=0$ for services, and no response of the farm wage.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\end{document}
