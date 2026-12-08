@@ -1,0 +1,396 @@
+% =====================================================================
+%  Chapter 1 -- Tourism-led structural change in Rwanda (with Matteo Fossi)
+%  Co-authored: Matteo emails the QE chair (a) permission to use the
+%  project as Chapter 1 and (b) a description of your contribution.
+%  Proposed job market paper and the main focus of the oral exam.
+%
+%  Aligned with the QE slides of 7 December 2026: three questions with
+%  their evidence, then the model. Regression tables are the generated
+%  AER-format files (rwa-trs/docs/slide_tables/, copied to slides/assets/)
+%  and are included as they are. No coefficient is typed into a table.
+%  The version before the alignment is
+%  _archive/2026-12-06_before-slide-alignment/ch1-trs.tex.
+% =====================================================================
+\section{Tourism and Structural Change in Rwanda}
+\label{sec:ch1}
+
+% ---------------------------------------------------------------------
+\subsection{Question and motivation}
+\label{sec:ch1-question}
+
+Development begins with labor leaving farming \citep{lewis1954, ranisfei1961}. For decades, economists focused on the expansion of industry through manufacturing \citep{kuznets-1966}. Yet, heterogeneity in sectoral productivity and declining gains in manufacturing required revising what we know about the process of development \citep{rodrik2016, gollin-2023}. Today, trade costs and capital needs narrow this pathway towards growth, particularly for a small landlocked country \citep{atkin2015, diaoetal2025}. Rwanda has another export. Its national parks drew 24,000 visits in 2005 and 155,000 in 2025, and tourism now earns over half of the country's services exports. Tourism exports exceed manufacturing exports in 40\% of developing countries \citep{faber2019}. Unlike a factory, this export is tied to a rural place where the natural endowment fixes. National parks are rarely near cities and sit among the poorest areas of sub-Saharan Africa \citep{bernhard2022}. This is part due to the fact that resource exports have often failed to raise growth where they are extracted \citep{frankel-2010}. But there's an opportunity to consider if demand for nature as recreation (nature-based tourism) may avoid that outcome. On the contrary, its possible the recreational use of nature is extracted similarly to oil, minerals or gas. A low number of highly skilled workers steer seasonal, low skill work for temporary work, and local growth falls short of expectations. This could be due to the nature of the work, or the crowding out of future investments. These limitations will be discussed. 
+
+This research ask whether demand for nature-based tourism moves labor and land out of farming. The question is currently investigated in three parts. Does labor leave farming near the park? How far from the park does the change reach? And does land follow labor? The approach is a model with two sectors and two locations, in which tourism raises the return to services near the park and moving there is costly. Before the model is run, I motivate the choice of the model's mechanisms through empirical investigation using publicly available data (Section~\ref{sec:ch1-prelim}).
+
+The answer to this question matters as services-led development is proposed as the alternative to manufacturing-led growth \citep{rodrik2025, nayyar2021}. The services studied so far appear to be purchased by the residents of the place that produce them, with growth concentrated in cities. Tourism is a service that is exported, and it arrives in more rural areas.
+
+% ---------------------------------------------------------------------
+\subsection{Related literature and contribution}
+\label{sec:ch1-contribution}
+
+I contribute to the literature on structural change driven by exported services. What is unique about this case is that I study a tradeable service where customers "consume" the product on site. These services must be consumed in rural areas, and require no extraction. Four intersecting literatures meet here, and I state what is known and what questions remains open within each thread.
+
+The first literature covers structural change broadly, and the pattern of structural change in developing countries. Firstly, there is a gap in output per worker between farming and other work \citep{duarte2010, herrendorf2014}. In the poorest quarter of countries value added per worker is more than four times higher outside agriculture, and adjusting for hours and human capital roughly halves that gap \citep{gollin2014}. Much of what remains reflects who works where. When the same worker is followed across sectors in Indonesia and Kenya, the earnings gap falls by about two-thirds \citep{hamory2021}. Question 1 finds the same pattern in Rwanda, where the services premium falls from for the same person across census waves.
+
+Structural change asks what type of workers leave farming, and where. \citet{eckert2022} show that about 80\% of the fall in the U.S.\ farm share between 1880 and 1920 took place within regions and not through migration, and that wages grew fastest in farm regions. \citet{fan2023} show that in India productivity growth in consumer services, and the welfare gain from it, is concentrated in the most urban districts. Resource exports from rural areas then create rents which are spent in major cities, without the production of tradable goods \citep{gollin2016}. Therefore, the spatial pattern of development is context dependent - what resources are available, the costs to trade, and the current composition of the national labor force \citep{chatterjee2025, amodio2026}. The work on quantitative spatial models and migration asks instead how people are allocated across places and what the frictions to moving cost in aggregate \citep{redding2017, bryan2025}. \citet{bryan2019} estimate migration costs between Indonesian provinces and find that lowering them to the level of the United States would raise output by 7\%. Sectors are an optional ingredient of these models, and \citet{bryan2025} set the choice of sector aside. Our model takes its choice of location from the second body of work, with taste draws and a cost of moving that rises with distance, and its object from the first, which is the farm share of labor and land in each place. What remains open in both is a driver that a natural endowment fixes in a rural place.
+
+The second literature is on service-led growth. In India and in sub-Saharan Africa, growth led by services has been growth in consumer services that are not traded and are bought by residents of the same place \citep{fan2023, peters2026}. \citet{peters2026} study sixteen fast-growing African economies, Rwanda among them. They note that tourism lets a place export such services to visitors, and they set that case aside. What remains open is that case, a service that is exported and paid for by foreign demand.
+
+The third literature identifies the relevant effect of growth in a small sector, tourism. On Mexico's coast, places with more attractive beaches have more employment, population and manufacturing output \citep{faber2019}, and parks raise wages or consumption nearby \citep{sims2010, robalino2015}. Protected areas reduced poverty in neighboring communities in Costa Rica and Thailand \citep{andam2010}, and in Costa Rica nearly two thirds of that reduction is attributed to tourism \citep{ferraro2014}. These studies compare places that differ in their exposure to tourism or to a park. What remains an open question is whether co-location to a national park has a catalyzing effect on the process of structural transformation. 
+
+The fourth question is related to land use change under structural change. In France, land moved from farming to forest and housing between 1950 and 2020 as agricultural productivity grew \citep{coeurdacier2026}. Across countries, trade costs and tariffs on farm goods shift where and when forest is cleared \citep{farrokhi2025}, and forest cover in India rose with demand for forest products \citep{foster2003}. In the literature, it is well understood that forest earns revenue as timber (use value) or earns nearly nothing. Forest regrowth is not promised, either, under structural transforamtion, as land may be converted to built use. What remains open is a sector whose revenue needs the land to stay natural. 
+
+
+This research contributes by extending the first analysis of tourism sector and its direct and indirect impacts on spatial patters of development \citep{faber2019}. It's important to note this study focuses on tourism along Mexico's coast, where about 80\% of tourism revenue is domestic. They compare coastal municipalities with more and less attractive beaches, with offshore islands and white sand as instruments. A 10\% rise in hotel sales raises local employment by 2.5\%, population by 2\% and manufacturing output by 3.9\%. Their model has three sectors, tourism, services bought by residents and traded manufacturing, with labor as the only factor and productivity spillovers onto manufacturing. Nationally the spillover gains in tourist regions are largely offset by losses elsewhere. The welfare gain from tourism is 4.6\%, of which spillovers account for about 10\%. My research departs from both the setting, methods and theory. I propose an analysis of a low-income farming economy, so the sector that releases labor is agriculture, which their model does not contain. Land is both a factor and an outcome here, while land is not present in their model. Finally, the mechanism for which labor and land are reallocated depends on distance and the cost of moving, in place of a spillover approach. This extension therefore transforms the question from what are the spillover effects of tourism industry, to whether the natural resources located within a low-income country, have a large enough price differential to pull a significant portion of agriculture laborers into a more productive sector. 
+
+In addition to the departure from \citet{faber2019}, I believe this research will contribute to the above literature in terms of the methodology and data. With respect to the methodology, this is the first model of structural change in which the driver is foreign demand for a service at a fixed rural location. This case has not yet been dealt with in the literature on service-led as most results indicate low and middle income countries have a burgeoning local service economy. The second is evidence on each component of that model from Census and household survey data in Rwanda. The local partnership, discussed in Section \ref{sec:ch1-data} is a novel part of the work. I intend to access non-public administrative data a high level of granularity in order to understand the relationship between and within small spatial units. Preliminary evidence suggests spatial clustering of farming land, forest area, and service jobs, and I believe this partnership will be the first to access this granular administrative data. Overall, the model is designed to compare the trajectories of labor across spatial units. The counterfactual scenarios will evaluate the spatial patterns of economic growth in absence or at different levels of tourism over the study period. 
+
+
+% ---------------------------------------------------------------------
+\subsection{Setting and facts}
+\label{sec:ch1-setting}
+
+Rwanda has four national parks that are rich in biodiversity and even endemic or endangered species, including the highland mountain gorilla and golden monkeys. Volcanoes, Akagera, Nyungwe and, established in 2015, Gishwati--Mukura are the four parks. Permits in Volcanoes National Park to see a family of gorillas in the wild are the main source of revenue at Volcanoes. A reform in 2017 raised the gorilla permit from US\$750 to US\$1,500 and the revenue share to 10\%. The country has 30 districts and 416 sectors, of which 381 are outside Kigali City. The sector is the finest unit with public labor data. Figure~\ref{fig:ch1-tourism} shows the scale of tourism in exports and in visitor spending, and Table~\ref{tab:ch1-facts} gives three facts that frame the chapter.
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=0.5\linewidth]{ch_1_images/tourism_park_revenue.png}
+    \caption{National park revenue per year}
+    \label{fig:placeholder}
+\end{figure}
+
+Evidence suggests workers are rapidly moving to service sector jobs in the country. Services work rose 2.7 times in twenty years (Table~\ref{tab:ch1-facts}). The tourism industries themselves stay small, about 1\% of employed workers, even as revenue increases. The move of workers out of subsistence and into services still remains partial. Census data indicates partial employment in wage work is not full time, formal employment. 
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{slides/assets/tourism_exports_share_slide.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{slides/assets/tourism_total_holiday_spend_annual_slide.pdf}
+\end{minipage}
+\caption{The left panel shows exports of goods and services. Above each bar is tourism's share of all exports, and inside is its share of services exports. The right panel shows spending by foreign visitors. Holiday visitors are 9\% of arrivals and 41\% of spending. The sources are the balance of payments of the National Bank of Rwanda and the Travel Expenditure Survey of the National Institute of Statistics of Rwanda (NISR).}
+\label{fig:ch1-tourism}
+\end{figure}
+
+
+While farm output rose, the share of adults who rely of subsistence farming has fallen. Crop output rose 24\% in tonnes from 2017 to 2024, while the share of adults who farm fell from 57\% to 50\%. The fall is in subsistence farming, from 35\% to 24\%. The adult population grew 23\% over the period, so the number of people farming still rose, by 207,000. More output from a smaller share of adults is consistent with a farm sector that has labor to spare. It does not prove it.
+
+
+\begin{table}[h]
+\centering\small
+\caption{Services and farming}
+\label{tab:ch1-facts}
+\begin{tabular}{@{}p{0.50\textwidth}ccc@{}}
+\toprule
+\emph{Work, per 100 adults (Census, main job)} & 2002 & 2012 & 2022 \\
+\midrule
+Services workers & 4.1 & 8.0 & 11.0 \\
+All non-farm workers & 5.6 & 12.0 & 16.1 \\
+\midrule
+\emph{Farming (Labour Force Survey, Seasonal Agricultural Survey)} & 2017 & & 2024 \\
+\midrule
+Adults who farm, \% & 56.8 & & 49.5 \\
+\quad of which subsistence only, \% & 34.6 & & 23.8 \\
+Crop output in tonnes, 2017 = 100 & 100 & & 124.3 \\
+Crop output at fixed prices, 2017 = 100 & 100 & & 120.0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\parbox{0.95\textwidth}{\footnotesize Descriptive statistics. The Census rows use the 10\% sample of the Population and Housing Census, 381 sectors outside Kigali City. The Labour Force Survey rows cover ages 16 to 64 outside Kigali City. Crop output covers 15 major crops, with fixed prices equal to median farm-gate prices of 2018 to 2022.}
+\end{table}
+
+
+% ---------------------------------------------------------------------
+\subsection{Data}
+\label{sec:ch1-data}
+
+The chapter uses three groups of data, listed in Table~\ref{tab:ch1-data}. For each group I state who collects it, what one observation is, the finest geography, what I take from it, and its limits.
+
+\begin{table}[h]
+\centering\small
+\caption{Data sources}
+\label{tab:ch1-data}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+Source & Years & Observations & Finest unit & Used for \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Group 1. Census}} \\
+Population and Housing Census, 10\% sample & 2002, 2012, 2022 & 3.17 million persons & Sector & Workers by industry, population, previous district of residence, schooling \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Group 2. Household and farm surveys}} \\
+Household Living Conditions Survey (EICV) & 2000--2024, six rounds & 71,681 households & District & Wages in every job, farm output, land and parcel rents, consumption \\
+Labour Force Survey & 2017--2025 & 720,947 person interviews & District & Employment by industry, earnings, hours, subsistence farming \\
+Agricultural Household Survey & 2017, 2020, 2024 & 30,447 households & District & Crops, land tenure, parcel rents and values, farm inputs \\
+Seasonal Agricultural Survey & 2013--2025 & 632,756 plot-crop records from 2017 & District & Crop area, production and yield by season \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Group 3. Spatial and national series}} \\
+Forest cover & 1990--2024 & 416 sectors by year & Sector & Natural forest area and forest loss \\
+Land cover & 2000--2020, every five years & 416 sectors & Sector & Cropland and built-up shares of land \\
+Village reference land prices & 2021 & 14,794 villages & Village & Land price per square meter \\
+Boundaries & 2022, 2026 & 416 sectors, 2,148 cells, 14,823 villages & Village & Distance from each sector, cell and village to the nearest park \\
+Park visits & 2005--2025 & 3 parks by 19 years & Park & Visits by park and year, which measure the tourism shock \\
+Travel Expenditure Survey & 2015--2025 & Published tables & National & Visitor arrivals and spending by purpose of visit \\
+Balance of payments & 2017--2025 & National, annual & National & Exports of goods and services, travel receipts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first group is the Population and Housing Census of 2002, 2012 and 2022, collected by the National Institute of Statistics of Rwanda (NISR). One observation is a person in the public 10\% sample, 3.17 million in total. The finest geography is the sector, and the Census is the only labor source that reaches below the district. I take from it workers by industry, the adult population, schooling and the previous district of residence. It has three limits. It is a sample of the full count, flat at 10\% in 2002 and 2012 and with weights of 8.7 to 19 in 2022, so sector estimates carry sampling error. It records the main job only. And in 2022 farming counts as work only if it is mainly for the market, so a comparison of 2022 with earlier waves mixes this change in definition with real change. For these reasons outcomes are measured per adult, and tests are run at sector or person level with standard errors clustered by district (27 clusters) and wild cluster bootstrap $p$-values.
+
+The second group is the household and farm surveys, also collected by NISR. These are the Household Living Conditions Survey, the Labour Force Survey, the Agricultural Household Survey and the Seasonal Agricultural Survey. One observation is a household, a person interview or a plot, and each survey is a representative sample. The finest geography in the public files is the district. I take from them wages, hours, farm output, land and parcel rents, which the Census does not record. Their limit is geography. With 30 districts they cannot support a test across space, so I use them to measure prices and quantities and not to compare places near and far from a park.
+
+The third group is spatial and national series. Forest cover and land cover come from satellite products and are summed to the 416 sectors. Reference land prices are published for 14,794 villages in 2021. Park visits are published by park and year from 2005. Visitor spending by purpose comes from the Travel Expenditure Survey, and exports and travel receipts from the balance of payments. One observation is a sector, a village, a park in a year, or the country in a year. I take from them the land outcomes, the size of the tourism shock and the scale of tourism in exports. Their limit is that the tourism series are national or by park, so they date the shock but do not locate it below the park.
+
+Four items are requested to extend the analysis. The first is Census extracts at the cell, the unit below the sector. The second is survey records with sector codes, since the public files identify the district only. The third is park visits and revenue by park and year. The fourth is project-level spending under the government's revenue sharing scheme, which funds projects in localities that border the national parks. Each item makes one test finer. Section~\ref{sec:ch1-timeline} gives the timeline for collecting them in partnership with NISR, and the response if an item does not arrive.
+
+% ---------------------------------------------------------------------
+\subsection{Preliminary evidence}
+\label{sec:ch1-prelim}
+
+The model has three parts, which are a choice of sector, a choice of location, and a shock that comes from tourism. Each rests on a claim about the data. We ask the three questions in turn. The regressions describe. None is read as the effect of tourism, and Section~\ref{sec:ch1-model} explains why a comparison of this kind cannot give it. The specifications are collected in Appendix~\ref{app:ch1-specs} and the complete tables in Appendix~\ref{app:ch1-tables}.
+
+\subsubsection*{Question 1. How are farm and service jobs evolving, and does work off the farm pay more?}
+
+Labor has a reason to leave farming only if another sector pays more than a day on the farm is worth. Two estimates from the household survey of 2016/17 answer this.
+
+The first estimate is the value of a day on the family farm. For farm household $h$ in district $d$,
+\begin{equation}
+\ln Q_h = \alpha_{d(h)} + \alpha_X \ln X_h + \lambda \ln \text{Land}_h + Z_h'\gamma + \varepsilon_h, \qquad X \in \{D^{fam}, H^{fam}\},
+\label{eq:ch1-w1}
+\end{equation}
+where $Q_h$ is crop output and $X_h$ is family farm labor in days or hours, instrumented by the log number of household members aged 16 to 64. The assumption is that, given land and household composition, the number of working-age members moves output only through family labor \citep{benjamin1992}. The marginal product of a day is $\hat\alpha_X Q_h / X_h$.
+
+\begin{table}[h]
+\centering
+\caption{Crop production function and the marginal product of family farm labor}
+\label{tab:ch1-w1}
+\includegraphics[width=0.80\textwidth]{slides/assets/lewis_w1_slide.pdf}
+\end{table}
+
+More family labor does raise output. The elasticity is 0.48 in households that work only their own farm and 0.40 across all farm households (Table~\ref{tab:ch1-w1}). The median day on the family farm adds 0.48 of the farm wage in own-farm households, and 0.33 across all farm households. Labor on the family farm therefore earns less at the margin than the going wage for farm work.
+
+The second estimate is the wage off the farm. For wage job $j$ of person $i$,
+\begin{equation}
+\ln w_{j} = \alpha_{g(j)} + \beta_I\, \text{IND}_j + \beta_S\, \text{SERV}_j + X_i'\kappa + \varepsilon_{j},
+\label{eq:ch1-w3}
+\end{equation}
+where the omitted group is agricultural wage work and $\alpha_{g(j)}$ is a district, household or person effect. With person effects, $\beta$ is identified from people who hold wage jobs in more than one sector in the same year.
+
+\begin{table}[h]
+\centering
+\caption{Wage gaps by sector, against agricultural wage jobs}
+\label{tab:ch1-w3}
+\includegraphics[width=0.88\textwidth]{slides/assets/lewis_w3_slide.pdf}
+\end{table}
+
+Industry and construction pay 0.65 log points more than farm wage work on average, and 0.48 more for the same person (Table~\ref{tab:ch1-w3}, columns 1 and 6). Services pay 0.42 more on average and 0.11 more for the same person, so most of the average gap in services is a difference in who holds the jobs.
+
+The answer to Question 1 is yes. A day on the family farm is worth about half the farm wage, and the same person earns more off the farm. Labor has a reason to leave. The gap between the value of farm work and what farm workers earn is also the reason for the first extension of the model, a labor wedge (Section~\ref{sec:ch1-model}).
+
+\subsubsection*{Question 2. Does distance matter for the pattern?}
+
+If services work were spread evenly across space, the model would not need locations or a cost of moving between them. For sector $s$ whose nearest park is $p$, one Census wave at a time,
+\begin{equation}
+Y_s = \alpha_{p(s)} + \sum_b \delta_b\, \mathbf{1}[\text{km}_s \in b] + \lambda_1 \ln \text{area}_s + \lambda_2 \ln \text{adults}_s + \varepsilon_s,
+\label{eq:ch1-d1}
+\end{equation}
+with 5 km bands of distance to the nearest park open at the time and sectors 30 km or more away as the omitted group. $\delta_b$ compares sectors in band $b$ with sectors far from the same park.
+
+\begin{table}[h]
+\centering
+\caption{Services work and distance to the nearest park, by Census wave}
+\label{tab:ch1-d1}
+\includegraphics[width=0.84\textwidth]{slides/assets/census_d1_slide.pdf}
+\end{table}
+
+Within 5 km of a park there are 0.31 log points more services workers in 2002, and 0.24 in 2012, than in sectors 30 km out at the same park (Table~\ref{tab:ch1-d1}). The gap is smaller between 5 and 10 km, at 0.17 in 2012, and there is none beyond 10 km. In 2022 there is no gap at any distance. Services work grew everywhere between 2012 and 2022, and Gishwati--Mukura enters as a fourth park, which changes which sectors count as near.
+
+The jobs are filled mostly by people who were already there. Of the 2.4 more services workers per 100 adults within 5 km in 2012, 1.5 were born in the district, 0.6 were born elsewhere and arrived more than five years before, and 0.4 arrived in the last five years, which is not different from zero. The number of recent arrivals of any activity is no higher near parks (Appendix Table~\ref{tab:ch1-d1m12}). Moving is costly, and migration between districts falls by 0.28 to 0.31 log points per 10 km.
+
+The answer to Question 2 is yes. Services work is higher within 10 km of a park and not beyond, and it is filled mostly by people who were already there. The model needs locations and a cost of moving between them. The gap is a description. Parks sit in remote, high, wet places, and the gap was already there in 2002, three years before revenue sharing began. The sample is thin, with 38 sectors within 5 km.
+
+\subsubsection*{Question 3. If so, can we attribute it to tourism?}
+
+The tourism industries are defined by industry code as accommodation and food, and arts and recreation. They employ 0.45 workers per 100 adults in 2012. The Census does not say who buys a service, so every other service is grouped as ``other services'', whoever buys it. We ask whether sectors with more tourism-industry work have more or less of every other kind of work, within a district. The regression is
+\begin{equation}
+y^k_s = a_{d(s)} + m^k\, T_s + l_2 \ln \text{adults}_s + X_s'g + e_s,
+\label{eq:ch1-fg2}
+\end{equation}
+where $y^k_s$ is workers in group $k$ per 100 adults, $T_s$ is tourism-industry workers per 100 adults, and $X_s$ is log area, to which the second column of each pair adds distance to a road and to Kigali, elevation, slope and rainfall.
+
+\begin{table}[h]
+\centering
+\caption{Other sectors and tourism-industry work, Census 2012}
+\label{tab:ch1-fg2}
+\includegraphics[width=\textwidth]{slides/assets/fg2_2012_slide.pdf}
+\end{table}
+
+One more tourism-industry worker per 100 adults goes with 7 more workers in other services, 2 of them in trade, and 13 fewer in farming (Table~\ref{tab:ch1-fg2}, even columns). Manufacturing and other industry rise as well, by 0.5 and 1.1. In units of the data, a sector with one standard deviation more tourism-industry work (0.38 per 100 adults) has about 2.7 more workers in other services and 4.9 fewer in farming per 100 adults. The pattern holds in 2022 with a smaller farm coefficient, $-5.7$, under the narrower definition of farming (Appendix Table~\ref{tab:ch1-fg222}).
+
+The answer to Question 3 is that tourism-industry work goes with the move out of farming, and the work that moves with it is mostly in other services, not in the tourism industries themselves. This is a correlation within a district, since towns have more of every non-farm job. It tells us what the model must contain to speak to the data, a services sector beyond the one sold to visitors, and it sets the size of the object to explain. It does not say that tourism caused the move.
+
+The three answers decide the shape of the model. Each answer fixes one part of the model and, for two of them, the extension that follows the base.
+\begin{center}\small
+\begin{tabular}{@{}p{0.30\textwidth}p{0.30\textwidth}p{0.33\textwidth}@{}}
+\toprule
+Question & Answer & Part of the model \\
+\midrule
+1. Does work off the farm pay more? & Yes, for the same person & Sector choice. The first extension is a labor wedge \\
+2. Does distance matter? & Yes, within 10 km, filled by locals & Two locations and a moving cost \\
+3. Does tourism work go with the move? & Yes, mostly through other services & The shock. The second extension is services that are not exported \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection{Model}
+\label{sec:ch1-model}
+
+A comparison of near and far cannot give the total effect of tourism, for three reasons. First, migration is a mediator. Tourism changes who lives near the park, so controlling for migration removes part of the effect, and ignoring it mixes who is there with what they do. Second, the economy is in general equilibrium. Workers and demand move between the two kinds of place, so the comparison group is treated too. Third, the comparison is relative and not total. A gap between near and far is the difference of two responses, and the level of each needs a model. \citet{eckert2022} make a related point for structural change in general. Reasoning from a region's initial exposure can misidentify who gains, because local productivity, market access and population are determined together. We follow their framework (Appendix~\ref{app:ch1-extensions}).
+
+The starting point of the model is \citet{lewis1954}, in which labor leaves farming when another sector pays more. We add place. The higher return is near the park only, and moving there is costly.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.76\textwidth}@{}}
+\toprule
+Locations & $n = 1$ (near the park) and $n = 2$ (interior). Land $\bar L_n$ is fixed. Initial populations $H^0_1, H^0_2$ sum to $\bar H$ \\
+Sectors & farming $a$ and services sold to tourists $s$ \\
+Technology & $Y_{j,n} = A_{j,n} L_{j,n}^{\alpha} N_{j,n}^{\beta}$, with land $L$ and labor $N$. The same $\alpha$ and $\beta$ in both sectors, and $\rho \equiv \alpha + \beta < 1$ \\
+Prices & food is the numeraire. Services sell at $p_s$, set by foreign demand \\
+The shock & tourism raises services revenue productivity near the park, $Z_1 \equiv p_s A_{s,1}$ \\
+Pay & a worker earns the wage $w_n$ where they live. Rent and profit go to landowners, who do not move \\
+Moving cost & a worker who starts in $o$ and lives in $n$ keeps $w_n/\tau_{on}$, with $\tau_{oo} = 1$ and $\tau_{on} = e^{\delta d_{on}}$ for distance $d_{on}$ \\
+Location choice & each worker draws a taste $\varepsilon_n$ for each location from a Fr\'echet distribution with shape $\theta > 1$, and lives where $(w_n/\tau_{on})\varepsilon_n$ is highest \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first step is inside a location, where land and labor split between two sectors. Take the population $H$ of a location as given and drop the subscript $n$. Land and labor move freely between farming and services, so the allocation maximizes the location's income, which is
+\begin{equation}
+F(H) = \max_{L_a, N_a}\; A_a L_a^{\alpha} N_a^{\beta} + Z\,(\bar L - L_a)^{\alpha}(H - N_a)^{\beta}.
+\label{eq:ch1-cell}
+\end{equation}
+Each factor earns the same in both sectors. The technology is the same, so both sectors use the same land per worker, and one share $\lambda$ describes the location. With $\sigma \equiv 1/(1-\rho) > 1$,
+\begin{equation}
+\lambda \equiv \frac{N_a}{H} = \frac{L_a}{\bar L} = \frac{A_a^{\sigma}}{A_a^{\sigma} + Z^{\sigma}},
+\qquad
+F(H) = \bar A\, \bar L^{\alpha} H^{\beta},
+\qquad
+\bar A \equiv \left(A_a^{\sigma} + Z^{\sigma}\right)^{1/\sigma}.
+\label{eq:ch1-lambda}
+\end{equation}
+Three properties follow. The split depends on relative productivity only. The share $\lambda$ is farming's share of land, of labor and of revenue, and population does not enter it. When tourism raises $Z$, the farm share falls and the wage rises. And the wage falls as the location fills up, since
+\begin{equation}
+w_n = \beta\, \Lambda_n H_n^{\beta - 1}, \qquad \Lambda_n \equiv \bar A_n \bar L_n^{\alpha}.
+\label{eq:ch1-wage}
+\end{equation}
+Land rent is $r_n = \alpha F_n/\bar L_n$. Labor receives the share $\beta$ of income, land $\alpha$, and $1 - \rho$ is profit.
+
+The second step is across locations, and it determines who lives where. With Fr\'echet tastes, the share of workers from $o$ who live in $n$ is
+\begin{equation}
+m_{on} = \frac{(w_n/\tau_{on})^{\theta}}{\sum_k (w_k/\tau_{ok})^{\theta}}, \qquad H_n = \sum_o m_{on} H^0_o,
+\label{eq:ch1-m}
+\end{equation}
+or, in logs, $\ln m_{on} = \theta \ln w_n - \theta\delta\, d_{on} - (\text{origin term})$.
+A higher wage near the park draws workers, and fewer from farther away, because moving falls with distance at rate $\theta\delta$. Arrivals push the wage near the park down and the interior wage up, until no one else wants to move. An equilibrium is a pair of populations $(H_1, H_2)$ with $H_1 + H_2 = \bar H$ at which the wages of Step 1 and these location choices agree. With two locations there is exactly one (Appendix~\ref{app:ch1-model}).
+
+The response to a rise in tourism follows from these two steps. Let services revenue productivity rise near the park, $d\ln Z_1 > 0$. Write $\lambda_1$ for the farm share near the park before the shock, $\pi_1 = H_1/\bar H$, and
+\[
+\mu_1 \equiv \frac{1}{H_1}\sum_o H^0_o\, m_{o1}(1 - m_{o1}),
+\qquad
+\phi_1 \equiv \frac{\theta \mu_1}{1 + \theta\mu_1 (1-\beta)/(1-\pi_1)},
+\qquad
+\kappa_1 \equiv \frac{\pi_1}{1-\pi_1}\,\phi_1 (1-\lambda_1).
+\]
+$\mu_1$ measures how many workers are close to indifferent about living near the park. It is built from migration shares, which the Census records. $\phi_1$ is the elasticity of the population near the park to its productivity.
+
+\begin{table}[h]
+\centering\small
+\caption{Response to a rise in tourism revenue productivity near the park, per unit of $d\ln Z_1$}
+\label{tab:ch1-shock}
+\begin{tabular}{lcc}
+\toprule
+Log change in & Near the park & Interior \\
+\midrule
+Population            & $\phi_1(1-\lambda_1) > 0$                              & $-\kappa_1 < 0$ \\
+Farm share $\lambda$  & $-\sigma(1-\lambda_1) < 0$                             & $0$ \\
+Farmland              & $-\sigma(1-\lambda_1) < 0$                             & $0$ \\
+Farm labor            & $-(1-\lambda_1)(\sigma - \phi_1) < 0$                  & $-\kappa_1 < 0$ \\
+Services labor        & $\sigma\lambda_1 + \phi_1(1-\lambda_1) > 0$            & $-\kappa_1 < 0$ \\
+Wage                  & $(1-\lambda_1)\left[1 - (1-\beta)\phi_1\right] > 0$    & $(1-\beta)\kappa_1 > 0$ \\
+Land rent             & $(1-\lambda_1)\left[1 + \beta\phi_1\right] > 0$        & $-\beta\kappa_1 < 0$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\parbox{0.9\textwidth}{\footnotesize The signs use $\phi_1 < 1/(1-\beta) < \sigma$. Proof in Appendix~\ref{app:ch1-model}.}
+\end{table}
+
+Table~\ref{tab:ch1-shock} gives five results. Farm labor falls near the park. Locals change sector with strength $\sigma$, arrivals add workers with strength $\phi_1$, and some of the arrivals farm, but $\phi_1 < \sigma$ always. Farmland falls by more than farm labor, because land cannot migrate and so farmland falls by the full $\sigma(1-\lambda_1)$. The interior is affected too. It loses workers, its wage rises and its rent falls. None of these is zero, so the interior is not a control group. Moving costs mute the population response and nothing else. Higher costs lower $\mu_1$ and $\phi_1$, and as costs grow without bound, $\phi_1 \to 0$ and the whole adjustment happens inside the location near the park. Finally, three numbers give every response. They are the farm share near the park $\lambda_1$, returns to scale $\sigma$, and the population elasticity $\phi_1$.
+
+The model delivers five things that a regression cannot. It gives the total effect at each location, and not the gap between them. It splits the labor response into locals changing sector and workers arriving. It says who gains, since rent near the park rises by more than the wage and interior landowners lose. It gives the land outcome, in which farmland falls by more than farm labor, and with a third use of land the model says how much becomes forest. And it supports three counterfactuals, which are tourism growth since 2005 against no growth, a larger revenue share against more visitors, and lower moving costs, such as roads to the park.
+
+The base model isolates one mechanism, in which tourism raises the return to services near the park, and labor and land follow. It holds fixed one technology for both sectors, pay equal to the marginal product, and landowners who do not move. These let one mechanism be stated and tested alone. The evidence in Section~\ref{sec:ch1-prelim} sets the order in which they are relaxed, and each addition keeps the base as a special case (details in Appendix~\ref{app:ch1-extensions}).
+The first extension is a labor wedge between farming and other work, motivated by Question 1. It is derived and checked numerically, and it leaves the response of the farm share to the shock unchanged. The second is a services sector that is not exported, motivated by Question 3 and modeled as in \citet{faber2019}. Most services work is outside the tourism industries, so a rise in tourism demand reaches it through local income and through purchases by tourism businesses. The third is traded non-farm goods, which has low priority because farming is the traded sector here. The fourth is a third use of land, together with food demand that responds to income. Both are needed for the forest outcome.
+
+% ---------------------------------------------------------------------
+\subsection{Calibration and identification}
+\label{sec:ch1-design}
+
+\begin{table}[h]
+\centering\small
+\caption{Components of the model, their parameters, and the data behind each}
+\label{tab:ch1-design}
+\begin{tabular}{@{}p{0.15\textwidth}p{0.22\textwidth}p{0.30\textwidth}p{0.25\textwidth}@{}}
+\toprule
+Component & Parameter & Evidence in hand & Finer data that tests it \\
+\midrule
+Sector choice & Factor shares $\alpha$, $\beta$, and the labor wedge & Farm production function and the wage premium for the same person (Tables~\ref{tab:ch1-w1}, \ref{tab:ch1-w3}) & Wages and output by sector \\ \addlinespace[0.3em]
+Location choice & Distance cost $\theta\delta$, and $\phi_1$ from migration shares & Census flows, $-0.28$ to $-0.31$ per 10 km & Moves within a district \\ \addlinespace[0.3em]
+ & Wage elasticity $\theta$ & The literature, over a range & Flows against wage differences \\ \addlinespace[0.3em]
+Land allocation & Farm share of land $\lambda_n$ & Satellite land cover by sector & Land use by cell, household crops \\ \addlinespace[0.3em]
+The shock & $d\ln Z_1$ near the park & Visits by park and year & Visits and revenue by gate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The work proceeds in three steps. The first step investigates each component with the data in hand and asks whether the mechanism appears at all. This is Section~\ref{sec:ch1-prelim}. The second step calibrates the base model from these estimates, and then adds extensions in the order the evidence sets. The farm share $\lambda_n$ comes from Census industry and land cover, and $A_{a,n}/Z_n = \left(\lambda_n/(1-\lambda_n)\right)^{1/\sigma}$ follows from equation~\eqref{eq:ch1-lambda}. The product $\theta\delta$ is the distance coefficient of a gravity equation for migration flows between districts, $\text{movers}_{od} = \exp(a_o + b_d - \theta\delta\, \text{dist}_{od})$. The shock comes from park visits, and the 2017 doubling of the permit price moves the price of services alone. The third step confronts the model with cell and sector data it was not fitted to.
+
+On identification, the regressions of Section~\ref{sec:ch1-prelim} compare places and people at one date, and none identifies the effect of tourism. Each identifies one component of the model under a stated assumption. The output elasticity of farm labor is identified from household size, the wage premium from people who hold jobs in two sectors, and the distance cost from migration flows between districts. The effect of tourism then comes from the model. Its inputs are these parameters and the size of the shock, $d\ln Z_1$, which we measure from visits by park and year. The 2017 doubling of the gorilla permit price moves the price of the service alone, at one park. The gravity equation gives the product $\theta\delta$ and not $\theta$, so we take $\theta$ from the literature at first and report results over a range. The test of the model is its fit to sector and cell data that we did not use to set its parameters.
+
+A first pass at the parameters is possible with the estimates in hand. Taking the farm estimates of Table~\ref{tab:ch1-w1} at face value, the labor share $\beta$ is 0.40 to 0.48 and the land share $\alpha$ is 0.35 to 0.40. Then $\rho = \alpha + \beta$ is 0.80 to 0.83 and $\sigma = 1/(1-\rho)$ is about 5 to 6. The base model assumes the same technology in services, which the data in hand cannot test.
+
+The model gives four predictions to take to that data. First, after tourism rises near a park, farm labor, farmland and the farm share fall there, and population rises. Second, farmland falls by more than farm labor, and the difference is the population response. Third, the population response is larger where migration toward the park is already common. Fourth, land values rise near the park relative to the interior, by more than wages do.
+
+% ---------------------------------------------------------------------
+\subsection{Timeline, logistics and feasibility}
+\label{sec:ch1-timeline}
+
+\begin{center}\small
+\begin{tabular}{@{}p{2.6cm}p{12.2cm}@{}}
+\toprule
+When & What \\
+\midrule
+Fall 2026 & Base model derived and checked numerically. Component tests (this chapter). Department seminar, 9 November. Formal request for restricted microdata filed with NISR \\
+Winter 2027 & Calibration. First extension, the labor wedge \\
+Spring 2027 & Fieldwork in Rwanda, with on-site work on restricted microdata at NISR. Counterfactuals \\
+Summer 2027 & Fieldwork continues. Finer data against the model \\
+Fall 2027 & Full draft \\
+Winter 2028 & Revisions to the full draft \\
+Spring 2028 & Writing and submission of the paper, which may extend into Summer 2028. This assumes the NISR data are collected in Spring and Summer 2027 \\
+Fall 2028 & Job market \\
+Spring 2029 & Graduation (May) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The model is derived, checked numerically, and its components are estimated. The Census sector panel, the survey extracts and the satellite panels are built.
+
+A formal request for restricted microdata has been filed with NISR, and a data-sharing agreement is under discussion, with two contacts at the Institute on separate channels. The STEG PhD research grant, \pounds 7,500, was awarded on 27 November 2026 and runs to 30 November 2027. It funds two return flights and the stay in Rwanda. A UCSC Dean's travel grant (\$500) and an AAUW dissertation fellowship are pending.
+
+This chapter is joint with Matteo Fossi (University of Southern California).
+\gap{State my contribution against Matteo's in two sentences, as the QE rules require.}
+
+Three risks have a stated response. If the extracts do not arrive, land and forest come from satellite data at cell level and labor comes at sector level from the 10\% Census sample. Every result in this chapter already uses only these. If gate-level visit records do not arrive, the shock is measured from visits by park and year, and from the 2017 change in the permit price. If the base model's predictions fail against sector data, the extensions are ordered by the evidence for this reason. A failure of the base with the labor wedge and the second services sector is itself the finding, because it says which mechanism the simple account of tourism-led change is missing.
