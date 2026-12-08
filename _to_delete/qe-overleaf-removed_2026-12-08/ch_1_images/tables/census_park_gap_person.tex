@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Park-Adjacent and Interior Sectors: Person-Level Estimates}
+\label{tab:census_park_gap_person}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Non-farm workers} & \multicolumn{2}{c}{Services workers} & \multicolumn{2}{c}{Tourism workers} \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+Park-adjacent $\times$ 2012 & $-0.39$ & $0.16$ & $-0.39$ & $0.02$ & $-0.05$ & $-0.00$ \\
+ & $(0.66)$ & $(0.50)$ & $(0.57)$ & $(0.42)$ & $(0.05)$ & $(0.05)$ \\
+ & $[0.574]$ & $[0.781]$ & $[0.543]$ & $[0.983]$ & $[0.392]$ & $[0.960]$ \\
+Park-adjacent $\times$ 2022 & $-1.32^{*}$ & $-0.65$ & $-0.72$ & $-0.16$ & $-0.09^{**}$ & $-0.04$ \\
+ & $(0.69)$ & $(0.48)$ & $(0.51)$ & $(0.28)$ & $(0.04)$ & $(0.03)$ \\
+ & $[0.058]$ & $[0.193]$ & $[0.167]$ & $[0.566]$ & $[0.023]$ & $[0.234]$ \\
+\midrule
+Person and household controls $\times$ wave & No & Yes & No & Yes & No & Yes \\
+Residents aged 16+ & \multicolumn{6}{c}{1,574,787} \\
+Sectors (park-adjacent) & \multicolumn{6}{c}{381 (62)} \\
+Districts (clusters) & \multicolumn{6}{c}{27} \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}\footnotesize
+\textit{Notes:} Residents aged 16 and over in the 2002, 2012 and 2022 Census public-use samples, outside Kigali City. Outcome: 100 if the person's main work is in the group (non-farm, services, tourism; definitions as in Table~\ref{tab:census_park_gap}), 0 otherwise, including people who do not work. All columns include sector and wave fixed effects; observations are weighted so that every sector-wave carries equal weight, so the odd columns reproduce Table~\ref{tab:census_park_gap}. Even columns add, each interacted with wave: age band, sex, education (none, primary, secondary, tertiary), marital status, urban residence, household size and residence in collective quarters. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars from the bootstrap p-values: *** 1\%, ** 5\%, * 10\%.
+\end{minipage}
+\end{table}

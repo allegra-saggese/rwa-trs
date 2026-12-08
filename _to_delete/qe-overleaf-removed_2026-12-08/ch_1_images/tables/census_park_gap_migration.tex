@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering
+\caption{Change in the Park-Adjacent Gap, 2012--2022, Controlling for In-Migration}
+\label{tab:census_park_gap_migration}
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{3}{c}{Person level} & \multicolumn{2}{c}{Sector level} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-6}
+ & (1) & (2) & (3) & (4) & (5) \\
+\midrule
+\textit{Non-farm workers} & & & & & \\
+Park-adjacent $\times$ 2022 & $-0.93^{*}$ & $-0.82^{*}$ & $-0.67$ & $-0.93^{*}$ & $-0.34$ \\
+ & $(0.45)$ & $(0.46)$ & $(0.45)$ & $(0.64)$ & $(0.60)$ \\
+ & $[0.059]$ & $[0.096]$ & $[0.156]$ & $[0.059]$ & $[0.424]$ \\
+\textit{Services workers} & & & & & \\
+Park-adjacent $\times$ 2022 & $-0.33$ & $-0.19$ & $-0.06$ & $-0.33$ & $0.16$ \\
+ & $(0.34)$ & $(0.38)$ & $(0.38)$ & $(0.48)$ & $(0.50)$ \\
+ & $[0.335]$ & $[0.666]$ & $[0.886]$ & $[0.335]$ & $[0.659]$ \\
+\textit{Tourism workers} & & & & & \\
+Park-adjacent $\times$ 2022 & $-0.05$ & $-0.04$ & $-0.03$ & $-0.05$ & $-0.02$ \\
+ & $(0.05)$ & $(0.05)$ & $(0.05)$ & $(0.06)$ & $(0.07)$ \\
+ & $[0.327]$ & $[0.438]$ & $[0.524]$ & $[0.327]$ & $[0.727]$ \\
+\midrule
+Person and household controls $\times$ wave & No & Yes & Yes & -- & -- \\
+Moved in from another district or abroad $\times$ wave & No & No & Yes & -- & -- \\
+Sector share of in-movers $\times$ wave & -- & -- & -- & No & Yes \\
+Sectors (park-adjacent) & \multicolumn{5}{c}{381 (62)} \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}\footnotesize
+\textit{Notes:} 2012 and 2022 Census public-use samples, residents aged 16 and over outside Kigali City. 2002 is left out because it records previous residence in the pre-2006 districts. Outcomes as in Table~\ref{tab:census_park_gap}; the coefficient is the change in the park-adjacent minus interior gap from 2012 to 2022. A mover is a resident whose previous residence was another district or abroad; moves within a district are not recorded, so this is a lower bound on in-migration. All columns include sector and wave fixed effects. Columns (1)--(3): person level, each sector-wave weighted equally; column (2) adds age band, sex, education, marital status, urban residence, household size and collective quarters, each by wave. Columns (4)--(5): sector level, workers per 100 adults; column (5) adds the sector's share of adults who moved in, by wave. Migration may itself respond to jobs, so columns (3) and (5) show the gap net of who moved in. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values in brackets; *** 1\%, ** 5\%, * 10\%.
+\end{minipage}
+\end{table}

@@ -1,0 +1,73 @@
+% Theory of change for the Village Vitality Project, redrawn from the
+% slides of 23 Nov 2026. Solid arrows: links that lower extraction or are
+% unsigned. Dashed arrows: links that raise extraction.
+\begin{tikzpicture}[
+  font=\scriptsize, >=stealth,
+  box/.style={draw, rounded corners=1.5pt, align=center, inner sep=3pt, minimum height=9mm},
+  inp/.style={box, fill=orange!14, text width=24mm},
+  mid/.style={box, text width=29mm},
+  hub/.style={box, fill=blue!9, text width=30mm, minimum height=26mm},
+  ch/.style={box, text width=38mm},
+  outc/.style={box, fill=green!14, text width=20mm, minimum height=16mm},
+  lk/.style={->, line width=0.4pt},
+  up/.style={->, line width=0.5pt, dashed}]
+% --- components
+\node[inp] (gov)  at (0, 10.0) {\textbf{Governance}\\facilitators, committees, weekly meetings};
+\node[inp] (edu)  at (0, 8.0) {\textbf{Education}\\the park and its wildlife};
+\node[inp] (sav)  at (0, 6.0) {\textbf{Savings account}\\households put their own savings};
+\node[inp] (trn)  at (0, 4.0) {\textbf{Training}\\soil, conservation farming, agroforestry, water};
+\node[inp] (env)  at (0, 2.0) {\textbf{Environmental project}\\US\$3,000 grant, e.g.\ rainwater tanks};
+\node[inp] (loan) at (0, 0.0) {\textbf{Village loan fund}\\US\$7,000, repaid and lent again};
+% --- immediate changes
+\node[mid] (norm) at (4.0, 10.0) {\textbf{Village norms and oversight}\\what neighbours accept, committees keep watch};
+\node[mid] (know) at (4.0, 8.0) {\textbf{Knowledge of the park}\\what the forest and its wildlife provide};
+\node[mid] (buf)  at (4.0, 6.0) {\textbf{Savings buffer}\\own cash for small needs};
+\node[mid] (sub)  at (4.0, 4.0) {\textbf{Substitutes outside the park}\\tank water, wood and poles from own trees};
+\node[mid] (farm) at (4.0, 2.0) {\textbf{Farm productivity}\\practices adopted, higher yields};
+\node[mid] (cred) at (4.0, 0.0) {\textbf{Credit and investment}\\loans for farm inputs and businesses};
+% --- household-level change
+\node[hub] (pref) at (8.1, 9.0) {\textbf{Change in preferences}\\how households see the park and its use};
+\node[hub] (inc)  at (8.1, 3.0) {\textbf{Higher income and consumption; new occupations}\\level and stability; work outside subsistence farming};
+% --- channels
+\node[ch] (ent) at (12.6, 10.0) {\textbf{Entitlement} falls\\fewer households see the park's resources as theirs to take};
+\node[ch] (val) at (12.6, 8.0) {\textbf{Valuation} rises\\the forest and its wildlife are worth more to households};
+\node[ch] (need) at (12.6, 6.0) {\textbf{Need (insurance)} falls\\income, savings, credit and substitutes cover water, fuel and food, also after a shock};
+\node[ch] (time) at (12.6, 4.0) {\textbf{Value of time} rises\\better-paid work outside the park makes forest trips cost more};
+\node[ch] (dem) at (12.6, 2.0) {\textbf{Demand and prices} rise\\more money in the village raises demand for forest products};
+\node[ch] (inpt) at (12.6, 0.0) {\textbf{Forest inputs} rise\\loans pay the fixed cost of businesses that use timber, bamboo or bushmeat};
+% --- outcome
+\node[outc] (ext) at (16.7, 5.0) {\textbf{Extraction from the park}\\snares, bamboo, water, fuelwood};
+% --- links: components to immediate changes
+\draw[lk] (gov.east) -- (norm.west);
+\draw[lk] (edu.east) -- (norm.west);
+\draw[lk] (edu.east) -- (know.west);
+\draw[lk] (sav.east) -- (buf.west);
+\draw[lk] (trn.east) -- (sub.west);
+\draw[lk] (trn.east) -- (farm.west);
+\draw[lk] (env.east) -- (sub.west);
+\draw[lk] (env.east) -- (farm.west);
+\draw[lk] (loan.east) -- (cred.west);
+\draw[lk] (cred.north) -- (farm.south);
+% --- links: to household-level change
+\draw[lk] (norm.east) -- (pref.west);
+\draw[lk] (know.east) -- (pref.west);
+\draw[lk] (buf.east) -- (inc.west);
+\draw[lk] (farm.east) -- (inc.west);
+\draw[lk] (cred.east) -- (inc.west);
+\draw[lk] (inc.north) -- (pref.south);
+% --- links: to channels
+\draw[lk] (pref.east) -- (ent.west);
+\draw[lk] (pref.east) -- (val.west);
+\draw[lk] (sub.east) -- (need.west);
+\draw[lk] (inc.east) -- (need.west);
+\draw[lk] (inc.east) -- (time.west);
+\draw[up] (inc.east) -- (dem.west);
+\draw[up] (cred.east) -- (inpt.west);
+% --- links: to extraction
+\draw[lk] (ent.east) -- (ext.west);
+\draw[lk] (val.east) -- (ext.west);
+\draw[lk] (need.east) -- (ext.west);
+\draw[lk] (time.east) -- (ext.west);
+\draw[up] (dem.east) -- (ext.west);
+\draw[up] (inpt.east) -- (ext.west);
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\begin{tabular}{l*{7}{c}}
+\toprule
+ & \multicolumn{2}{c}{Mental health} & Mortality & \multicolumn{4}{c}{Arrests per 100{,}000} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-8}
+ & Poor MH & Freq.\ mental & Deaths of & Agg. & Assault, & Violence & NIBRS \\
+ & days & distress & despair & assault & all sev. & (partial) & total \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) \\
+\midrule
+TWFE (county $+$ year FE) & 0.104$\mkern-2mu^{**}$ & 148.0$\mkern-2mu^{**}$ & $-$0.217 & 6.55$\mkern-2mu^{**}$ & 30.79$\mkern-2mu^{**}$ & 7.01$\mkern-2mu^{*}$ & 31.00$\mkern-2mu^{**}$ \\
+ & (0.043) & (71.0) & (0.292) & (2.66) & (13.61) & (3.52) & (15.15) \\ \addlinespace
+Callaway--Sant'Anna, covariate-adjusted & 0.037 & 50.7 & 0.057 & 2.57 & 20.52$\mkern-2mu^{*}$ & 7.23$\mkern-2mu^{**}$ & 26.38$\mkern-2mu^{**}$ \\
+ & (0.026) & (61.7) & (0.227) & (2.54) & (10.47) & (3.64) & (12.01) \\ \addlinespace
+\midrule
+Observations (TWFE) & 35,918 & 21,554 & 11,850 & 23,357 & 23,357 & 23,357 & 23,357 \\
+Switching counties (TWFE) & 283 & 146 & 231 & 205 & 205 & 205 & 205 \\
+Cohorts used (CS) & 3 & 2 & 3 & 3 & 3 & 3 & 3 \\
+\bottomrule
+\end{tabular}

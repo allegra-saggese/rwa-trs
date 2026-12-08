@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{Park-Adjacent and Interior Sectors across Census Waves, Excluding the Ring of Neighbouring Sectors}
+\label{tab:census_park_gap-no-ring}
+\begin{tabular}{lcccc}
+\toprule
+ & Non-farm workers & Services workers & Tourism workers & Log adults \\
+ & (1) & (2) & (3) & (4) \\
+\midrule
+Park-adjacent $\times$ 2012 & $-0.42$ & $-0.36$ & $-0.04$ & $0.07$ \\
+ & $(0.85)$ & $(0.68)$ & $(0.07)$ & $(0.05)$ \\
+ & $[0.554]$ & $[0.539]$ & $[0.461]$ & $[0.101]$ \\
+Park-adjacent $\times$ 2022 & $-1.39$ & $-0.67$ & $-0.10^{**}$ & $0.06$ \\
+ & $(1.06)$ & $(0.75)$ & $(0.06)$ & $(0.08)$ \\
+ & $[0.110]$ & $[0.273]$ & $[0.032]$ & $[0.433]$ \\
+\midrule
+2002 mean, park-adjacent & 4.16 & 2.61 & 0.04 & 9.18 \\
+2002 mean, interior & 4.92 & 3.63 & 0.06 & 9.18 \\
+Sectors (park-adjacent) & 299 (62) & 299 (62) & 299 (62) & 299 (62) \\
+Observations & 897 & 897 & 897 & 897 \\
+Districts (clusters) & 27 & 27 & 27 & 27 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}\footnotesize
+\textit{Notes:} Sector-by-wave panel from the 2002, 2012 and 2022 Population and Housing Census public-use samples, on 2022 sector boundaries, excluding Kigali City and the sectors that touch a park-adjacent sector without bordering a park. Outcomes are workers per 100 residents aged 16 and over, by industry of main work: non-farm (all industries except agriculture, forestry and fishing), services (ISIC Rev.~4 sections G--U; Rev.~3 divisions 50--99 in 2002) and tourism (accommodation and food, and arts, entertainment and recreation; Rev.~3 divisions 55 and 92 in 2002). Column (4) is the log of the number of residents aged 16 and over (Census-weighted), so its coefficients give the difference in adult population growth since 2002, in log points. Park-adjacent sectors border a national park. Each column is one regression with sector and wave fixed effects; the coefficients give the change in the park-adjacent minus interior gap relative to 2002. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets; stars from the bootstrap p-values: *** 1\%, ** 5\%, * 10\%.
+\end{minipage}
+\end{table}
