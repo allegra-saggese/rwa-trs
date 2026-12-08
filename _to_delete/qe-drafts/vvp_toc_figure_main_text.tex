@@ -1,0 +1,116 @@
+% ---------------------------------------------------------------------
+%  Theory of change, main-text version of the slide figure (frame v-toc).
+%  Needs \usetikzlibrary{arrows.meta,calc} in the preamble of main.tex.
+%  The tikzpicture is the slide code, unchanged. Colors, text macros and
+%  the slide font sizes are set locally, so nothing else in the paper moves.
+%  The figure is turned to fill one landscape page.
+% ---------------------------------------------------------------------
+\begin{figure}[p]
+\centering
+\begin{adjustbox}{angle=90}
+\begin{minipage}{0.97\textheight}
+\centering
+{% --- local to the picture: slide colors, text macros, slide font sizes
+\definecolor{cComp}{HTML}{FFF4E6}\definecolor{cOut}{HTML}{E6EEE9}\definecolor{cInc}{HTML}{EEF3FA}%
+\definecolor{cLine}{HTML}{444444}\definecolor{cGreen}{HTML}{1B5E3A}%
+\definecolor{BrandAccent}{HTML}{DCC0E2}\definecolor{BrandSuccess}{HTML}{6C356E}%
+\definecolor{BrandAlertLight}{HTML}{FFC8B8}\definecolor{statusred}{HTML}{B3261E}%
+\def\normalsize{\fontsize{10}{12}\selectfont}\def\small{\fontsize{9}{11}\selectfont}%
+\def\large{\fontsize{12}{14}\selectfont}\def\Large{\fontsize{14.4}{18}\selectfont}%
+\newcommand{\ndl}[2]{{\Large\bfseries #1}\\[3pt]{\large #2}}%
+\newcommand{\mdl}[3]{{\Large\bfseries #1}\\[3pt]{\large #2}\\[3pt]{\large\bfseries $\implies$ #3}}%
+\newcommand{\nds}[2]{{\normalsize\bfseries #1}\\[1pt]{\small #2}}%
+\newcommand{\mds}[3]{{\normalsize\bfseries #1}\\[1pt]{\small #2 {\bfseries $\implies$ #3}}}%
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.74\textwidth}
+\begin{tikzpicture}[
+  font=\normalsize,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}},
+  box/.style={draw=cLine, rounded corners=2pt, align=center, inner sep=4pt, text width=4.6cm, minimum height=2.0cm},
+  comp/.style={box, fill=cComp},
+  mid/.style={box, fill=white},
+  mot/.style={box, fill=white, text width=8.4cm, minimum height=2.2cm},
+  outc/.style={box, fill=cOut, draw=cGreen, line width=0.8pt},
+  sbox/.style={draw=cLine!55, rounded corners=2pt, align=center, inner sep=3pt, text width=4.2cm, minimum height=1.3cm, text=black!65, fill=white},
+  scomp/.style={sbox, fill=cComp!55},
+  smot/.style={sbox, text width=7.6cm},
+  tested/.style={draw=BrandSuccess, line width=2.2pt, fill=BrandAccent!45},
+  feedback/.style={draw=statusred, line width=2.2pt, fill=BrandAlertLight!40},
+  openq/.style={dashed},
+  ar/.style={-{Stealth[length=6pt]}, cLine, line width=0.7pt},
+  sar/.style={-{Stealth[length=5pt]}, cLine!55, line width=0.5pt},
+  num/.style={circle, solid, draw=cLine, fill=white, inner sep=1.2pt, font=\Large\bfseries, text=black, minimum size=25pt}
+]
+\def\xa{0}\def\xb{7.2}\def\xc{14.4}\def\xd{23.5}\def\xe{33.7}
+\def\sa{0}\def\sb{-1.9}
+\def\ra{-5.0}\def\rb{-8.1}\def\rc{-11.2}\def\rd{-14.3}
+% outcome
+\node[outc] (ext) at (\xe,-8.1) {\ndl{$\uparrow\downarrow$ Extraction from the park}{Snares, bamboo, water, fuelwood}};
+% ---- preference channels: governance and education (smaller, lighter)
+\node[scomp] (gov)  at (\xa,\sa) {\nds{Governance}{Facilitators, committees, weekly meetings}};
+\node[scomp] (edu)  at (\xa,\sb) {\nds{Education}{The park and its wildlife}};
+\node[sbox]  (norm) at (\xb,\sa) {\nds{Village norms and oversight}{What neighbors accept; committees keep watch}};
+\node[sbox]  (know) at (\xb,\sb) {\nds{Knowledge of the park}{What the forest and its wildlife provide}};
+\node[sbox, fill=cInc!60, minimum height=3.2cm] (pref) at (\xc,-0.95) {\nds{Change in preferences}{How households see the park and its use}};
+\node[smot] (ent) at (\xd,\sa) {\mds{$\downarrow$ Entitlement}{Fewer households see the park's resources as theirs to take}{Lowers extraction}};
+\node[smot] (val) at (\xd,\sb) {\mds{$\uparrow$ Valuation}{The forest and its wildlife are worth more to households}{Lowers extraction}};
+\draw[sar] (gov.east) -- (norm.west);
+\draw[sar] (edu.east) -- (norm.west);
+\draw[sar] (edu.east) -- (know.west);
+\draw[sar] (norm.east) -- (pref.west |- norm.east);
+\draw[sar] (know.east) -- (pref.west |- know.east);
+\draw[sar] (pref.east |- ent.west) -- (ent.west);
+\draw[sar] (pref.east |- val.west) -- (val.west);
+% ---- core components: training, environmental project, savings account, loan fund
+\node[comp] (trn)  at (\xa,\ra) {\ndl{Training}{Soil, conservation farming, agroforestry, water}};
+\node[comp] (proj) at (\xa,\rb) {\ndl{Environmental project}{\$3,000 grant, e.g.\ rainwater tanks}};
+\node[comp] (sav)  at (\xa,\rc) {\ndl{Savings account}{Households pool their own savings}};
+\node[comp] (loan) at (\xa,\rd) {\ndl{Village loan fund}{\$7,000, repaid and relent}};
+\node[mid] (subs) at (\xb,\ra) {\ndl{Substitutes outside the park}{Tank water; wood and poles from own trees}};
+\node[mid] (prod) at (\xb,\rb) {\ndl{Farm productivity}{Practices adopted; higher yields}};
+\node[mid] (buff) at (\xb,\rc) {\ndl{Savings buffer}{Own cash for small needs}};
+\node[mid] (cred) at (\xb,\rd) {\ndl{Credit and investment}{Loans for farm inputs and businesses}};
+\node[box, fill=cInc, minimum height=5.6cm] (inc) at (\xc,-9.65) {\ndl{Increase in income, consumption and occupational change}{Level and stability; work outside subsistence farming}};
+\draw[ar] (trn.east) -- (subs.west);
+\draw[ar] (trn.east) -- (prod.west);
+\draw[ar] (proj.east) -- (subs.west);
+\draw[ar] (proj.east) -- (prod.west);
+\draw[ar] (sav.east) -- (buff.west);
+\draw[ar] (loan.east) -- (cred.west);
+\draw[ar] (prod.east) -- (inc.west |- prod.east);
+\draw[ar] (buff.east) -- (inc.west |- buff.east);
+\draw[ar] ($(cred.east)+(0,0.3)$) -- ($(inc.south west)+(0,0.6)$);
+\draw[ar] ($(cred.north east)+(-0.5,0)$) to[out=50,in=-50] ($(prod.south east)+(-0.5,0)$);
+\draw[sar] ($(inc.north)+(0.9,0)$) -- ($(pref.south)+(0.9,0)$);
+% ---- channels to extraction
+\node[mot, tested]   (need) at (\xd,\ra)    {\mdl{$\downarrow$ Need (insurance)}{Income, savings, credit and substitutes cover water, fuel and food, also after a shock}{Lowers extraction}};
+\node[mot]           (vot)  at (\xd,\rb)   {\mdl{$\uparrow$ Value of time}{Better-paid work outside the park makes each forest trip cost more}{Lowers extraction}};
+\node[mot, feedback] (dem)  at (\xd,\rc)  {\mdl{$\uparrow$ Demand and prices}{More money in the village raises demand for forest products and their price, so extraction pays more}{Raises extraction}};
+\node[mot, feedback, openq] (inp) at (\xd,\rd) {\mdl{$\uparrow$ Forest inputs}{Loans pay the fixed cost of businesses that use timber or bamboo, such as building or baskets}{Raises extraction}};
+\draw[ar, dashed] (subs.east) -- (need.west);
+\draw[ar] ($(inc.north east)+(0,-0.35)$) -- (need.south west);
+\draw[ar] (inc.east |- vot.west) -- (vot.west);
+\draw[ar] (inc.east |- dem.west) -- (dem.west);
+\draw[ar] ($(cred.east)+(0,-0.3)$) -- ($(inp.west)+(0,-0.3)$);
+% ---- the six channels, numbered where they reach the outcome
+\draw[sar] (ent.east)  -- node[num, pos=0.35] {1} (ext.west);
+\draw[sar] (val.east)  -- node[num, pos=0.35] {2} (ext.west);
+\draw[ar]  (need.east) -- node[num, pos=0.45] {3} (ext.west);
+\draw[ar]  (vot.east)  -- node[num, pos=0.45] {4} (ext.west);
+\draw[ar]  (dem.east)  -- node[num, pos=0.45] {5} (ext.west);
+\draw[ar]  (inp.east)  -- node[num, pos=0.45] {6} (ext.west);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Theory of change, from the components of the program to extraction from the park}
+\label{fig:ch2-toc}
+\vspace{0.4em}
+\begin{minipage}{\linewidth}\footnotesize
+Notes. Each row follows one component of the program, on the left, to extraction from the park, on the right. The numbers 1 to 6 mark the six channels where they reach the outcome.
+\tikz[baseline=-0.6ex]\node[draw=BrandSuccess, line width=1.2pt, fill=BrandAccent!45, minimum width=0.4cm, minimum height=0.22cm, rounded corners=1pt] {};\ marks the channel we test.
+\tikz[baseline=-0.6ex]\node[draw=statusred, line width=1.2pt, fill=BrandAlertLight!40, minimum width=0.4cm, minimum height=0.22cm, rounded corners=1pt] {};\ marks feedback that raises extraction, and
+\tikz[baseline=-0.6ex]\node[draw=statusred, dashed, line width=1.2pt, fill=BrandAlertLight!40, minimum width=0.4cm, minimum height=0.22cm, rounded corners=1pt] {};\ marks a channel whose sign is ambiguous in the literature.
+The smaller grey boxes at the top are the preference channels, which run through governance and education.
+\end{minipage}
+}% --- end of local definitions
+\end{minipage}
+\end{adjustbox}
+\end{figure}

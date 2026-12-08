@@ -2,7 +2,7 @@
 sector_figures.py -- every figure on the 381 sectors outside Kigali City, one script, one folder (output/figures/sector/, AER style,
 one figure per file) and one document (docs/latex/sector_figures.pdf, written with --tex).
 
-Sections (python results-scripts/sector_figures.py [--only gate questions descriptive] [--tex])
+Sections (python results-scripts/sector_figures.py [--only gate questions descriptive maps] [--tex])
   gate         ranked_{farm,services}_{dot,bar}_{2002,2012,2022}  sectors ordered by distance to the nearest park gate; four classes (gate-touching,
                                                other park-adjacent, ring, interior) with class-mean lines
                scatter_land_density_{2002,2012,2022}  land area against population density
@@ -12,6 +12,11 @@ Sections (python results-scripts/sector_figures.py [--only gate questions descri
   descriptive  histograms, scatters and group plots for park-adjacent / ring / interior sectors: hist_*, scatter_*, services_breakdown_*,
                occupation_mix_*, land_*_by_category, land_transitions_2000_2020, ec_*, osm_accommodation_by_park, visits_vs_services_by_park,
                district_status_*, district_ag_*, district_rent_exposure_*
+  maps         map_distance_bands  sectors by distance band to the nearest park, the bands of the distance regression, for the 2002 and 2012
+                                   assignment (three parks) and the 2022 one (four parks)
+               map_land_change     change 2000 to 2020 in the cropland share and the built-up share of land, fixed class breaks;
+                                   map_cropland_change and map_builtup_change are the two panels as separate figures
+               (in colour, with the number of sectors per class in the legend; the other sections are greyscale)
 Run micro-analysis/census_park_regressions.py first (the questions section reads census_park_questions.csv) and
 data-build/sector_work_type.py (the descriptive section reads sector_work_type.csv).
 
@@ -819,8 +824,118 @@ def section_descriptive():
     d_distributions(d); d_services_breakdown(d); d_occupation_mix(d); d_scatters(d); d_land_forest(d); d_tourism(d); d_district(d)
 
 
+# ============================================================ maps: distance bands of the regression, and land-cover change
+# Two maps in colour, each with fixed class breaks named in the legend (with the number of sectors in each class), so the
+# scale reads without a colour bar. Parks are hatched, lakes are blue, Kigali City (not in the sample) is left white.
+PARK_FACE, PARK_EDGE, LAKE = "#dfe9df", "#2E6B3E", "#cfe3f0"
+
+
+def m_layers():
+    """Sector polygons (all 416, key sid), national parks and lakes, in UTM 36S."""
+    import geopandas as gpd
+    g, parks = q_boundaries()
+    lakes = gpd.read_file(GEO / "water" / "rwanda_lakes_osm.geojson").to_crs(32736)
+    for layer in (g, parks, lakes):                                              # 100 m tolerance: invisible at page size, keeps the PDFs small
+        layer["geometry"] = layer.geometry.simplify(100)
+    return g, parks, lakes
+
+
+def m_class_panel(ax, g, parks, lakes, col, classes, title, ncol=3):
+    """One map panel. classes: [(key, legend label, colour)] in legend order; g[col] holds the key of each sector (missing = not
+    in the sample, drawn white). The legend sits under the panel and gives the number of sectors in each class."""
+    lakes.plot(ax=ax, color=LAKE, linewidth=0, zorder=0)
+    g[g[col].isna()].plot(ax=ax, color="white", edgecolor=LIGHT, linewidth=0.3, zorder=1)
+    handles = []
+    for key, label, colour in classes:
+        sub = g[g[col] == key]
+        if len(sub):
+            sub.plot(ax=ax, color=colour, edgecolor="white", linewidth=0.15, zorder=2)
+        handles.append(plt.Rectangle((0, 0), 1, 1, facecolor=colour, edgecolor="white", label=f"{label} ({len(sub)})"))
+    parks.plot(ax=ax, facecolor=PARK_FACE, edgecolor=PARK_EDGE, linewidth=0.6, hatch="////", zorder=3)
+    handles.append(plt.Rectangle((0, 0), 1, 1, facecolor=PARK_FACE, edgecolor=PARK_EDGE, hatch="////", label="National park"))
+    handles.append(plt.Rectangle((0, 0), 1, 1, facecolor="white", edgecolor=MID, label="Kigali City, not in the sample"))
+    xmin, ymin, xmax, ymax = g.total_bounds
+    ax.set_xlim(xmin, xmax); ax.set_ylim(ymin, ymax); ax.set_axis_off()
+    ax.set_title(title, fontsize=10, loc="left")
+    ax.legend(handles=handles, frameon=False, loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=ncol, fontsize=8,
+              handlelength=1.2, columnspacing=1.0)
+
+
+def m_distance_bands():
+    """Sectors by distance band to the nearest national park: the bands of the distance regression (C.DIST_BANDS, lower bound
+    included, upper excluded; 30 km and over is the omitted band). Distance is from the sector centroid to the park boundary
+    (sector_park_catchment.csv). Left: the assignment used for the 2002 and 2012 waves (three parks). Right: the 2022 wave,
+    where Gishwati-Mukura is a fourth park."""
+    g, parks, lakes = m_layers()
+    c = pd.read_csv(C.CATCHMENT)[["sid", "km_park_pre", "km_park"]]
+    ramp = ["#7f2704", "#b63c02", "#e25508", "#f9802d", "#fdab67", "#fdd4ab"]          # dark = near the park
+    classes = [(i, f"{lo} to {hi} km", ramp[i]) for i, (lo, hi) in enumerate(C.DIST_BANDS)]
+    far = len(C.DIST_BANDS)
+    classes.append((far, f"{C.DIST_BANDS[-1][1]} km and over", "#e6e6e6"))
+
+    def band(km):
+        b = pd.Series(float(far), index=km.index)
+        for i, (lo, hi) in enumerate(C.DIST_BANDS):
+            b[(km >= lo) & (km < hi)] = i
+        return b
+
+    c["band_pre"], c["band_post"] = band(c.km_park_pre), band(c.km_park)
+    g = g.merge(c, on="sid", how="left")
+    gm = parks[parks.areaname.astype(str).str.contains("Gishwati|Mukura", case=False)]      # not a park before 2015: left off the left panel
+    assert len(gm), "Gishwati-Mukura not found in the park layer"
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 6.2))
+    m_class_panel(axes[0], g, parks.drop(gm.index), lakes, "band_pre", classes, "2002 and 2012, three parks")
+    m_class_panel(axes[1], g, parks, lakes, "band_post", classes, "2022, four parks")
+    fig.tight_layout()
+    counts = {k: (int((c.band_pre == i).sum()), int((c.band_post == i).sum())) for i, k, _ in classes}
+    _log("distance bands, sectors (2002 and 2012 | 2022): " + ", ".join(f"{k} {a} | {b}" for k, (a, b) in counts.items()))
+    save(fig, "map_distance_bands",
+         "Sectors by distance from the sector centroid to the nearest national park, in the bands of the distance regression. "
+         "Left, the assignment of the 2002 and 2012 waves (Volcanoes, Nyungwe, Akagera). Right, the 2022 wave, with Gishwati-Mukura as a fourth park. "
+         "The number of sectors in each band is in the legend. 381 sectors outside Kigali City.")
+
+
+def m_land_change():
+    """Change 2000 to 2020 in the cropland share and in the built-up share of each sector's land, in percentage points
+    (C.land_panel, GLAD GLCLU: crop_pp and built_pp). Fixed, round class breaks."""
+    g, parks, lakes = m_layers()
+    lp = C.land_panel()
+    w = lp[lp.year.isin([2000, 2020])].pivot(index="sid", columns="year", values=["crop_pp", "built_pp"])
+    ch = pd.DataFrame({"crop": w["crop_pp"][2020] - w["crop_pp"][2000], "built": w["built_pp"][2020] - w["built_pp"][2000]})
+    specs = {"crop": ("Cropland share of land, change 2000 to 2020 (percentage points)", [-np.inf, -10, -5, 0, 5, 10, np.inf],
+                      ["Fell by more than 10 points", "Fell by 5 to 10", "Fell by 0 to 5", "Rose by 0 to 5", "Rose by 5 to 10", "Rose by more than 10 points"],
+                      ["#8c510a", "#d8b365", "#f6e8c3", "#c7eae5", "#5ab4ac", "#01665e"]),
+             "built": ("Built-up share of land, change 2000 to 2020 (percentage points)", [-np.inf, 2, 5, 10, 15, np.inf],
+                       ["Rose by less than 2 points", "Rose by 2 to 5", "Rose by 5 to 10", "Rose by 10 to 15", "Rose by more than 15 points"],
+                       ["#f2f0f7", "#cbc9e2", "#9e9ac8", "#756bb1", "#54278f"])}
+    assert ch.built.min() >= 0, "built-up share fell in a sector: the legend labels say 'rose'"
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 6.2))
+    single = {"crop": ("map_cropland_change", "cropland"), "built": ("map_builtup_change", "built-up land")}
+    for ax, (v, (title, edges, labels, colours)) in zip(axes, specs.items()):
+        ch[v + "_k"] = pd.cut(ch[v], edges, labels=False, right=False).astype(float)
+        gg = g.merge(ch[[v + "_k"]], left_on="sid", right_index=True, how="left")
+        classes = [(i, lab, col) for i, (lab, col) in enumerate(zip(labels, colours))]
+        m_class_panel(ax, gg, parks, lakes, v + "_k", classes, title, ncol=2)
+        f1, a1 = plt.subplots(figsize=(6.0, 6.2))                                # the same panel on its own, for a single-column figure
+        m_class_panel(a1, gg, parks, lakes, v + "_k", classes, title, ncol=2)
+        f1.tight_layout()
+        save(f1, single[v][0], f"Change between 2000 and 2020 in the share of each sector's land under {single[v][1]}, in percentage points (GLAD GLCLU). "
+                               "Class breaks are fixed and the number of sectors in each class is in the legend. 381 sectors outside Kigali City.")
+        _log(f"land change {v}: mean {ch[v].mean():+.1f} pp, median {ch[v].median():+.1f}, classes {ch[v + '_k'].value_counts().sort_index().astype(int).tolist()}")
+    fig.tight_layout()
+    save(fig, "map_land_change",
+         "Change between 2000 and 2020 in the share of each sector's land under cropland (left) and built-up land (right), in percentage points (GLAD GLCLU). "
+         "Class breaks are fixed and the number of sectors in each class is in the legend. 381 sectors outside Kigali City.")
+
+
+def section_maps():
+    m_distance_bands()
+    m_land_change()
+
+
 def write_tex(only):
-    sections = [("gate", "Ranked by distance to a park gate"), ("questions", "Figures for the regressions"), ("descriptive", "Descriptive figures")]
+    sections = [("gate", "Ranked by distance to a park gate"), ("questions", "Figures for the regressions"), ("descriptive", "Descriptive figures"),
+                ("maps", "Maps for the write-up")]
     esc = lambda s: s.replace("%", "\\%").replace("&", "\\&").replace("_", " ").replace("#", "\\#")
     body = []
     for key, title in sections:
@@ -835,7 +950,7 @@ def write_tex(only):
 
 
 SECTION_FIGS = {}
-SECTIONS = {"gate": section_gate, "questions": section_questions, "descriptive": section_descriptive}
+SECTIONS = {"gate": section_gate, "questions": section_questions, "descriptive": section_descriptive, "maps": section_maps}
 
 
 def main(argv=None) -> int:
