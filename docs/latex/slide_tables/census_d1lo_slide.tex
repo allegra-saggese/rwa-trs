@@ -1,0 +1,42 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{booktabs,threeparttable,amsmath,amssymb}
+\renewcommand{\arraystretch}{0.9}
+\begin{document}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+\multicolumn{5}{c}{$Y_s=\alpha_{p(s)}+\sum_{b}\delta_b\,\mathbf{1}[\text{km}_s\in b]+\lambda_1\ln\text{area}_s+\lambda_2\ln\text{adults}_s+\varepsilon_s$} \\
+\midrule
+ & \multicolumn{3}{c}{Census farm count} & \shortstack{Incl.\\subsistence} \\
+\cmidrule(lr){2-4}
+ & 2002 & 2012 & 2022 & 2022 \\
+ & (1) & (2) & (3) & (4) \\
+\midrule
+0--5 km & 0.498*** & 0.406** & 0.016 & 0.194 \\
+ & (0.128) & (0.154) & (0.179) & (0.182) \\
+ & [0.000] & [0.022] & [0.935] & [0.319] \\
+5--10 km & 0.359** & 0.258* & -0.012 & 0.033 \\
+ & (0.143) & (0.121) & (0.175) & (0.148) \\
+ & [0.031] & [0.057] & [0.946] & [0.832] \\
+10--15 km & -0.025 & 0.133 & 0.007 & -0.077 \\
+ & (0.177) & (0.122) & (0.138) & (0.124) \\
+ & [0.895] & [0.288] & [0.962] & [0.545] \\
+$\ln$ area & -0.680 & -0.820 & -0.761 & -0.870 \\
+ & (0.184) & (0.164) & (0.127) & (0.149) \\
+$\ln$ adults 16+ & 1.401 & 1.344 & 1.121 & 1.596 \\
+ & (0.174) & (0.180) & (0.140) & (0.153) \\
+\midrule
+15--30 km bands (three) & Yes & Yes & Yes & Yes \\
+Mean $N^{serv}_s/N^{farm}_s$ & 0.083 & 0.201 & 0.545 & 0.367 \\
+Sectors within 0--5 km & 38 & 38 & 46 & 46 \\
+Sectors (observations) & 381 & 381 & 381 & 381 \\
+Districts (clusters) & 27 & 27 & 27 & 27 \\
+Catchment FE & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Unit: sector; all 381 sectors outside Kigali City; catchment and distance as in Table D1 (parks open at the Census). Outcome: log of Census-weighted services workers (ISIC G--U) over farm workers (ISIC A), both aged 16+, the model's $\ln((1-\lambda)/\lambda)$. A coefficient of $b$ means the ratio of services to farm workers is $100(e^{b}-1)$ percent higher than beyond 30 km. The 2022 Census counts farming as work only if mainly for the market (column 3); column 4 adds the estimated subsistence farmers of 2022 (adults 20--64) to the farm count. Bands 15--20, 20--25 and 25--30 km are in the regression and not shown: none differs from zero at the 5\% level.
+\end{tablenotes}
+\end{threeparttable}
+\end{document}

@@ -51,6 +51,53 @@ Catchment FE & Yes & Yes & Yes & Yes & Yes & Yes \\
 \end{table}
 \clearpage
 \begin{table}[p]\centering\footnotesize
+\caption{Log Odds of Services to Farm Workers and Distance to the Park, Sector Level (D1-LO)}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+\multicolumn{5}{c}{$\ln(N^{serv}_s/N^{farm}_s)=\alpha_{p(s)}+\sum_{b}\delta_b\,\mathbf{1}[\text{km}_s\in b]+\lambda_1\ln\text{area}_s+\lambda_2\ln\text{adults}_s+\varepsilon_s$} \\
+\midrule
+ & \multicolumn{3}{c}{Census farm count} & \shortstack{Incl.\\subsistence} \\
+\cmidrule(lr){2-4}
+ & 2002 & 2012 & 2022 & 2022 \\
+ & (1) & (2) & (3) & (4) \\
+\midrule
+0--5 km & 0.498*** & 0.406** & 0.016 & 0.194 \\
+ & (0.128) & (0.154) & (0.179) & (0.182) \\
+ & [0.000] & [0.022] & [0.935] & [0.319] \\
+5--10 km & 0.359** & 0.258* & -0.012 & 0.033 \\
+ & (0.143) & (0.121) & (0.175) & (0.148) \\
+ & [0.031] & [0.057] & [0.946] & [0.832] \\
+10--15 km & -0.025 & 0.133 & 0.007 & -0.077 \\
+ & (0.177) & (0.122) & (0.138) & (0.124) \\
+ & [0.895] & [0.288] & [0.962] & [0.545] \\
+15--20 km & 0.222 & 0.338* & 0.124 & 0.044 \\
+ & (0.173) & (0.158) & (0.176) & (0.169) \\
+ & [0.256] & [0.070] & [0.508] & [0.806] \\
+20--25 km & 0.142 & 0.236 & 0.031 & -0.003 \\
+ & (0.206) & (0.195) & (0.174) & (0.163) \\
+ & [0.549] & [0.260] & [0.866] & [0.984] \\
+25--30 km & 0.148 & -0.016 & 0.040 & -0.049 \\
+ & (0.154) & (0.094) & (0.128) & (0.096) \\
+ & [0.368] & [0.869] & [0.765] & [0.631] \\
+$\ln$ area & -0.680 & -0.820 & -0.761 & -0.870 \\
+ & (0.184) & (0.164) & (0.127) & (0.149) \\
+$\ln$ adults 16+ & 1.401 & 1.344 & 1.121 & 1.596 \\
+ & (0.174) & (0.180) & (0.140) & (0.153) \\
+\midrule
+Mean $N^{serv}_s/N^{farm}_s$ & 0.083 & 0.201 & 0.545 & 0.367 \\
+Sectors (observations) & 381 & 381 & 381 & 381 \\
+Districts (clusters) & 27 & 27 & 27 & 27 \\
+Catchment FE & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Notes:} Census 2002, 2012, 2022; each wave a separate cross-section. Standard errors clustered by district in parentheses; wild cluster restricted bootstrap p-values (Webb weights, 9,999 draws) in brackets, shown for the focal terms only; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. Unit: sector; all 381 sectors outside Kigali City; catchment and distance as in Table D1 (parks open at the Census). Outcome: log of Census-weighted services workers (ISIC G--U) over farm workers (ISIC A), both aged 16+, the model's $\ln((1-\lambda)/\lambda)$. A coefficient of $b$ means the ratio of services to farm workers is $100(e^{b}-1)$ percent higher than beyond 30 km. The 2022 Census counts farming as work only if mainly for the market (column 3); column 4 adds the estimated subsistence farmers of 2022 (adults 20--64) to the farm count. 
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\clearpage
+\begin{table}[p]\centering\footnotesize
 \caption{Services--Farm Housing Gap by Distance to the Park, Person Level (D2)}
 \begin{threeparttable}
 \begin{tabular}{lccc}

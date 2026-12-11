@@ -29,6 +29,11 @@ D. Distance to the nearest national park open at the time of the Census, within 
    D1 sector level, quantity:
        ln N^serv_s = a_p(s) + sum_b d_b B_bs + l1 ln area_s + l2 ln adults_s + e_s
        100 N^serv_s / (N^serv_s + N^farm_s) = (same right-hand side)
+   D1-LO sector level, log odds of services to farm workers (the model's outcome, ln((1-lambda)/lambda)):
+       ln(N^serv_s / N^farm_s) = (same right-hand side)
+     2002, 2012 and 2022 with farm workers as the Census counts them (2022: market farmers only), and 2022 again with
+     the estimated subsistence farmers added (farm_sub from distance_panel: n_AG_pt - n_AG, adults 20-64, while the
+     Census farm count is adults 16+). In 2002 and 2012 farm_sub equals farm, so that column is 2022 only.
    D2 person level, wage proxy:
        H_i = a_p(s) + b S_i + sum_b d_b B_bs + sum_b th_b S_i B_bs + X_i'g + e_i
      th_b = services-minus-farm housing gap in band b, relative to the gap beyond 30 km. Lewis: th_b = 0 in bands
@@ -65,9 +70,10 @@ Sections (python micro-analysis/lewis/lewis_census_cross.py --list)
   reg     D1, D2, S, D1-M, D2-M, R -> output/tables/regressions/lewis_census_cross.csv
           (sector migrant counts: data/harmonized/extracts/census_lewis_sector_mig.parquet, written by build)
   tex     docs/latex/lewis_census_cross_tables.tex (AER layout; compile with pdflatex)
-  slides  docs/latex/slide_tables/census_d1_slide, census_d1m_2012_slide, census_d1m_2022_slide (.tex and .pdf):
-          D1 and D1-M for slides, from the saved results; bands beyond 15 km estimated but not printed
-          census_d1_full: Table D1 as in the tex section, cropped to one page for the annex
+  slides  docs/latex/slide_tables/census_d1_slide, census_d1lo_slide, census_d1m_2012_slide, census_d1m_2022_slide
+          (.tex and .pdf): D1, D1-LO and D1-M for slides, from the saved results; bands beyond 15 km estimated but
+          not printed
+          census_d1_full, census_d1lo_full: Tables D1 and D1-LO as in the tex section, cropped to one page for the annex
 """
 import argparse
 import sys
@@ -234,11 +240,15 @@ def catchment_frame() -> pd.DataFrame:
     """Sector x wave: catchment, km to its park, distance bands, log area, log adults, sector services workers."""
     d = C.distance_panel()
     # cat/km are wave-specific: three pre-2015 parks in 2002 and 2012, four parks in 2022. No sectors dropped.
-    d = d[["sid", "wave", "district_id", "cat", "km", "log_area", "log_adults", "services", "farm"]]
+    d = d[["sid", "wave", "district_id", "cat", "km", "log_area", "log_adults", "services", "farm", "farm_sub"]]
     for lo, hi in BANDS:
         d[f"B{lo}_{hi}"] = ((d.km >= lo) & (d.km < hi)).astype(float)
     d["ln_serv"] = np.log(d.services)
     d["serv_share"] = 100 * d.services / (d.services + d.farm)
+    # Log odds of services to farm workers. lo_sub adds the estimated subsistence farmers of 2022 (equal to lo_farm in
+    # 2002 and 2012, so estimated for 2022 only).
+    d["lo_farm"] = np.log(d.services / d.farm)
+    d["lo_sub"] = np.log(d.services / d.farm_sub)
     return d
 
 
@@ -262,6 +272,14 @@ def section_reg():
             record("D1", y, out, est, n, G, c.sid.nunique(), bterms + ["log_area", "log_adults"],
                    {f"n_{t}": cells[t] for t in bterms})
             log(f"D1 {y} {out}: " + ", ".join(f"{t} {est.loc[t, 'coef']:+.3f} [{est.loc[t, 'p_wcb']:.3f}]" for t in bterms))
+        # D1-LO: log odds of services to farm workers, same right-hand side
+        for out, farm in (("lo_farm", "farm"), ("lo_sub", "farm_sub")):
+            if out == "lo_sub" and y != 2022:
+                continue
+            est, n, G = fe_ols(c, out, bterms + ["log_area", "log_adults"], ["cat"], "district_id", test=bterms)
+            record("D1", y, out, est, n, G, c.sid.nunique(), bterms + ["log_area", "log_adults"],
+                   {**{f"n_{t}": cells[t] for t in bterms}, "mean_ratio": (c.services / c[farm]).mean()})
+            log(f"D1-LO {y} {out}: " + ", ".join(f"{t} {est.loc[t, 'coef']:+.3f} [{est.loc[t, 'p_wcb']:.3f}]" for t in bterms))
         # D2: person level, housing on services x band
         p = persons[persons.wave == y].merge(c[["sid", "cat"] + bterms], on="sid", how="inner", validate="m:1")
         p = p.dropna(subset=["H"])
@@ -379,6 +397,30 @@ COMMON = (r"Census 2002, 2012, 2022; each wave a separate cross-section. Standar
           r"the focal terms only; stars use the bootstrap p-values: *** $p<0.01$, ** $p<0.05$, * $p<0.1$. ")
 
 
+D1LO_COLS = [("D1", 2002, "lo_farm"), ("D1", 2012, "lo_farm"), ("D1", 2022, "lo_farm"), ("D1", 2022, "lo_sub")]
+D1LO_CAPTION = "Log Odds of Services to Farm Workers and Distance to the Park, Sector Level (D1-LO)"
+D1LO_EQ = (r"$\ln(N^{serv}_s/N^{farm}_s)=\alpha_{p(s)}+\sum_{b}\delta_b\,\mathbf{1}[\text{km}_s\in b]+\lambda_1\ln\text{area}_s"
+           r"+\lambda_2\ln\text{adults}_s+\varepsilon_s$")
+D1LO_HEAD = [r" & \multicolumn{3}{c}{Census farm count} & \shortstack{Incl.\\subsistence} \\", r"\cmidrule(lr){2-4}",
+             r" & 2002 & 2012 & 2022 & 2022 \\", r" & (1) & (2) & (3) & (4) \\"]
+D1LO_FOOT = [("Mean $N^{serv}_s/N^{farm}_s$", lambda r: f"{r.mean_ratio:.3f}")]
+D1LO_NOTE = (r"Unit: sector; all 381 sectors outside Kigali City; catchment and distance as in Table D1 (parks open at "
+             r"the Census). Outcome: log of Census-weighted services workers (ISIC G--U) over farm workers (ISIC A), "
+             r"both aged 16+, the model's $\ln((1-\lambda)/\lambda)$. A coefficient of $b$ means the ratio of services "
+             r"to farm workers is $100(e^{b}-1)$ percent higher than beyond 30 km. The 2022 Census counts farming as "
+             r"work only if mainly for the market (column 3); column 4 adds the estimated subsistence farmers of 2022 "
+             r"(adults 20--64) to the farm count. ")
+
+
+def _d1lo_body(res, bterms, blabs):
+    """Table D1-LO body: all six bands, controls, footer. Columns D1LO_COLS."""
+    body = _blk(res, D1LO_COLS, bterms, blabs, d=3)
+    body += _blk(res, D1LO_COLS, ["log_area", "log_adults"], [r"$\ln$ area", r"$\ln$ adults 16+"], d=3, pval=False)
+    return body + [r"\midrule"] + _ft(res, D1LO_COLS, D1LO_FOOT + [
+        ("Sectors (observations)", lambda r: f"{int(r.obs):,}"), ("Districts (clusters)", lambda r: f"{int(r.clusters)}"),
+        ("Catchment FE", lambda r: "Yes")])
+
+
 def section_tex():
     res = pd.read_csv(RESULTS)
     bterms = [f"B{lo}_{hi}" for lo, hi in BANDS]
@@ -406,6 +448,11 @@ def section_tex():
                  r"2012; these plus Gishwati-Mukura (opened 2015) in 2022, when 95 sectors move to its catchment. "
                  r"Distance from the sector centroid to its park's boundary; 30 km and over omitted. $N^{serv}_s$: Census-weighted "
                  r"workers aged 16+ whose main work is in ISIC G--U. Sectors per band (2002/2012/2022): " + cellnote + ".")
+    out.append(r"\clearpage")
+
+    # D1-LO
+    out += aer_tex.threeparttable(D1LO_CAPTION, D1LO_EQ, 4, D1LO_HEAD, _d1lo_body(res, bterms, blabs),
+                                  COMMON + D1LO_NOTE)
     out.append(r"\clearpage")
 
     # D2
@@ -640,6 +687,9 @@ def section_slides():
     _slide_table(res, "census_d1_slide", [("D1", y, o) for o in ("ln_serv", "serv_share") for y in WAVES], 3, head,
                  [], "", bterms, blabs)
 
+    # D1-LO: log odds of services to farm workers. Same layout as D1.
+    _slide_table(res, "census_d1lo_slide", D1LO_COLS, 3, D1LO_HEAD, D1LO_FOOT, D1LO_NOTE, bterms, blabs)
+
     # D1-M: one table per wave. Notes keep the outcome and migrant definitions only.
     labs = [r"All", "Natives", "Lifetime", "Recent", r"\shortstack{Recent in-migrants\\(any activity)}",
             r"\shortstack{Native services\\share (pp)}"]
@@ -655,6 +705,8 @@ def section_slides():
     # D1 complete (all six bands, full notes), for the annex
     f = slide_tables.standalone("census_d1_full", slide_tables.full_table(
         TEX, "Services Work and Distance to the Park, Sector Level (D1)"))
+    log(f"-> {f.with_suffix('.pdf')}")
+    f = slide_tables.standalone("census_d1lo_full", slide_tables.full_table(TEX, D1LO_CAPTION))
     log(f"-> {f.with_suffix('.pdf')}")
 
 
