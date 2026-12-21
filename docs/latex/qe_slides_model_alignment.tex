@@ -1,0 +1,423 @@
+% =====================================================================
+%  Paste-in frames for slides/26-12-07-slides-AS-QE.tex
+%  Version of 21 Dec 2026, built on ch1-trs.tex as saved 9 Dec 2026 12:04.
+%  (The 9 Dec draft of this file is superseded. Nothing here has been
+%  written into the Overleaf deck.)
+%
+%  Purpose. In the chapter every empirical result answers a question the
+%  model asks, and the evidence sets what enters the base model and the
+%  order of the extensions. The slides below do the same. Each evidence
+%  frame opens with the model question it answers (as in m-data), reads
+%  the table in plain units, and closes with what it means for the model.
+%  A summary frame then hands the evidence to the model, and the
+%  calibration frames take the numbers back.
+%
+%  Frames marked NEW do not exist in the deck. Frames marked V2 are a
+%  revised version of one of your frames, with the label suffix -v2 so
+%  both can sit in the deck at once. If you keep a V2, delete your
+%  version and drop the suffix, so the annex back buttons still land.
+%  Your own frames are listed by label and moved, never rewritten.
+%
+%  PROPOSED ORDER OF THE CHAPTER 1 MAIN DECK, with the part of
+%  ch1-trs.tex each slide follows.
+%
+%   Question, contribution, setting (ch1 1.1 to 1.3), unchanged
+%     Natural resources, export and growth
+%     Contribution to the literature ...
+%     Setting
+%     Tourism is a growing share of Rwanda's exports
+%     Service work is growing over time
+%     f-excess
+%     Land remains scarce even as deforestation slows
+%   Data (ch1 1.4), unchanged
+%     data, data2
+%   Preliminary evidence (ch1 1.5). Each frame answers one question of m-data.
+%     m-data            moved here, it opens the evidence as in ch1 1.5
+%     e-1b-v2           V2   question 1, wage gaps, table W3          (eq ch1-w3)
+%     e-2a-v2           V2   question 2, distance to the park, D1     (eq ch1-d1)
+%     e-mig             NEW  question 2, who fills the jobs, D1-M and gravity
+%                            (the migration paragraph of ch1 1.5)
+%     e-3-v2            V2   question 3, tourism work and other sectors, FG2 (eq ch1-fg2)
+%     e-sum             NEW  from the evidence to the base model
+%                            (the closing paragraph of ch1 1.5)
+%   Model (ch1 1.6), in the order of the chapter
+%     Why distance bands fail to give a total effect   moved, ch1 1.6 opens with this point
+%     Modeling framework                               counterfactuals paragraph
+%     Example sectors: park-adjacent and an interior sector   Figure ch1-two-sectors
+%     m-setup                                          Setup
+%     m-inside                                         Step 1
+%     m-across                                         Step 2
+%     m-shock           NEW  the shock, mu_1, phi_1, kappa_1 and Table ch1-shock
+%     m-mechanism                                      reading of Table ch1-shock
+%     m-statics         NEW  comparative statics
+%     m-extensions      NEW  what the base holds fixed, extensions in the
+%                            order the evidence sets (last paragraphs of 1.6)
+%   Calibration and identification (ch1 1.7)
+%     a-design          moved from the annex, Table ch1-design
+%     e-1a-v2           V2   farm production function, table W1, moved here as in ch1 1.7
+%     m-moments         NEW  the 2x2 model against the moments so far
+%     m-implied-v2      NEW  what the matched model says about the evidence,
+%                            now with the log odds of table D1-LO
+%   Timeline (ch1 1.8)
+%     Logistics
+%   Annex
+%     r-d1lo            NEW  table D1-LO, log odds of services to farm workers
+%                            (copy rwa-trs/docs/latex/slide_tables/census_d1lo_full.pdf
+%                            into slides/assets first)
+%
+%  m-data keeps its three questions. The evidence frames now carry the
+%  same question in grey at the top, so the thread is visible.
+%  Annex frames a-base and a-response duplicate m-extensions and m-shock
+%  once those are in the main deck. Keep or delete as you prefer.
+%
+%  NUMBERS IN ch1-trs.tex (9 Dec) TO CHECK, for you to edit in Overleaf
+%   1.5, FG2 paragraph. "2.7 more workers in other services and 4.9 fewer
+%       in farming" per s.d. These use rounded coefficients (7 and 13).
+%       With 7.31 and -13.31 times 0.38 they are 2.8 and 5.1.
+%   1.5, W3 paragraph. "0.48 more for the same person" is column (3),
+%       household effects (0.484). The person effect is column (6), 0.475,
+%       61 percent. The text then cites column (6) as "about 60%".
+%   Deck, e-2a (your frame). "Relative to 35 km away" should be 30 km or
+%       more. The 2022 COVID footnote is not needed with D1-LO.
+%
+%  Sources of every number below.
+%   W1, W3   rwa-trs/docs/latex/slide_tables/lewis_w1_slide.tex, lewis_w3_slide.tex
+%   D1       rwa-trs/docs/latex/slide_tables/census_d1_slide.tex
+%   D1-LO    rwa-trs/docs/latex/slide_tables/census_d1lo_slide.tex (commit ccc952a)
+%   D1-M     rwa-trs/docs/latex/slide_tables/census_d1m_2012_slide.tex
+%   FG2      rwa-trs/docs/latex/slide_tables/fg2_2012_slide.tex
+%   gravity, land values, gradient  rwa-trs/docs/latex/model_tests_tables.tex
+%   lambda_n, pi_1  ch1-trs.tex, Calibration (Census 2002)
+%   model    QE-prospectus/model/TRS-model-migration-costs_2026-11-25.tex
+%  Log-point conversions are 100(exp(b)-1).
+% =====================================================================
+
+
+% =====================================================================
+%  PRELIMINARY EVIDENCE (ch1 1.5)
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% V2 of e-1b. Question 1, wage gaps by sector, table W3 (ch1 eq ch1-w3)
+% ---------------------------------------------------------------------
+\begin{frame}[label=e-1b-v2]{The same person earns more off the farm}
+  \when{Question 1. Does work off the farm pay more than work on it, so that labor has a reason to leave farming?}
+  \vspace{-0.6em}
+  \centering
+  \includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{lewis_w3_slide.pdf}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.80\textwidth}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{0.05em}
+        \item Household survey (EICV5), 2016/17, one cross-section. 20,074 wage jobs of people aged 16 to 64 outside Kigali City, 1,080 village clusters. Log daily wage against farm wage jobs, so $b$ log points is $100(e^{b}-1)$ percent.
+        \item Industry and construction pay 0.65 (92\%) more across people and 0.48 (61\%) more for the same person. Services pay 0.42 (52\%) more across people and 0.11 (12\%) more for the same person, from the 6,173 jobs of people working in two sectors in one year (column 6).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.18\textwidth}
+      \raggedleft
+      \hyperlink{r-w3}{\beamergotobutton{full table}}\\[0.2em]
+      \hyperlink{r-w4}{\beamergotobutton{annual earnings}}\\[0.2em]
+      \hyperlink{r-w5}{\beamergotobutton{type of job}}
+    \end{column}
+  \end{columns}
+  \vspace{-0.4em}
+  \par\noindent\colorbox{callout}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\scriptsize For the model. Labor leaves farming when another sector pays more. Most of the services premium \\ comes from who takes the job, and the base pays one wage in a location, so this gap motivates the labor wedge.}}
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% V2 of e-2a. Question 2, services work and distance to the park, table D1 (ch1 eq ch1-d1)
+% Title changed. The table measures a gap in levels in each wave, not growth.
+% ---------------------------------------------------------------------
+\begin{frame}[label=e-2a-v2]{Services work is higher within 10 km of a park in 2002 and 2012, not in 2022}
+  \when{Question 2. Does distance matter for the pattern, so that the model needs locations and a cost of moving between them?}
+  \vspace{-0.6em}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{census_d1_slide.pdf}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \tiny
+      \begin{itemize}\setlength{\itemsep}{0.15em}
+        \item Census 10\% sample, three separate cross-sections. 381 sectors outside Kigali City, 38 within 5 km of a park (46 in 2022), 27 district clusters. Each band is compared with sectors 30 km or more from the same park, at the same area and adult population.
+        \item Columns (1) to (3) are in logs. 0.31 log points in 2002 means 36\% more services workers within 5 km, and 0.24 in 2012 means 27\% more. Between 5 and 10 km the gap is 0.17 (19\%) in 2012. Nothing beyond 10 km.
+        \item Columns (4) to (6) are percentage points of the services share of farm and services workers, 4.1 in 2002 and 5.2 in 2012.
+        \item In 2022 no band differs from the far sectors. Gishwati--Mukura changes which sectors count as near, and the Census counts farming only when it is mainly for the market.
+      \end{itemize}
+      \smallskip
+      \hyperlink{r-d1}{\beamergotobutton{all bands}}\hfill
+      \hyperlink{r-d1lo}{\beamergotobutton{in the model's units}}
+    \end{column}
+  \end{columns}
+  \vspace{-0.3em}
+  \par\noindent\colorbox{callout}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\scriptsize For the model. Services work gathers near the park, so the model has a park location $n=1$ and an interior $n=2$. \\ A near-minus-far gap is relative, and the level of each response needs the model.}}
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% NEW. Question 2, who fills the jobs, table D1-M (2012) and the gravity
+% coefficient (the migration paragraph of ch1 1.5)
+% ---------------------------------------------------------------------
+\begin{frame}[label=e-mig]{Near-park services jobs are filled mostly by people already there}
+  \when{Question 2, continued. Do workers move to the park for these jobs, and how costly is moving?}
+  \vspace{-0.6em}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.64\textheight,keepaspectratio]{census_d1m_2012_slide.pdf}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \tiny
+      \begin{itemize}\setlength{\itemsep}{0.2em}
+        \item Census 2012, same 381 sectors and bands as D1. Outcomes are workers per 100 adults, so a coefficient is a number of workers and not a percent.
+        \item Within 5 km there are 2.4 more services workers per 100 adults (a third of the mean of 7.3). 1.5 were born in the district, 0.6 were born elsewhere and arrived more than five years ago, and 0.4 arrived in the last five years, which is not different from zero.
+        \item Recent in-migrants of any activity are no more numerous near parks (0.09, $p = 0.95$).
+        \item Between districts, migration falls by 0.28 to 0.31 log points per 10 km (Poisson gravity, 870 district pairs, 2012 and 2022). Moves within a district are not recorded.
+      \end{itemize}
+      \smallskip
+      \hyperlink{r-d1m22}{\beamergotobutton{Census 2022}}
+    \end{column}
+  \end{columns}
+  \vspace{-0.3em}
+  \par\noindent\colorbox{callout}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\scriptsize For the model. Moving is costly and falls with distance at rate $\theta\delta$. The population response $\phi_1$ is small, \\ so near the park most of the adjustment is locals changing sector, with strength $\sigma$.}}
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% V2 of e-3. Question 3, other sectors and tourism-industry work, table FG2 (ch1 eq ch1-fg2)
+% ---------------------------------------------------------------------
+\begin{frame}[label=e-3-v2]{More tourism-industry work goes with more other services and less farming}
+  \when{Question 3. Does tourism work go with the move out of farming, and how large is it?}
+  \vspace{-0.6em}
+  \centering
+  \includegraphics[width=\linewidth,height=0.33\textheight,keepaspectratio]{fg2_2012_slide.pdf}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.80\textwidth}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{0.05em}
+        \item Census 2012, one cross-section of 381 sectors outside Kigali City, compared within district (27 district effects and clusters). Both sides are workers per 100 adults. Tourism industries are accommodation and food, and arts and recreation (mean 0.45, s.d.\ 0.38).
+        \item One more tourism-industry worker goes with 7.3 more in other services, 2.2 of them in trade, and 13.3 fewer in farming. One s.d.\ more tourism work goes with 2.8 more in other services (40\% of their mean) and 5.1 fewer in farming (8\% of its mean). Towns have more of every non-farm job, so this is a correlation.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.18\textwidth}
+      \raggedleft
+      \hyperlink{r-fg2}{\beamergotobutton{full table}}\\[0.2em]
+      \hyperlink{r-fg2-22}{\beamergotobutton{Census 2022}}\\[0.2em]
+      \hyperlink{r-grad}{\beamergotobutton{gradient over time}}
+    \end{column}
+  \end{columns}
+  \vspace{-0.4em}
+  \par\noindent\colorbox{callout}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\scriptsize For the model. Tourism reaches many more workers through other services than through the tourism industries. \\ The base sells services to tourists only, so this motivates services sold to residents.}}
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% NEW. From the evidence to the base model (the closing paragraph of ch1 1.5,
+% and the first paragraph of ch1 1.6)
+% ---------------------------------------------------------------------
+\begin{frame}[label=e-sum]{From the evidence to the base model}
+  \footnotesize
+  \begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+    \toprule
+    Evidence & What it sets in the base model \\
+    \midrule
+    The same person earns more off the farm, and a day on the family farm adds 0.33 to 0.48 of the farm wage (W3, W1)
+      & Two sectors, and labor leaves farming when services pay more \\[0.4em]
+    Services work is higher within 10 km of a park in 2002 and 2012 (D1)
+      & Two locations, with the shock $d\ln Z_1$ at the park only \\[0.4em]
+    Near-park jobs go to people already there, and migration falls with distance (D1-M, gravity)
+      & Fr\'echet location choice with cost $e^{\delta d_{on}}$, and a small $\phi_1$ \\[0.4em]
+    More tourism work goes with more other services and less farming (FG2)
+      & Tourism raises services revenue productivity, $Z_1 = p_s A_{s,1}$ \\[0.4em]
+    Crop output rises as the farm share falls, and cropland is scarce (f-excess, land)
+      & Land is fixed in each location and split between farming and services \\
+    \bottomrule
+  \end{tabular}
+  \take{None of these regressions identifies the effect of tourism. They tell the model where to look. \\ Whether tourism is a large enough share of services work is the question the model answers.}
+\end{frame}
+
+
+% =====================================================================
+%  MODEL (ch1 1.6). Your frames in the order of the header, with these
+%  NEW frames after m-across.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% NEW. The shock (ch1 1.6, the paragraph after Step 2 and Table ch1-shock)
+% ---------------------------------------------------------------------
+\begin{frame}[label=m-shock]{Step 3, the shock, a rise in services revenue productivity near the park}
+  \small
+  Let $d\ln Z_1 > 0$. With $\lambda_1$ the farm share near the park before the shock and $\pi_1 = H_1/\bar H$,
+  \[
+    \underbrace{\mu_1 \equiv \frac{1}{H_1}\sum_o H^0_o\, m_{o1}(1 - m_{o1})}_{\text{workers close to indifferent}}
+    \qquad
+    \underbrace{\phi_1 \equiv \frac{\theta \mu_1}{1 + \theta\mu_1 (1-\beta)/(1-\pi_1)}}_{\text{population elasticity near the park}}
+    \qquad
+    \kappa_1 \equiv \frac{\pi_1}{1-\pi_1}\,\phi_1 (1-\lambda_1)
+  \]
+  \vspace{-0.4em}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Log change per unit of $d\ln Z_1$ & Near the park & Interior \\
+        \midrule
+        Population     & $\phi_1(1-\lambda_1)$                      & $-\kappa_1$ \\
+        Farm share     & $-\sigma(1-\lambda_1)$                     & $0$ \\
+        Farmland       & $-\sigma(1-\lambda_1)$                     & $0$ \\
+        Farm labor     & $-(1-\lambda_1)(\sigma-\phi_1)$            & $-\kappa_1$ \\
+        Services labor & $\sigma\lambda_1+\phi_1(1-\lambda_1)$      & $-\kappa_1$ \\
+        Wage           & $(1-\lambda_1)[1-(1-\beta)\phi_1]$         & $(1-\beta)\kappa_1$ \\
+        Land rent      & $(1-\lambda_1)[1+\beta\phi_1]$             & $-\beta\kappa_1$ \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{0.3em}
+        \item $\mu_1$ is built from migration shares, which the Census records
+        \item Locals change sector with strength $\sigma$, and arrivals add workers with strength $\phi_1$. Since $\phi_1 < \sigma$, farm labor falls near the park
+        \item Land cannot move, so farmland falls by the full $\sigma(1-\lambda_1)$
+        \item The interior loses workers, its wage rises and its rent falls
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \src{Signs use $\phi_1 < 1/(1-\beta) < \sigma$. Proof in the model appendix.}
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% NEW. Comparative statics (ch1 1.6, Comparative statics)
+% ---------------------------------------------------------------------
+\begin{frame}[label=m-statics]{Comparative statics, what each response depends on}
+  \small
+  Land and labor leave farming at different rates, and the gap is the inflow of people.
+  \[
+    d\ln L_{a,1} - d\ln N_{a,1} = -\phi_1(1-\lambda_1)\,d\ln Z_1 = -d\ln H_1
+  \]
+  Land rent rises by more than the wage, by the same amount.
+  \[
+    d\ln r_1 - d\ln w_1 = \phi_1(1-\lambda_1)\,d\ln Z_1
+  \]
+  \begin{itemize}\setlength{\itemsep}{0.35em}
+    \item Quantities (farm share, farmland, services labor) scale with $\sigma$, about 5 here
+    \item Prices (wage, rent) scale with the services share $1-\lambda_1$, about 0.09 near the park in 2002
+    \item Moving costs act only through $\phi_1$. As they grow, $\phi_1 \to 0$ and the whole adjustment happens inside the location near the park
+  \end{itemize}
+  \take{The farm share $\lambda_1$, returns to scale $\sigma$ and the population elasticity $\phi_1$ \\ give every quantity response near the park. Wages and rents add $\beta$.}
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% NEW. Base model and extensions (ch1 1.6, last two paragraphs), in the
+% order the chapter gives them.
+% ---------------------------------------------------------------------
+\begin{frame}[label=m-extensions]{What the base model holds fixed, and the extensions the evidence motivates}
+  \footnotesize
+  \begin{tabular}{@{}p{0.24\textwidth}p{0.42\textwidth}p{0.28\textwidth}@{}}
+    \toprule
+    Held fixed in the base & Evidence so far & Extension, in order \\
+    \midrule
+    One wage in a location, workers paid the marginal product
+      & A day on the family farm adds 0.33 to 0.48 of the farm wage (W1). The same person earns 61\% more in industry and 12\% more in services (W3)
+      & 1. A labor wedge between farming and other work (derived) \\[0.4em]
+    Services are sold to tourists
+      & Tourism industries are under 1\% of workers, other services about 10\%. One tourism worker goes with 7 in other services (FG2). Population raises the services to farm ratio (D1-LO)
+      & 2. Services sold to residents, as in \citet{faber2019} \\[0.4em]
+    Two sectors
+      & Manufacturing is 1.6 workers per 100 adults and rises by 0.5 per tourism worker (FG2)
+      & 3. Traded non-farm goods (low priority) \\[0.4em]
+    Land is farmland or services land
+      & Tree-cover loss is highest within 1 km of a park. Land values are flat near parks
+      & 4. A third use of land, with food demand that responds to income \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-0.6em}
+  \take{Each restriction lets one mechanism be stated and tested alone. \\ Each extension keeps the base as a special case.}
+\end{frame}
+
+
+% =====================================================================
+%  CALIBRATION AND IDENTIFICATION (ch1 1.7). a-design first, then these.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% V2 of e-1a. Farm production function, table W1, moved to calibration (ch1 1.7, eq ch1-w1)
+% ---------------------------------------------------------------------
+\begin{frame}[label=e-1a-v2]{Calibrating the labor and land shares from the farm production function}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{lewis_w1_slide.pdf}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \scriptsize
+      \begin{itemize}\setlength{\itemsep}{0.3em}
+        \item Household survey (EICV5), 2016/17, one cross-section. 11,168 farm households outside Kigali City in 1,077 village clusters, and 1,172 households with no work off their own farm in 679 clusters.
+        \item 2SLS. Family farm days are instrumented by the number of members aged 16 to 64.
+        \item Both sides are in logs, so the coefficient is an elasticity. 10\% more family farm days goes with 4.8\% more harvest value on own-farm households and 4.0\% across all farm households.
+        \item In the model this is $\beta$. With the land elasticity $\alpha$ of 0.35 to 0.40, $\rho = \alpha + \beta$ is 0.80 to 0.83 and $\sigma = 1/(1-\rho)$ is 4.9 to 5.7.
+        \item The median day on the family farm adds 0.33 to 0.48 of the farm wage, which motivates the labor wedge.
+      \end{itemize}
+      \medskip
+      \hyperlink{r-w1}{\beamergotobutton{full table, both rounds}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% NEW. The 2x2 model against the moments so far (ch1 1.7, the calibration targets)
+% ---------------------------------------------------------------------
+\begin{frame}[label=m-moments]{The 2x2 model against the moments so far}
+  \scriptsize
+  \begin{tabular}{@{}p{0.06\textwidth}p{0.19\textwidth}p{0.30\textwidth}p{0.16\textwidth}p{0.17\textwidth}@{}}
+    \toprule
+    Object & In the model & Moment in the data & Value & Source \\
+    \midrule
+    $\beta$ & labor share & elasticity of harvest to family farm days & 0.40 to 0.48 & W1, EICV5 2016/17 \\
+    $\alpha$ & land share & elasticity of harvest to land & 0.35 to 0.40 & W1 \\
+    $\sigma$ & $1/(1-\alpha-\beta)$ & implied & 4.9 to 5.7 & W1 \\
+    $\lambda_1,\lambda_2$ & farm share of workers, land and revenue & farm share of workers within 10 km of a park, and beyond & 0.91, 0.93 & Census 2002 \\
+    $\pi_1$ & population share near the park & adults within 10 km of a park & 0.19 & Census 2002 \\
+    $\theta\delta$ & fall in migration per km & distance coefficient, Poisson gravity between districts & 0.031 (2012), 0.028 (2022) & Census, 870 pairs \\
+    $\phi_1$ & population elasticity & adult population near parks, and who holds near-park services jobs & near 0 & D1, D1-M \\
+    $\mu_1$ & workers close to indifferent & migration shares into near-park sectors & to compute & Census \\
+    $\theta$ & location elasticity & flows against wage changes & from the literature & open \\
+    $d\ln Z_1$ & the shock & log odds of services to farm workers near the park, over $\sigma$. External candidate, the 2017 permit price ($\ln 2$) & 0.07 to 0.10 & D1-LO, Census 2002 and 2012 \\
+    \bottomrule
+  \end{tabular}
+  \src{$\phi_1$ near 0 because adults are not more numerous near parks (0.04 to 0.06 log points, not significant) and recent arrivals hold 0.4 of the 2.4 extra services jobs per 100 adults within 5 km in 2012, not different from zero. With $\theta = 3$, $\theta\delta = 0.031$ gives a moving cost of 11\% of the wage per 10 km.}
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% V2 of m-implied (9 Dec draft). What the matched model says about the
+% evidence, now with the log odds of table D1-LO.
+% ---------------------------------------------------------------------
+\begin{frame}[label=m-implied-v2]{What the matched 2x2 says about the evidence}
+  \small
+  \begin{itemize}\setlength{\itemsep}{0.4em}
+    \item In the model the log odds of services to farm workers is $\sigma\ln(Z/A_a)$. It moves by $\sigma\,d\ln Z_1$ and does not depend on population
+    \item The farm share gap in 2002 (0.91 near, 0.93 beyond) gives services revenue productivity near the park \textbf{5 to 6\% higher}. The log odds gap within 5 km, 0.50 in 2002 and 0.41 in 2012, gives \textbf{7 to 10\%}. Two different moments, the same order of magnitude
+    \item At that size the model predicts wages and rents near the park higher by $(1-\lambda_1)\,d\ln Z_1$, under 1\%. Flat village land prices are what the base model predicts
+    \item In 2022 the log odds gap is 0.19 (21\%, $p = 0.32$) once subsistence farmers are counted, half of 2012. Part of the fade in log services work is the narrower farm count, and part is a smaller gap
+    \item Log adults raises the log odds (1.1 to 1.6), which the base model does not produce. This points to services sold to residents
+  \end{itemize}
+  \src{$\phi_1 = 0$ and $\sigma$ from 4.9 to 5.7. $\lambda_1$ uses 10 km and D1-LO uses 5 km bands, so the two inversions use different definitions of near. \hyperlink{r-d1lo}{\beamergotobutton{table D1-LO}}}
+\end{frame}
+
+
+% =====================================================================
+%  ANNEX. Place with the other r-* frames. Copy census_d1lo_full.pdf from
+%  rwa-trs/docs/latex/slide_tables/ into slides/assets first.
+% =====================================================================
+\begin{frame}[label=r-d1lo]{Annex, regressions: log odds of services to farm workers and distance}
+  \vback{e-2a}
+  \centering
+  \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{census_d1lo_full.pdf}
+\end{frame}

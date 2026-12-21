@@ -1,0 +1,101 @@
+% Internal memo, 9 December 2026. The 2x2 model against the moments so far,
+% how to read the Chapter 1 evidence through it, and a first pass at the extensions.
+% Companion to qe_slides_model_alignment.tex (paste-in frames for the QE deck).
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage[labelsep=period]{caption}
+\usepackage[round]{natbib}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\title{The 2x2 model against the moments so far\\[0.2em]\large Interpretation of the Chapter 1 evidence, and the extensions}
+\author{Internal note for Allegra Saggese and Matteo Fossi}
+\date{9 December 2026}
+\begin{document}\sloppy
+\maketitle
+
+\section{Sources}
+The model is the version of 25 November 2026 with migration costs (\texttt{QE-prospectus/model/TRS-model-migration-costs\_2026-11-25.tex}), as written in Section 1.6 of \texttt{ch1-trs.tex}. The regressions are the slide tables W1, W3, D1 and FG2 in \texttt{rwa-trs/docs/latex/slide\_tables/} and the model tests in \texttt{rwa-trs/docs/latex/model\_tests\_tables.tex} (gradient, land use, dose, land values, gravity). Every regression is a cross-section of households, wage jobs or sectors. None is causal, and the model is not yet calibrated. What follows is the base model held against the numbers we have, to see which parameters they pin down and what the base model predicts for the outcomes we have not matched.
+
+\section{Order of the model on the slides}
+Section 1.6 of the chapter presents the model in this sequence. It opens with why a near-minus-far comparison misses the total effect, gives the counterfactuals, shows the two neighboring sectors, states the setup, solves within a location (Step 1), solves across locations (Step 2), introduces the shock with $\mu_1$, $\phi_1$ and $\kappa_1$ and the response table, reads that table, derives the comparative statics, and closes with what the base holds fixed and the extensions. Calibration (Section 1.7) follows with the parameter table, the farm production function and the targets. The deck currently places the regressions after the model and keeps the response table and extensions in the annex. The proposed order, frame by frame, is at the top of \texttt{qe\_slides\_model\_alignment.tex}. In short, the evidence block moves ahead of the model, the slide on why distance bands fail opens the model, the shock and comparative statics come into the main deck, and the production function moves to calibration.
+
+\section{The model and the moments}
+Table~\ref{tab:moments} lists each object of the base model, the moment we have for it, and its value.
+
+\begin{table}[h]
+\centering\small
+\caption{Objects of the base model and the moments matched so far}
+\label{tab:moments}
+\begin{tabular}{@{}p{0.08\textwidth}p{0.22\textwidth}p{0.34\textwidth}p{0.13\textwidth}p{0.13\textwidth}@{}}
+\toprule
+Object & In the model & Moment in the data & Value & Source \\
+\midrule
+$\beta$ & labor share & elasticity of harvest value to family farm days, 2SLS & 0.40 to 0.48 & W1, EICV5 \\
+$\alpha$ & land share & elasticity of harvest value to land & 0.35 to 0.40 & W1 \\
+$\sigma$ & $1/(1-\alpha-\beta)$ & implied, by column of W1 & 4.9 to 5.7 & W1 \\
+$\lambda_1$, $\lambda_2$ & farm share of workers, land, revenue & farm share of workers within 10 km of a park and beyond & 0.91, 0.93 & Census 2002 \\
+$\pi_1$ & population share near the park & adults within 10 km of a park & 0.19 & Census 2002 \\
+$\theta\delta$ & fall in migration per km & Poisson gravity, 870 district pairs & 0.031, 0.028 & Census 2012, 2022 \\
+$\phi_1$ & population elasticity & adults near parks, origin of near-park services workers & near 0 & D1, D1m \\
+$\mu_1$ & workers close to indifferent & migration shares into near-park sectors & not computed & Census \\
+$\theta$ & location elasticity & flows against wage changes & literature & open \\
+$d\ln Z_1$ & the shock & permit price, visits and revenue by park & candidate $\ln 2$ & to measure \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The production function gives $\beta$ and $\alpha$ from the same regression. Own-farm households give $\rho = 0.825$ and $\sigma = 5.7$, all farm households give $\rho = 0.796$ and $\sigma = 4.9$. The chapter's ``about 5 to 6'' should read 4.9 to 5.7. The gravity coefficient is the product $\theta\delta$, and splitting it needs $\theta$. With $\theta$ of 1.5, 3 or 5, the moving cost over 10 km is 23\%, 11\% or 6\% of the wage, and over 40 km it is 129\%, 51\% or 28\%.
+
+The population elasticity $\phi_1$ has no point estimate, but two results put it near zero. Adults are not more numerous near parks (0.04 to 0.06 log points, not significant), and of the 2.4 extra services workers per 100 adults within 5 km in 2012, only 0.4 arrived in the last five years, which is not different from zero. In the model this is the case of high moving costs, where the adjustment happens inside the location near the park. The base model covers it without change.
+
+The response table gives the base model's prediction per unit of $d\ln Z_1$. With $\lambda_1 = 0.91$, $\sigma$ between 4.9 and 5.7, $\beta$ between 0.40 and 0.48 and $\phi_1 = 0$, the farm share and farm labor fall by 0.45 to 0.51, services labor rises by 4.5 to 5.2, and the wage and land rent rise by 0.09. Raising $\phi_1$ to one moves farm labor to $-0.36$ to $-0.42$, the wage to 0.04 and rent to 0.13, and barely moves the rest. Quantities scale with $\sigma$ and prices with $1-\lambda_1$, so in a farm economy the base model predicts that tourism shows up in who works where long before it shows up in wages or land prices.
+
+\section{Inverting the model on two moments}
+The model can be read backwards to ask what size of $d\ln Z_1$ the evidence implies. With $\phi_1 = 0$, two different moments give the same order of magnitude.
+
+The farm share gives the first. Equation (\ref{eq:odds}) follows from the within-location solution,
+\begin{equation}
+\ln\frac{1-\lambda_n}{\lambda_n} = \sigma \ln\frac{Z_n}{A_{a,n}},
+\label{eq:odds}
+\end{equation}
+so the difference in log odds between near (0.91) and far (0.93) sectors in 2002, which is 0.27, equals $\sigma$ times the difference in $\ln(Z/A_a)$. Services revenue productivity relative to farming is then 4.8 to 5.6\% higher near the park.
+
+Table D1 gives the second. In the base model log services labor rises by $\sigma\lambda_1$ per unit of $d\ln Z_1$. The 0.31 log-point gap within 5 km in 2002 implies $d\ln Z_1$ of 0.059 to 0.069, and the 0.24 gap in 2012 implies 0.046 to 0.054. The two inversions use different definitions of near (10 km for $\lambda_1$, 5 km for D1), so the agreement is loose. It says that a revenue productivity advantage of about 5\% is enough for the base model to produce the services gap we see near parks.
+
+At that size the model predicts that wages and land rents near the park are higher by about $(1-\lambda_1) \times 0.06 \approx 0.5\%$. The village land price regressions have standard errors of 0.1 to 0.2 log points. A 0.5\% gap cannot be seen at that precision, so the flat land values near parks are what the base model predicts and not evidence against it. The same holds for any wage gap measured at district level.
+
+\section{Interpreting the empirical results}
+The wage gaps in W3 compare wage jobs in a single survey round. Services pay 52\% more than farm wage work across people and 12\% more for the same person, and industry and construction pay 92\% and 61\%. Most of the services premium therefore reflects who takes services jobs. The farm production function says something different. A day of family labor on the household farm adds a third to a half of the farm wage. Put together, the large gap is between family farming and the labor market, and the gap between farm wage work and services is small once the worker is held fixed. For the model this places the wedge between subsistence and paid work, as in \citet{lewis1954}, more than between agriculture and services. The labor wedge extension already has this form, since $T = 1/\beta$ comes from family members paid the average product.
+
+Table D1 shows services work 27 to 36\% higher within 5 km of a park in 2002 and 2012, and no gap in 2022. Several things change in 2022 and they need to be read apart. Gishwati--Mukura became a park, so 46 sectors count as near rather than 38. The Census counted farming as work only when it was mainly for the market, which affects the share columns but not the log count of services workers. And services grew everywhere. The last point matters for the model. If a national expansion of services raises $Z$ in every location in the same proportion, equation (\ref{eq:odds}) says the gap in log odds is unchanged. The gap in log services workers is not, because it compresses as the services share rises everywhere. Starting from 2002 shares of 0.09 and 0.07 and moving the far share to 0.26 with log odds held fixed, the log services gap falls from 0.25 to 0.19 with no change in relative productivity. Part of the fade is mechanical. The outcome that matches the model is $\ln(N_s/N_a)$, the log of services over farm workers, and D1 should be run on it before reading the 2022 result as a change in tourism's pull.
+
+The gradient and dose tables point the same way. The services gap at Akagera narrowed between 2002 and 2022 while visits to Akagera quadrupled, and the gradients at Nyungwe and Volcanoes did not move. In the base model a growing shock should widen the gap in log odds. Before that reading, the shock has to be measured where tourists spend. Visits to a park are a national-park count, and lodging and spending sit in a few sectors at the gates. This is a data gap and not a change to the model.
+
+Table FG2 says that within a district one more tourism-industry worker per 100 adults goes with 7.3 more workers in other services and 13.3 fewer in farming. A sector with one standard deviation more tourism work has 2.8 more workers in other services, 40\% of their mean, and 5.1 fewer in farming, 8\% of its mean. Towns have more of every non-farm job, so the coefficient is an upper bound on a local multiplier. For the model the important fact is the ratio. Tourism industries are under 1\% of workers and other services about 10\%. In the base model $1-\lambda_n$ is the share of labor that responds directly to tourism, and every price response scales with it. Whether $1-\lambda_1$ is 0.09 (all services) or under 0.01 (tourism industries only) changes the predicted wage and rent responses by a factor of ten. The industry codes do not say who buys these services, so the split is by code and not by customer.
+
+The forest results are outside the base model. Tree-cover loss as a share of 2000 cover is 19.5\% within 1 km of a park and 11.5\% beyond 10 km, and most raw loss after 2013 is plantation harvest. The base model has two uses of land, so it says farmland falls near the park but not where that land goes.
+
+\section{Extensions, a first pass}
+The chapter orders the extensions as a labor wedge, services sold to residents, traded non-farm goods and a third use of land. The moments above suggest one reordering and one addition. Each extension below keeps the base model as a special case.
+
+Services sold to residents may come first, because it decides what $\lambda_n$ measures and therefore the scale of every price response. The construction follows \citet{faber2019}. Services split into tourism, sold at the price $p_s$ set by visitors, and local services, bought by residents with a share $\gamma$ of local income. Local services then have a price that clears in the location, and a rise in $Z_1$ reaches them through income. With the common technology the within-location problem should keep a closed form in which the local-services share is pinned down by $\gamma$ and the tourism share by $Z$. The object to derive is the local multiplier, local-services workers per tourism worker, which FG2 bounds from above at about 7. The near-park version of the same ratio from Table FG1 (2.2 other-services workers against 0.17 tourism workers within 5 km in 2012) is a second moment.
+
+The labor wedge is derived and checked. Farm workers paid the average product give $T = 1/\beta$, which is 2.1 to 2.5. Its testable implication needs no new data, since farming's share of land should lie below its share of labor. Cropland share from land cover against the Census farm share by sector is the test, and it can be run now. What remains open is which income a worker compares across locations once family members share the average product, and who receives farm rent.
+
+Selection across sectors is the addition. The drop in the services premium from 0.42 to 0.11 log points once the person is held fixed says that workers differ in what they earn in each sector. A Roy structure with Fr\'echet draws over sectors, of shape $\kappa$, gives sector shares in closed form with the same logit shape as the location choice, and the elasticity of reallocation becomes $\kappa$ instead of $\sigma$. It would also temper the base model's very large quantity response, since $\sigma$ near 5 means a 10\% rise in $Z_1$ raises services labor near the park by 0.45 to 0.52 log points. The ratio of the cross-person premium to the within-person premium is the moment that disciplines $\kappa$. This is new relative to the chapter and should be weighed against the wedge, since both act inside the location and on the same evidence.
+
+A third use of land with food demand that responds to income is needed for the forest outcome. One construction lets forest be the residual use of land with a cost of clearing, and gives households a subsistence food requirement (Stone--Geary). Land leaves farming near the park only once income clears that requirement, and the freed land can revert to forest or go to buildings. The park-edge gradient in natural forest loss, measured as a hazard on natural forest and not as raw Hansen loss, and the small elasticity of cropland to farm labor (0.1 to 0.4) are the moments. The land-use change regressions do not yet say which form fits.
+
+Many locations with road travel times are needed for the counterfactuals and for the log-odds moment over time. The model file already sketches travel times from the road network in place of straight-line distance. With $N$ locations the shock can raise $Z$ in every location, near-park and national, which is what the 2002 to 2022 comparison requires.
+
+Traded non-farm goods stay last. Manufacturing is 1.6 workers per 100 adults and its near-park gap comes from the Nyungwe catchment alone.
+
+\section{Corrections to the current deck and chapter}
+The D1 slide says the comparison is with sectors 35 km away. The omitted group is sectors 30 km or more from the same park. Its title calls the result growth, while the table measures a gap in levels in each wave. Its footnote attributes the 2022 result to recovery from COVID, which the analysis does not test, and the two measurable changes in 2022 are the fourth park and the Census definition of farm work. In the chapter, the industry premium ``for the same person'' of 0.48 is column (3), which holds the household fixed. The person fixed effect in column (6) gives 0.475, or 61\%. None of these has been changed in the Overleaf files.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{2}
+\bibitem[Faber and Gaubert(2019)]{faber2019} Faber, B. and C. Gaubert (2019). Tourism and economic development. Evidence from Mexico's coastline. \textit{American Economic Review} 109(6), 2245--2293.
+\bibitem[Lewis(1954)]{lewis1954} Lewis, W. A. (1954). Economic development with unlimited supplies of labour. \textit{The Manchester School} 22(2), 139--191.
+\end{thebibliography}
+\end{document}
