@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,microtype,booktabs,longtable,array,xcolor,amsmath,titlesec,ragged2e}
+\usepackage[hidelinks]{hyperref}
+\definecolor{plum}{RGB}{110,48,110}
+\titleformat{\section}{\large\bfseries\color{plum}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}
+\begin{document}
+{\LARGE\bfseries Feedback on the qualifying exam slides}\\[0.3em]
+{\color{black!60}Read against the department score sheet and Ajay's written comments of 9 December. Prepared 21 December 2026. Page numbers are the ones printed on the main slides (1 to 53).}
+
+\section{Overall}
+The chapter is ready to defend. It has a clear question, a solved base model, evidence at the sector level and money in hand for the fieldwork. The deck undersells that. Several titles say something the figure or table below them does not show, the result Ajay said would draw questions is handled in a footnote, and no slide states what the model delivers. All of this can be fixed before the exam without new analysis.
+
+If time is short, make the corrections in Section 3 first. Next add one slide with the model's headline and one on the 2022 result, for which the wording is in Section 4. Then shorten the running order as in Section 5.
+
+\section{Where the deck stands on the score sheet}
+The grades below are my reading of the slides, not a prediction of the vote.
+
+\small
+\begin{longtable}{L{0.17\textwidth}L{0.15\textwidth}L{0.28\textwidth}L{0.30\textwidth}}
+\toprule Criterion & As it stands & Why & What moves it up \\ \midrule\endhead
+Intellectual merit & Pass & The question on page 1 is sharp. Its importance is left implicit, since tourism employs about 1\% of workers (page 5). & Say why a sector this small matters. It is a policy bet, it is tied to poor rural places, and the model lets it move other work. \\
+Literature & Pass with Reservations to Pass & Page 2 lists papers but says little on how the chapter differs. Faber and Gaubert (2019) get one clause. & One sentence of difference per literature, and Faber and Gaubert on their own. Text in Section 4.2. \\
+Feasibility & Pass & Initial results, a solved model and the STEG grant are all there. The slide then lists limitations with no fallback, and the timeline stops before graduation. & State what can be done with public data alone. Add the paper's submission and the May 2029 graduation. \\
+Written proposal & Not graded here & This review covers the slides. I used the prospectus only to check that they agree. & Have the numbers in Section 3 agree in both. \\
+Oral presentation & Pass with Reservations & The score sheet names slides that ``contain errors or too much/too little information''. Both occur. & Sections 3 and 5. This is the cheapest criterion to raise. \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Corrections to make before the exam}
+\subsection{Statements the slide itself contradicts}
+\small
+\begin{longtable}{L{0.06\textwidth}L{0.40\textwidth}L{0.46\textwidth}}
+\toprule Page & Problem & Suggested change \\ \midrule\endhead
+4 & The title says tourism is a growing share of exports. The figure shows 20\% in 2017 and 17\% in 2025. What grew is its share of services exports, from 44\% to 55\%, and spending, from \$338 million in 2015 to \$604 million in 2025. & ``Tourism earns over half of Rwanda's services exports'' \\
+19 & The title says services work grew until 2022. The table compares near and far sectors within each year. Services work kept growing everywhere, as page 5 shows. & ``Services work is higher next to the parks in 2002 and 2012, not in 2022'' \\
+19 & The comparison group is described as 35 km away. The regression omits sectors 30 km or more from the park. & ``Relative to sectors 30 km or more away, sectors within 5 km have 36\% more services workers in 2002 and 27\% more in 2012'' \\
+12 & Step 1 is introduced as maximizing household utility. The expression is the value of output from land and labor. & ``The first stage maximizes the value of output'' \\
+10 & The box says moves occur until the wage equalizes across the sector. Wages equalize between sectors inside a location. Across locations a gap remains, because of tastes and moving costs. & ``Within a location the two sectors pay the same wage. Across locations a gap remains, because moving is costly'' \\
+10 & Moving costs are $\tau_{on}$ in the formula and $e^{\delta d_{on}}$ in the table and on page 13. & Use $e^{\delta d_{on}}$ throughout. \\
+7 & ``Another 11.5\% beyond 10 km'' reads as two parts of one total. They look like two loss rates. Your annex also says the Hansen rise after 2013 follows planted area, so it is plantation harvest and not natural forest loss. & ``Within 1 km of a park, 19.5\% of the tree cover of 2000 was lost, against 11.5\% beyond 10 km. Part of this is plantation harvest.'' Check the first number is a rate before using this. \\
+5 & The 74\% farm share in 2022 appears to include estimated subsistence farmers. With 11.0 services workers per 100 adults it implies about 46 farmers per 100, while the Census records 28 in the average sector. The note does not say so. & If so, add to the note, ``2022 includes estimated subsistence farmers, whom the 2022 Census does not count as working'' \\
+26 & Tourism is called the main source of foreign exchange. On page 4 gold is larger in 2022, 2023 and 2024. & ``one of the country's largest sources of foreign exchange'' \\
+32 & The baseline of the first cohort is dated March 2027. The prospectus has the pilot in March and the baseline in April. & ``April 2027'' \\
+38 & Cohort 4 is said to end in 2029. The prospectus starts it in March 2028 with a 24-month endline, which is spring 2030. Cohort 3 is the one that ends in spring 2029. & ``Cohort 3 ends in spring 2029, after the job market. Cohort 4 ends in spring 2030. The chapter uses the baseline and both midlines of cohort 3.'' \\
+38 & ``Fully-funded by partner'' sits beside an annex slide with \$30,000 to \$50,000 still to raise. & ``The Fund pays for the program and the main survey rounds. An estimated \$30,000 to \$50,000 for our additions is still to raise.'' \\
+53 & ``Results are finalized'' is followed by ``additional robustness checks will be run'', and ``results are explanatory'' probably means exploratory. & ``The main estimates are complete. Robustness checks continue.'' \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsection{Wording}
+\small
+\begin{longtable}{L{0.06\textwidth}L{0.40\textwidth}L{0.46\textwidth}}
+\toprule Page & Now & Change to \\ \midrule\endhead
+0 & Qualifying exam, Chapter 1 & Qualifying exam (the deck covers three chapters) \\
+1 & services are about 25\% of total exports & Add the year. The figure on page 4 implies about 25\% in 2024 and 31\% in 2025. \\
+2 & service sector development is lead by & is led by \\
+11 & how will demand for services effect & affect \\
+13 & Step 2, across locations: who lives where & Step 2, the share of workers in each location. Ajay asked for this change. \\
+17 & Subsistence work pays less than agriculture wages & A day on the family farm is worth less than the farm wage \\
+18 & +0.48 log points, +0.42, +0.11 & Give percentages, 61\% for industry and 12\% for services for the same person, 52\% for services on average \\
+41 & concentrated agriculture feeding operations & concentrated animal feeding operations \\
+41 & Does exposure (or presence) to & Does the presence of \\
+44 & can heave impacts & can have impacts \\
+Annex & Interior cells will be effected & affected (slide on the full response to tourism) \\
+\bottomrule
+\end{longtable}
+\normalsize
+The text also runs into the footer on pages 16, 30 and 36, the closing text on page 38 touches the table, and the map legend on page 3 is too small to read on Zoom.
+
+\section{What to strengthen in Chapter 1}
+\subsection{Say what the model delivers}
+The model takes six slides and none states its result. Ajay's suggestion was that the gains are not limited to people next to the park. That is true in the model whenever workers move, and it explains why a near-versus-far comparison is not the total effect. A slide after Step 2 could say the following.
+
+\begin{quote}
+Title, What the model shows. A rise in tourism raises the wage near the park and draws land and labor out of farming there. If workers move, the wage also rises in the interior. The gap between near and far then misses part of the gain.
+\end{quote}
+
+Prepare for one follow-up. Your evidence so far finds little movement. Recent arrivals hold 0.4 of the 2.4 extra services jobs per 100 adults within 5 km in 2012, not different from zero. If nobody moves, the interior is unaffected in the model and the near-versus-far gap becomes a fair measure. The honest position is that the Census records moves between districts only, so shorter moves are invisible. How many people move is the number the restricted data will pin down, and it decides how far a distance regression can be trusted. That argument also makes the data request central to the paper instead of a convenience. The arrows on page 11 from ``workers move in'' onward should be described as predictions, not findings.
+
+\subsection{State the contribution precisely}
+Page 2 needs the difference, not more citations. The score sheet separates Pass from High Pass on whether you explain ``in a precise way'' how the work adds. The sentences below draw on your prospectus.
+
+\begin{quote}
+Work on where structural change happens finds services growth in cities. I study a service that can only be sold in a rural place.
+
+Work on service-led growth studies services bought by local residents. Here the buyer is foreign, so demand does not depend on local income.
+
+Faber and Gaubert (2019) study tourism in Mexico, where about 80\% of tourism revenue is domestic and the gains run through manufacturing. Their model has no farm sector and no land. In mine farming is the sector that releases labor, and land use is an outcome.
+\end{quote}
+
+\subsection{Make the 2022 result a slide}
+Ajay wrote that the null in 2022 cuts against the premise and will draw questions. At present it is explained by a footnote about COVID. That explanation is weak on your own evidence, because page 4 shows visitor spending in 2022 back to \$400 million, against \$458 million in 2019. I would drop the footnote and present the result openly.
+
+Two facts help. Gishwati-Mukura opened in 2015, so 95 sectors have a different nearest park in 2022 and the comparison group changes. Your annex table on the change in the distance gradient sets that park aside, and the pattern still fades. The fading is at Akagera, where the 2002 slope of $-0.014$ per km is offset by a change of $+0.015$. At Volcanoes and Nyungwe there was no significant slope in 2002 and no change after it. So the new park is not the whole explanation.
+
+This raises a harder question than the one Ajay asked. Volcanoes is where the gorilla permits are sold, and it shows no gradient. Suggested answer, ``The distance pattern is descriptive and it is not evidence of a tourism effect by itself. It tells me that services near parks spread to the rest of the country as services grew everywhere, and that parks differ. That is why I need revenue and visits by park, and a model with a measured shock.''
+
+\subsection{Interpret the size of the tourism coefficient}
+Page 20 says one more tourism worker per 100 adults goes with 7 more in other services and 13 fewer in farming. The average sector has 0.45 tourism workers per 100 adults and the standard deviation is 0.38, so one more worker is a very large change. Say instead that one standard deviation more tourism work goes with 2.7 more other services workers and 4.9 fewer farmers per 100 adults. That wording is already in the prospectus.
+
+The slide also needs its limit. The regression is a correlation within districts, and places suited to tourism may be suited to services anyway. The tourism count rests on a median of 5 sampled workers per sector, so it is noisy. The title says ``an increase in tourism'', which suggests change over time. ``Sectors with more tourism work have more other services and less farming'' is accurate.
+
+\subsection{Interpret the wage gap as Ajay asked}
+The services premium falls from 52\% to 12\% once the same person is compared, so most of it is who takes the job. That does not support a claim of large misallocation, and the title ``The same person earns more off the farm'' is as far as the table goes. Two more points are worth saying aloud. The average service job is not a tourism job, and the base model has equal pay in both sectors, so the 12\% is the reason for the labor wedge extension.
+
+\subsection{Turn the logistics slide into a feasibility argument}
+Page 22 lists the limits and gives no answer to them. The guidelines ask you to state that you have the data or will have them on time. I would replace the limitations bullet with the text below.
+
+\begin{quote}
+The base model can be calibrated with public data at the sector level. Restricted data adds moves within districts, wages by sector and visits by park gate. If access is delayed, the paper goes ahead at the sector level.
+\end{quote}
+
+The timeline on the slide also differs from the prospectus. It omits calibration and the first extension in winter 2027, the counterfactuals in spring 2027, submission in spring 2028 and graduation in May 2029. Copy the prospectus version. A single slide at the end with all three chapters on one timeline would answer the question for the whole dissertation, which no slide does now.
+
+\section{Length and running order}
+There are 53 main slides. In a 90-minute exam with questions throughout, you will probably reach about 30. Chapter 1 is meant to be the main focus and now has 22 of the 53. The guidelines ask for slides that are succinct with a single idea.
+
+An opening slide should name the three chapters and say that most of the time goes to the first. The deck has no roadmap at present.
+
+\small
+\begin{longtable}{L{0.13\textwidth}L{0.10\textwidth}L{0.67\textwidth}}
+\toprule Chapter & Pages & Suggested change \\ \midrule\endhead
+1 & 1 to 22 & Move page 7 (forest loss) to the annex unless you will discuss land. Merge pages 15 and 16 into one data slide with the Census and the household survey, since the detail slides are already in the annex. Add the model headline and the 2022 slide. \\
+1, draft file & 18 to 20 & \emph{Replace} these pages with the shaded tables and comment slides from draftsec-1-alignment. Do not add them on top. The slide on the size of the Census sample is worth adding because it answers a likely question. Leave the line-by-line coefficient slides in the annex. \\
+2 & 24 to 38 & Move page 29 (program 2/2) and pages 34 and 35 (theory of change explained) to the annex, and talk over the diagram on page 33. Merge the timeline on page 32 with the logistics on page 38. \\
+3 & 40 to 53 & Show one of pages 45 and 46, since both give the same dairy result. Keep page 48. Move pages 47 and 50 to the annex and state the power limit aloud. \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Chapters 2 and 3}
+\subsection{Chapter 2}
+The design is the strongest part of the deck, but the slides never show the regression. The guidelines ask you to write out specifications. Add the village treatment equation from the prospectus,
+\[ y_{iv\tau} = \alpha_\tau + \beta_\tau T_v + \mu_{b(v)} + \theta_\tau\, y^{\text{pre}}_{iv} + \varepsilon_{iv\tau}, \]
+with standard errors clustered by village and one line on what $\beta_\tau$ measures.
+
+Page 31 says no power calculation has been run. The prospectus already has a useful number. With 100 villages of 30 households the minimum detectable effect is 0.16, 0.20 or 0.27 standard deviations at an intra-village correlation of 0.05, 0.10 or 0.20. Put that on the slide and say the pilot data will tell you which applies. Kelsey Jack works on this kind of trial and is likely to ask.
+
+The committee may also ask about ethics approval and research permits, which the prospectus requires before the April baseline and the slides do not mention. Have the current status ready.
+
+\subsection{Chapter 3}
+The slides are open about power, which is good. The highlighting is less careful. On page 52 only large beef is shaded, while large dairy is also significant with the opposite sign and none of the results survive correction for seven outcomes. Remove the shading or shade both. The research question includes crime, yet the slides show crime only for slaughter sites. Either narrow the question or say aloud where the livestock result on crime is.
+
+Be ready for the choice of two-way fixed effects over Callaway and Sant'Anna. The prospectus says the outcome was rising in treated counties before expansion, and also that no formal test rejects parallel trends. Decide on one sentence that covers both.
+
+\clearpage
+\section{Questions to rehearse}
+\small
+\begin{longtable}{L{0.36\textwidth}L{0.56\textwidth}}
+\toprule Question & Short answer \\ \midrule\endhead
+Tourism is 1\% of workers. How can it drive structural change? & It cannot explain the national decline in farming. The claim is about places near parks, and the open question is how much other work it brings with it. \\
+The model has only services sold to tourists, but you match it to all services work. & True of the base model. A second services sector sold to residents is a planned extension. Until then the implied shock is an upper reading of tourism's role. \\
+Why does the pattern disappear in 2022? & See Section 4.3. Give the fact first, then the park opening, then what remains unexplained. \\
+What is the shock, and what identifies it? & The 2017 doubling of the gorilla permit price at Volcanoes is the candidate. It is not settled. The regressions shown are descriptive and I claim no causal effect from them. \\
+Why the same technology in both sectors? & It gives a closed form with one farm share for land and labor. It is the first assumption I would relax for the land result. \\
+What does the instrument for farm labor assume? & Given land and household composition, more working-age members raise output only through family labor. It fails if larger households also have more savings or better land. \\
+Is a 10\% Census sample enough by sector? & For farming and services, yes, with a median of 72 sampled services workers per sector in 2012. For tourism, no, with a median of 5. The institute supports sector-level use for 2022 and only district-level use for 2012, so I report the noise and ask for the full count. \\
+What if the statistics institute refuses? & The sector-level calibration uses public data. I would lose moves within districts and the split by park gate. \\
+What will Chapter 2 have by the job market? & The baseline and both midlines of cohort 3. The endline comes in spring 2029. \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Ajay's comments, and whether the slides reflect them}
+\small
+\begin{longtable}{L{0.40\textwidth}L{0.14\textwidth}L{0.38\textwidth}}
+\toprule Comment & In the deck & Next step \\ \midrule\endhead
+A specific contribution for each literature & Partly & Section 4.2 \\
+Discuss Faber and Gaubert (2019) separately & No & Section 4.2 \\
+Farm production function after the model & Yes in order & It still opens the evidence on page 17. The draft file moves it to calibration. \\
+Interpret the wage gaps, drop the misallocation claim & Partly & Section 4.5. The question mark on page 6, ``Evidence of excess labor?'', is appropriate. \\
+Treat the 2022 null as central & No & Section 4.3 \\
+State the model's headline & No & Section 4.1 \\
+Rename Step 2 & No & Section 3.2 \\
+Say what each table cannot show & Partly & Page 21 does this well for distance. Page 20 needs a line. \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Changes already made, and what I could not check}
+I removed two slides from the Chapter 1 annex because they repeated tables in the main deck, namely services work and distance with all bands, and other sectors and tourism work in 2012. What is lost is the coefficients on the three farther bands, none significant, and on the control variables. The buttons that pointed to them on pages 19 and 20 are gone too, and in the draft file. Nothing else in the main deck was touched.
+
+Three annex slides will repeat the draft file once you paste it, and can go then. They are who fills near-park services work in 2012, the full response to a rise in tourism, and the extensions slide.
+
+I could not trace the statement on page 5 that 88\% of people with an off-farm job still report subsistence labor. Check its source, or leave it out. I also cannot confirm that the data-sharing agreement with the Fossey Fund on page 38 has been signed. The slide lists it as done in December 2026.
+
+The back button on the Chapter 3 annex slide with the event studies points to a slide that does not exist. I left it because Chapter 3 is for later.
+\end{document}
